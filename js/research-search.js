@@ -205,13 +205,14 @@
   }
   const safeUrl = u => (/^\/(?!\/)[^\s]*$/.test(u || '') ? u : '#');
   const safeImg = u => (/^\/images\/[\w./-]+$/.test(u || '') ? u : '');
+  const safeCover = u => (/^\/(?:images|book-assets)\/[\w./-]+$/.test(u || '') ? u : '');  // Book records show their cover
   const fmtDate = d => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d || ''); if (!m) return ''; const t = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], 12)); return t.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' }); };
 
   const TYPES = [
     ['', 'All'], ['Article', 'Articles'], ['Scripture', 'Scripture'], ['Ology', 'Ologies'], ['Encyclopedia', 'Encyclopedia'],
-    ['Study Guide', 'Study Guides'], ['Resource', 'Research Resources'], ['Page', 'Pages']
+    ['Study Guide', 'Study Guides'], ['Resource', 'Research Resources'], ['Book', 'Books'], ['Page', 'Pages']
   ];
-  const TYPE_LABEL = { Article: 'Article', Ology: 'Ology', Encyclopedia: 'Encyclopedia', 'Study Guide': 'Study Guide', Resource: 'Research Resource', Page: 'Page', Region: 'Region' };
+  const TYPE_LABEL = { Article: 'Article', Ology: 'Ology', Encyclopedia: 'Encyclopedia', 'Study Guide': 'Study Guide', Resource: 'Research Resource', Book: 'Book', Page: 'Page', Region: 'Region' };
   const SCRIPTURE_PAGE = 25;
 
   const state = { all: [], query: '', type: '', sort: '', page: 1, perPage: 20, types: new Set(), tags: new Set(), from: '', to: '', canon: '', scripture: null, scriptureLoading: null, lookup: null, bookOrder: {}, verseShown: 0 };
@@ -338,16 +339,17 @@
 
   // ---------- site results
   function card(d, words) {
-    const img = safeImg(d.image);
+    const isBook = d.type === 'Book';
+    const img = isBook ? safeCover(d.image) : safeImg(d.image);
     const metaBits = [fmtDate(d.date), ...(d.tags || []).filter(t => t !== 'articles').slice(0, 3)].filter(Boolean);
     return el('li', { class: 'sr-result' },
-      el('article', { class: `sr-card${img ? ' has-img' : ''}` },
+      el('article', { class: `sr-card${img ? ' has-img' : ''}${isBook ? ' is-book' : ''}` },
         el('div', { class: 'sr-card-body' },
           el('p', { class: 'sr-type', text: TYPE_LABEL[d.type] || d.type }),
           el('h3', { class: 'sr-title' }, el('a', { class: 'sr-link', href: safeUrl(d.url) }, ...highlight(d.title, words))),
           d.excerpt ? el('p', { class: 'sr-excerpt' }, ...highlight(d.excerpt, words)) : '',
           metaBits.length ? el('p', { class: 'sr-meta-line', text: metaBits.join(' · ') }) : ''),
-        img ? el('img', { class: 'sr-thumb', src: img, alt: '', loading: 'lazy', width: '160', height: '90' }) : ''));
+        img ? el('img', { class: 'sr-thumb', src: img, alt: '', loading: 'lazy', width: isBook ? '100' : '160', height: isBook ? '150' : '90' }) : ''));
   }
   function renderPager(total) {
     pager.replaceChildren();

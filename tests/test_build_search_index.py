@@ -93,5 +93,33 @@ class RealRepositoryIndex(unittest.TestCase):
                 self.assertEqual(rebuilt[item["url"]], item["tags"])
 
 
+
+class BookRecords(unittest.TestCase):
+    def test_book_pages_use_book_json_ld_for_title_cover_and_date(self):
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            (tmp / "book-assets").mkdir()
+            (tmp / "book-assets" / "christian-marxism-cover.png").write_bytes(b"png")
+            ld = {"@type": "Book", "name": "Christian Marxism: The Fallacies That Shaped a Nation",
+                  "image": "https://semiticjew.org/book-assets/christian-marxism-cover.png",
+                  "workExample": [{"@type": "Book", "datePublished": "2026-11-17"}]}
+            (tmp / "christian-marxism.html").write_text(
+                '<html><head><title>Christian Marxism — A Book</title>'
+                '<meta name="description" content="A book by Semitic Jew.">'
+                '<meta property="og:image" content="https://semiticjew.org/images/social/cm.jpg">'
+                f'<script type="application/ld+json">{json.dumps(ld)}</script></head>'
+                '<body><h1>Christian Marxism</h1><time datetime="2026-11-18">ranking</time></body></html>')
+            out = tmp / "search-index.json"
+            with redirect_stdout(io.StringIO()):
+                load_builder().main(["--root", str(tmp), "--out", str(out)])
+            rec = {d["url"]: d for d in json.loads(out.read_text())}["/christian-marxism.html"]
+            self.assertEqual(rec["type"], "Book")
+            self.assertEqual(rec["title"], "Christian Marxism: The Fallacies That Shaped a Nation")
+            self.assertEqual(rec["image"], "/book-assets/christian-marxism-cover.png")
+            self.assertEqual(rec["date"], "2026-11-17")
+        finally:
+            shutil.rmtree(tmp)
+
+
 if __name__ == "__main__":
     unittest.main()
