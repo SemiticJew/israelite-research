@@ -34,6 +34,7 @@ STATIC_PAGES = [
     "publications.html",
     "books.html",
     "the-case-against-christmas.html",
+    "christian-marxism.html",
     "tanakh.html",
     "newtestament.html",
     "apocrypha.html",
@@ -56,6 +57,12 @@ RESOURCE_PAGES = {
     "extra-biblical-sources.html",
     "bible-summaries.html",
     "black-history-biblical-identity.html",
+}
+# Book landing pages: indexed as "Book" records whose title and cover come from the page's
+# schema.org Book JSON-LD, so search shows the full title and the cover thumbnail.
+BOOK_PAGES = {
+    "the-case-against-christmas.html",
+    "christian-marxism.html",
 }
 ENCYCLOPEDIA_JSON = "data/encyclopedia.json"
 
@@ -91,9 +98,15 @@ class MetaParser(HTMLParser):
         self.times = []
         self.images = []
         self.text_chunks = []
+        self.jsonld = []
+        self.in_jsonld = False
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+
+        if tag == "script" and (attrs.get("type") or "").strip() == "application/ld+json":
+            self.in_jsonld = True
+            self.jsonld.append("")
 
         if tag == "title":
             self.in_title = True
@@ -118,12 +131,17 @@ class MetaParser(HTMLParser):
                 self.images.append(src.strip())
 
     def handle_endtag(self, tag):
+        if tag == "script":
+            self.in_jsonld = False
         if tag == "title":
             self.in_title = False
         if tag == "h1":
             self.in_h1 = False
 
     def handle_data(self, data):
+        if self.in_jsonld:
+            self.jsonld[-1] += data
+            return
         s = " ".join(data.split())
         if not s:
             return
@@ -157,6 +175,8 @@ def type_for(path):
         return "Study Guide"
     if p in RESOURCE_PAGES:
         return "Resource"
+    if p in BOOK_PAGES:
+        return "Book"
     if p.startswith("authors/"):
         return "Page"
     if "map" in p or "region" in p:
@@ -220,6 +240,18 @@ def thumbnail_for(val):
                 return card
     return val
 
+
+def book_ld(parser):
+    """The page's schema.org Book object, or {}."""
+    for raw in parser.jsonld:
+        try:
+            data = json.loads(raw)
+        except ValueError:
+            continue
+        for item in data if isinstance(data, list) else [data]:
+            if isinstance(item, dict) and item.get("@type") == "Book":
+                return item
+    return {}
 
 def image_for(parser):
     for key in ["og:image", "twitter:image", "image"]:
@@ -359,6 +391,20 @@ def build(curated_tags=None):
         title = clean(parser.h1) or clean(parser.title) or clean(rel.stem.replace("-", " ").title())
         excerpt = excerpt_for(parser)
         url = url_for(rel)
+        image = image_for(parser)
+
+        is_book = str(rel).replace("\\", "/") in BOOK_PAGES
+        book_date = ""
+        if is_book:
+            book = book_ld(parser)
+            title = clean(book.get("name")) or title
+            cover = str(book.get("image") or "").replace("https://semiticjew.org", "")
+            if cover.startswith("/") and (ROOT / cover.lstrip("/")).exists():
+                image = cover
+            # Only a publication date stated in the Book data; other <time> tags (rankings, events) don't apply.
+            editions = [e for e in book.get("workExample", []) if isinstance(e, dict)]
+            published = [book.get("datePublished")] + [e.get("datePublished") for e in editions]
+            book_date = next((d[:10] for d in published if isinstance(d, str) and re.match(r"\d{4}-\d{2}-\d{2}", d)), "")
 
         if url in seen:
             continue
@@ -368,8 +414,8 @@ def build(curated_tags=None):
             "type": type_for(rel),
             "title": title,
             "url": url,
-            "image": image_for(parser),
-            "date": date_for(parser, rel),
+            "image": image,
+            "date": book_date if is_book else date_for(parser, rel),
             "excerpt": excerpt,
             # Existing records keep their tags exactly as curated; only new pages get generated tags.
             "tags": curated_tags[url] if url in curated_tags else sorted(set(tags_for(title, excerpt, rel) + keyword_tags(parser))),

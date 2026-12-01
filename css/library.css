@@ -157,6 +157,17 @@ html body.lb-search .sr-thumb{ width:200px; height:112px; border-radius:2px; }
   html body.lb-search .sr-results > .sr-result:first-child .sr-card.has-img .sr-thumb{ width:100%; height:auto; aspect-ratio:16 / 9; order:-1; }
   html body.lb-search .sr-results > .sr-result:first-child .sr-title{ font-size:clamp(1.6rem, 1.3rem + 1vw, 2.1rem); }
 }
+/* book results: show the whole cover at its own proportions, never a 16:9 crop */
+html body.lb-search .sr-card.is-book.has-img{ grid-template-columns:minmax(0, 1fr) 92px; align-items:start; }
+html body.lb-search .sr-card.is-book .sr-thumb{ width:92px; height:auto; aspect-ratio:auto; object-fit:contain; border:0; border-radius:2px; background:none; box-shadow:0 1px 2px rgba(0,0,0,.25), 0 10px 18px -10px rgba(0,0,0,.5); }
+@media (min-width:700px){
+  html body.lb-search .sr-results > .sr-result:first-child .sr-card.is-book.has-img{ grid-template-columns:132px minmax(0, 1fr); }
+  html body.lb-search .sr-results > .sr-result:first-child .sr-card.is-book.has-img .sr-thumb{ width:132px; height:auto; aspect-ratio:auto; order:-1; }
+}
+@media (max-width:699px){
+  html body.lb-search .sr-card.is-book.has-img{ grid-template-columns:minmax(0, 1fr) 64px; }
+  html body.lb-search .sr-card.is-book .sr-thumb{ width:64px; }
+}
 html body.lb-search .sr-page{ border-radius:2px; font-family:var(--lb-display); }
 html body.lb-search .sr-page[aria-current="page"]{ background:var(--lb-ink); border-color:var(--lb-ink); color:var(--lb-paper); }
 html body.lb-search .sr-ref{ border-radius:2px; border:1px solid var(--lb-line); border-top:4px solid var(--lb-orange); border-left-width:1px; box-shadow:var(--lb-shadow); }

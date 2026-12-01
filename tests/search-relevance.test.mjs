@@ -2,7 +2,7 @@
 // and the real Scripture data. Run: node --test tests/
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import vm from 'node:vm';
 
 const root = new URL('../', import.meta.url);
@@ -198,4 +198,33 @@ test('repeated encyclopedia ids stay in the source but give one search result pe
   // Even if an index ever repeats a URL, ranking still returns it once.
   const doubled = S.rank([...index, ...index], { query: 'ruddy' }).items.map(d => d.url);
   assert.equal(new Set(doubled).size, doubled.length);
+});
+
+test('both published books are found by full title, partial title and keyword, linking to their landing pages', () => {
+  const s = boot();
+  const CAC = '/the-case-against-christmas.html', CM = '/christian-marxism.html';
+  const urls = q => s.search(q).map(d => d.url);
+  assert.equal(urls('case against christmas')[0], CAC, '"case against christmas" top result');
+  assert.equal(urls('The Case Against Christmas')[0], CAC, 'full title top result');
+  assert.ok(urls('christmas').slice(0, 3).includes(CAC), '"christmas" lists the book near the top');
+  assert.equal(urls('christian marxism')[0], CM, '"christian marxism" top result');
+  assert.equal(urls('marxism')[0], CM, '"marxism" top result');
+  assert.ok(urls('fallacies that shaped a nation').slice(0, 3).includes(CM), 'subtitle finds Christian Marxism');
+  const books = urls('books');
+  for (const u of ['/books.html', CAC, CM]) assert.ok(books.slice(0, 5).includes(u), `"books" lists ${u}`);
+  for (const u of [CAC, CM]) {
+    const rec = index.find(d => d.url === u);
+    assert.equal(rec.type, 'Book', `${u} is a Book record`);
+    assert.match(rec.image, /^\/book-assets\/.+-cover\.(jpg|png)$/, `${u} shows its cover`);
+    assert.ok(existsSync(new URL(rec.image.slice(1), root)), `${u} cover file exists`);
+    assert.ok(rec.excerpt.length > 40, `${u} has a description`);
+  }
+});
+
+test('book covers pass the thumbnail allow-list and get the Book label', () => {
+  const src = read('js/research-search.js');
+  assert.match(src, /safeCover = u => \(\/\^\\\/\(\?:images\|book-assets\)/, 'Book records may use /book-assets/ covers');
+  assert.match(src, /safeImg = u => \(\/\^\\\/images\\\//, 'other records stay limited to /images/');
+  assert.match(src, /isBook \? safeCover\(d\.image\) : safeImg\(d\.image\)/, 'only Book records use the cover allow-list');
+  assert.match(src, /\['Book', 'Books'\]/, 'Books filter');
 });
