@@ -33,6 +33,7 @@ STATIC_PAGES = [
     "media.html",
     "publications.html",
     "books.html",
+    "the-case-against-christmas.html",
     "tanakh.html",
     "newtestament.html",
     "apocrypha.html",
