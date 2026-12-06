@@ -151,3 +151,16 @@ treats it as unverified rather than as evidence.
 To publish after approval: `git mv` the page to `articles/` and the two images to `images/articles/`, delete the `<!-- DRAFT … -->` comment and the `<meta name="robots" content="noindex"/>` line,
 add a card to `articles.html`, `articles-all.html` and `authors/semitic-jew.html`, add an entry to `data/articles.json`,
 add the URL to `sitemap.xml`, and remove the draft test at the end of `tests/shop.test.mjs`.
+
+## 8. Verified on 2026-12-06 (live network traces, no orders placed)
+
+**GA4 (`G-32TJCG51NH`)**
+- semiticjew.org sends `page_view`, `view_item_list`, `select_item`, `view_item` and `outbound_product_click`, one tag per page, no duplicates.
+- goodtree.semiticjew.org: the ID is saved, and Printify's container (`GTM-PL56QX2X`, tag 218) loads it with a bare `gtag('config')`. The store sends only `page_view` and enhanced-measurement events (scroll and so on) on product and `/checkout/<id>` pages. **Printify sends no `add_to_cart`, `begin_checkout` or `purchase` events, and no revenue.** The tag also fires only when Printify's bot check passes (headless test browsers get nothing), so don't use automated tests as proof that nothing is sent.
+- Cross-domain: the same `_ga` client ID and session ID carry from the site into checkout; cookies are on `.semiticjew.org`.
+- The GTM container you published "Version 2" of is not loaded on either domain. `GTM-PL56QX2X` (store) and `GTM-5KKWPQK` (a checkout vendor) belong to third parties. Don't add another GA tag to the store: it would double-count.
+- Optional, honest proxy: in GA4 Admin → Events → Create event, add `begin_checkout` when `event_name = page_view` and `page_location contains /checkout/`. It carries no value. Revenue lives in Printify → Orders.
+
+**Seller and policies:** under Printify's Pop-Up Store terms (https://printify.com/terms-storefront-merchant/, updated Oct 20, 2026), the merchant is "the seller and the merchant of record" and is responsible for refunds, returns and the return policy. Stripe processes payments. Printify offers no Merchant Center integration for Pop-Up Stores, so this feed is the path.
+
+**Feed:** a `shipping` column now comes from the store's own one-item checkout estimates (`merchant-center/shipping-observed.json`). Confirm those against Printify's rates before you upload. The Good Tree snapback is a "Personalize & Order" listing with no observed shipping.

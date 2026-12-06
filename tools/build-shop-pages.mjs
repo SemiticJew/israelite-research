@@ -278,7 +278,9 @@ function page(product, all) {
 
 // Google Merchant Center feed (tab-separated). One row per purchasable variant.
 function feed(products) {
-  const cols = ['id', 'item_group_id', 'title', 'description', 'link', 'image_link', 'availability', 'price', 'condition', 'brand', 'google_product_category', 'product_type', 'color', 'size', 'gender', 'age_group', 'identifier_exists'];
+  // Shipping: the storefront's own one-item checkout estimate (see shipping-observed.json); blank when not observed.
+  const ship = JSON.parse(readFileSync(join(ROOT, 'marketing/merchant-center/shipping-observed.json'), 'utf8'));
+  const cols = ['id', 'item_group_id', 'title', 'description', 'link', 'image_link', 'availability', 'price', 'condition', 'brand', 'google_product_category', 'product_type', 'color', 'size', 'gender', 'age_group', 'identifier_exists', 'shipping'];
   const clean = s => String(s ?? '').replace(/[\t\r\n]+/g, ' ').trim();
   const rows = [cols.join('\t')];
   for (const p of products) {
@@ -289,7 +291,8 @@ function feed(products) {
         `${copy.title} – ${c.color}${v.size && v.size !== 'One size' ? ' – ' + v.size : ''}`.slice(0, 150),
         `${copy.lede} ${copy.features.join('. ')}.`.slice(0, 5000),
         c.url, v.image || c.image, v.inStock ? 'in_stock' : 'out_of_stock', `${v.price.toFixed(2)} USD`, 'new',
-        copy.brand, copy.feedCategory, `Shop > ${copy.categoryLabel}`, c.color, v.size, copy.gender, copy.ageGroup, 'no'
+        copy.brand, copy.feedCategory, `Shop > ${copy.categoryLabel}`, c.color, v.size, copy.gender, copy.ageGroup, 'no',
+        ship.firstItem[p.slug] == null ? '' : `${ship.country}:::${ship.firstItem[p.slug].toFixed(2)} ${ship.currency}`
       ].map(clean).join('\t'));
     }
   }
