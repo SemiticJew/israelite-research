@@ -1,0 +1,153 @@
+# Semitic Jew — Shop growth, analytics and Ad Grants
+
+Working files for the e-commerce growth initiative (December 2026). This folder is **not deployed**:
+`.github/workflows/pages.yml` excludes `/marketing/`, so nothing here is public.
+
+| File | What it is |
+| --- | --- |
+| `merchant-center/google-merchant-feed.tsv` | Google Merchant Center product feed: 108 variants, generated from live storefront data |
+| `google-ads/ad-grants-campaigns.csv` | Google Ads Editor import: 5 search campaigns, 15 ad groups, 30 responsive search ads, all **Paused** |
+| `google-ads/ad-grants-sitelinks.csv` | 6 sitelinks per campaign (Ad Grants requires at least 2) |
+
+Generators (in `tools/`, also not deployed):
+
+```bash
+python3 -I tools/refresh-shop-catalog.py          # re-read prices, variants, stock and images from goodtree.semiticjew.org
+python3 -I tools/refresh-shop-catalog.py --check  # fail if the snapshot no longer matches the live store
+node tools/build-shop-pages.mjs                   # rebuild shop/*.html, the Merchant feed and sitemap entries
+python3 -I tools/build-ad-grants.py               # validate and rebuild the Ads Editor files
+```
+
+**Whenever a price, color or product changes in Printify:** run the first and third commands, then commit.
+The tests (`npm test`) fail if the product pages drift from `data/shop-catalog.json`, if a shop card shows
+the wrong "From" price, or if the analytics ever report a cart, checkout or purchase from this site.
+
+---
+
+## 1. Conversion tracking
+
+### What this site measures (implemented, `js/shop-analytics.js`)
+
+It reuses the one Google tag already loaded by `js/include.js` (GA4 `G-32TJCG51NH` + Ads `AW-18308821309`). No new tags.
+
+| Event | When | Notes |
+| --- | --- | --- |
+| `view_item_list` | A product grid scrolls into view on `shop.html` | One per list; category grids report again when refilled |
+| `select_item` | A product card's title opens its detail page | |
+| `view_item` | A product page (`/shop/*.html`) loads | Value is the selected color's lowest price |
+| `outbound_product_click` | Any "Shop" link to `goodtree.semiticjew.org` | Custom event. **Not** a checkout, cart or purchase |
+
+**Not implemented, deliberately:**
+
+- `add_to_cart`, `begin_checkout`, `purchase`. The cart and checkout live on the Printify storefront. This site can't see them, and a click out is not a purchase.
+- `newsletter_signup`. The newsletter form is a Zeffy iframe on another domain, so the site can't see a submission. Firing on a click would be fabricated.
+
+### Where checkout and purchase data must come from: the storefront
+
+The storefront's own settings currently show `googleAnalyticsId: null` and `facebookPixelId: null`
+(read from its page data on 2026-12-06). **No sales are being measured anywhere.**
+
+1. In Printify: open the Pop-Up Store's settings and find its analytics / integrations section. Enter **`G-32TJCG51NH`** as the Google Analytics ID. Add the Meta Pixel too if you run Meta ads.
+2. In GA4 (Admin → Data streams → Web → Configure tag settings → **List unwanted referrals**): add `goodtree.semiticjew.org`, plus the payment domains that checkout redirects through (check *Reports → Acquisition → Traffic acquisition* after a test order; typical ones are `checkout.stripe.com` and `paypal.com`).
+3. **Cross-domain:** `semiticjew.org` and `goodtree.semiticjew.org` share the registrable domain `semiticjew.org`. GA4's automatic cookie domain covers both, so **no linker setup is needed** once both use `G-32TJCG51NH`. Don't add UTM tags to links between the two; that would split sessions.
+4. Place one real test order. In GA4 *DebugView* / *Realtime*, confirm which e-commerce events the storefront sends (`begin_checkout`, `purchase`, etc.). **Only after you see a real `purchase` arrive**, mark it as a key event.
+5. Google Ads: import the GA4 `purchase` key event as a conversion **only in a regular (paid) Google Ads account** if you run commercial ads. Don't use it in the Ad Grants account unless merchandise is confirmed eligible (see section 4).
+
+### ⚠️ Existing Ads conversion: donate button clicks
+
+`js/include.js` reports the Ads conversion `AW-18308821309/ncTeCOnh4eIcEL3iqZpE` when someone **clicks** a link
+marked `data-google-ads-conversion="donate"`. That counts the intent to donate, not a completed donation.
+Ad Grants requires "valid conversion tracking", and Maximize-conversions bidding will optimize toward whatever is counted.
+**Decide before enabling any campaign:**
+
+- Change that conversion action in Google Ads to **Secondary**, or set its category to "Other" so it no longer counts as a primary conversion. Then
+- add a completed action as primary: a donation confirmation from Zeffy (if Zeffy supports a thank-you redirect or GA integration on your account), or a newsletter confirmation page.
+
+I haven't changed this code, because changing what counts as a conversion changes live Ads reporting.
+
+---
+
+## 2. UTM conventions
+
+Lowercase, hyphens, no spaces. Tag only links **into** semiticjew.org or goodtree.semiticjew.org from outside, never internal links.
+
+| Channel | `utm_source` | `utm_medium` |
+| --- | --- | --- |
+| Facebook (organic post / profile) | `facebook` | `social` |
+| Facebook (paid) | `facebook` | `paid-social` |
+| Instagram (post / story / bio) | `instagram` | `social` |
+| TikTok | `tiktok` | `social` |
+| X | `x` | `social` |
+| YouTube (description / pinned comment) | `youtube` | `video` |
+| Newsletter | `newsletter` | `email` |
+| Google Ad Grants | `google` | `cpc` (already in the campaign file) |
+| Google paid (non-grant) | `google` | `paid-search` |
+
+- `utm_campaign`: `YYYY-MM-topic`, for example `2026-12-good-tree-hoodie`, `2026-12-christmas-book`, `2026-12-ai-scripture-article`.
+- `utm_content`: the creative or placement, for example `reel-olive-hoodie`, `story-1`, `bio-link`, `header-button`.
+
+Example:
+`https://semiticjew.org/shop/good-tree-vintage-hoodie.html?utm_source=instagram&utm_medium=social&utm_campaign=2026-12-good-tree-hoodie&utm_content=reel-olive-hoodie`
+
+Link social traffic to the **product pages on semiticjew.org** (`/shop/...`), not straight to Printify. The product page
+records `view_item` and the outbound click, keeps the visitor on your domain, and still gets them to checkout in one click.
+
+---
+
+## 3. Google Merchant Center (free listings): readiness
+
+| Requirement | Status |
+| --- | --- |
+| Product data feed with price, availability, images, color, size, age group, gender | ✅ `merchant-center/google-merchant-feed.tsv` |
+| Landing pages that load and match feed price and stock | ✅ Feed links are the live storefront listings (verified 200) |
+| Website claimed and verified | ⏳ Claim **semiticjew.org** as a Domain property in Search Console (DNS TXT). That covers `goodtree.` |
+| **Return / refund policy published** | ❌ The storefront has `/privacy-policy` and `/terms-and-conditions` but no refund or shipping policy (`/refund-policy`, `/shipping-policy` return 404) |
+| Shipping settings | ⏳ Configure in Merchant Center from Printify's shipping rates (not invented here) |
+| Contact information on the store | ❌ No contact page on the storefront |
+| Seller identity | ❌ **Who is the seller of record: Semitic Jew Inc. or another entity?** Must match the Merchant Center business name |
+| `gender: unisex` for the hoodie | ⚠️ The hoodie description says "regular fit", not "unisex". Confirm in Printify before upload |
+
+Upload the feed: Merchant Center → Products → Add products → *Add products from a file* → upload the TSV (or host it
+and schedule a fetch). Re-run `node tools/build-shop-pages.mjs` after every refresh so prices stay exact.
+
+---
+
+## 4. Google Ad Grants
+
+Built against the current policies (website policy 1657899, mission-based campaigns 4410314, account management
+117827, single-keyword exceptions 7587473). Key rules applied:
+
+- Every keyword and ad is about the mission: Scripture reading, biblical research, logic, the organization itself.
+- No single-word keywords except the brand (`semiticjew`). Overly generic terms avoided.
+- 2+ ad groups per campaign, 2 responsive search ads per ad group, 6 sitelinks, geo-targeted to the United States.
+- Bidding: **Maximize conversions** (required). It only works once a valid primary conversion exists (section 1).
+- **No audience, interest, religion or ethnicity targeting.** Keywords and location only.
+- **No merchandise.** Google requires a site with commercial activity to "clearly disclose how those proceeds directly support your nonprofit programs". This site doesn't say who owns Good Tree or where its proceeds go.
+
+Campaigns: *Scripture Reading & Study*, *Biblical Research & Israelite History*, *Scripture and Logic*, *Brand – Semitic Jew*,
+and *Educational Publications (HOLD)*. The last one points to book pages with Amazon purchase links. Keep it paused
+until book-proceeds disclosure is decided; Ad Grants also bars sites that "primarily function to send traffic to other
+websites via affiliate links".
+
+**Import:** Google Ads Editor → select the Ad Grants account → *Account → Import → From file* → `ad-grants-campaigns.csv`,
+then `ad-grants-sitelinks.csv` → review → **Post**. Everything arrives paused. Before enabling: fix the conversion
+action (section 1), then enable one campaign at a time and watch CTR (5% account minimum) for two weeks.
+
+### Merchandise: separate plan (organic and non-grant)
+
+Until ownership and proceeds are documented, promote Good Tree and Tribe Gear only through:
+organic social linking to `/shop/*.html` (UTMs above), the newsletter, YouTube descriptions, Merchant Center free listings
+(once section 3 is complete), and, if wanted, a **separate, self-funded** Google Ads account. Never the grant account.
+
+---
+
+## 5. Article draft: "In the Age of Artificial Intelligence, Why Are People Returning to Scripture?"
+
+`articles/ai-age-return-to-scripture.html` is complete but **unlisted** (`noindex`, not in the sitemap, the Articles
+pages or site search). Every statistic is footnoted to its source. Note: the December 2026 report claiming a
+"tens of thousands of percent" rise in Christian book sales cites an unnamed platform and no data, so the article
+treats it as unverified rather than as evidence.
+
+To publish after review: delete the `<!-- DRAFT … -->` comment and the `<meta name="robots" content="noindex"/>` line,
+add a card to `articles.html`, `articles-all.html` and `authors/semitic-jew.html`, add an entry to `data/articles.json`,
+add the URL to `sitemap.xml`, and remove the draft test at the end of `tests/shop.test.mjs`.
