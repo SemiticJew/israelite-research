@@ -47,7 +47,7 @@ It reuses the one Google tag already loaded by `js/include.js` (GA4 `G-32TJCG51N
 The storefront's own settings currently show `googleAnalyticsId: null` and `facebookPixelId: null`
 (read from its page data on 2026-12-06). **No sales are being measured anywhere.**
 
-1. In Printify: open the Pop-Up Store's settings and find its analytics / integrations section. Enter **`G-32TJCG51NH`** as the Google Analytics ID. Add the Meta Pixel too if you run Meta ads.
+1. In Printify: Pop-Up Store → **Marketing settings** → paste **`G-32TJCG51NH`** as the Google Analytics ID ([Printify help](https://help.printify.com/hc/en-us/articles/14813624741393-How-can-I-set-up-marketing-tools-for-my-Pop-Up-Store)). Add a Meta Pixel ID there too if you run Meta ads. (Printify suggests a separate web stream for the store URL; using the same ID as semiticjew.org is what keeps one visitor journey across both.)
 2. In GA4 (Admin → Data streams → Web → Configure tag settings → **List unwanted referrals**): add `goodtree.semiticjew.org`, plus the payment domains that checkout redirects through (check *Reports → Acquisition → Traffic acquisition* after a test order; typical ones are `checkout.stripe.com` and `paypal.com`).
 3. **Cross-domain:** `semiticjew.org` and `goodtree.semiticjew.org` share the registrable domain `semiticjew.org`. GA4's automatic cookie domain covers both, so **no linker setup is needed** once both use `G-32TJCG51NH`. Don't add UTM tags to links between the two; that would split sessions.
 4. Place one real test order. In GA4 *DebugView* / *Realtime*, confirm which e-commerce events the storefront sends (`begin_checkout`, `purchase`, etc.). **Only after you see a real `purchase` arrive**, mark it as a key event.
@@ -101,9 +101,9 @@ records `view_item` and the outbound click, keeps the visitor on your domain, an
 | Product data feed with price, availability, images, color, size, age group, gender | ✅ `merchant-center/google-merchant-feed.tsv` |
 | Landing pages that load and match feed price and stock | ✅ Feed links are the live storefront listings (verified 200) |
 | Website claimed and verified | ⏳ Claim **semiticjew.org** as a Domain property in Search Console (DNS TXT). That covers `goodtree.` |
-| **Return / refund policy published** | ❌ The storefront has `/privacy-policy` and `/terms-and-conditions` but no refund or shipping policy (`/refund-policy`, `/shipping-policy` return 404) |
+| **Return / refund policy published** | ❌ Every product page promises a "30 day return policy … in accordance with the Terms and Conditions and Returns Policy", but no Returns Policy page exists and the Terms page has **no** return or refund section. You must write and approve the policy text (Printify's defect/misprint terms are a reference), then publish it and enter it in Merchant Center → Settings → Return policies |
 | Shipping settings | ⏳ Configure in Merchant Center from Printify's shipping rates (not invented here) |
-| Contact information on the store | ❌ No contact page on the storefront |
+| Contact information on the store | ❌ No contact page; the Terms refer to a "Contact Information" section that doesn't exist, and name the seller only as "Company" |
 | Seller identity | ❌ **Who is the seller of record: Semitic Jew Inc. or another entity?** Must match the Merchant Center business name |
 | `gender: unisex` for the hoodie | ⚠️ The hoodie description says "regular fit", not "unisex". Confirm in Printify before upload |
 
