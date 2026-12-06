@@ -2,7 +2,7 @@
 // Run: node --test tests/
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 
 const root = new URL('../', import.meta.url);
@@ -68,9 +68,11 @@ test('Ad Grants import files are valid, paused, mission-only and free of merchan
   assert.doesNotMatch(csv, /goodtree|\/shop|hoodie|snapback|t-shirt/i);
 });
 
-test('the AI and Scripture article stays an unlisted draft until it is reviewed', () => {
-  const html = read('articles/ai-age-return-to-scripture.html');
+test('the AI and Scripture article draft is not deployed until it is approved', () => {
+  // The draft lives in marketing/drafts/, which the Pages workflow excludes. Publishing it is a deliberate move.
+  const html = read('marketing/drafts/ai-age-return-to-scripture.html');
   assert.match(html, /<meta name="robots" content="noindex"\/>/);
+  assert.ok(!existsSync(new URL('articles/ai-age-return-to-scripture.html', root)), 'draft must not be in articles/');
   for (const f of ['sitemap.xml', 'articles.html', 'articles-all.html', 'data/articles.json', 'search-index.json']) {
     assert.ok(!read(f).includes('ai-age-return-to-scripture'), `${f} lists the draft`);
   }

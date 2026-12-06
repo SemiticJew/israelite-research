@@ -143,11 +143,11 @@ organic social linking to `/shop/*.html` (UTMs above), the newsletter, YouTube d
 
 ## 5. Article draft: "In the Age of Artificial Intelligence, Why Are People Returning to Scripture?"
 
-`articles/ai-age-return-to-scripture.html` is complete but **unlisted** (`noindex`, not in the sitemap, the Articles
-pages or site search). Every statistic is footnoted to its source. Note: the December 2026 report claiming a
+`marketing/drafts/ai-age-return-to-scripture.html` (with its two images) is complete but **not deployed**: `marketing/`
+is excluded from the Pages build, and the page also carries `noindex`. Every statistic is footnoted to its source. Note: the December 2026 report claiming a
 "tens of thousands of percent" rise in Christian book sales cites an unnamed platform and no data, so the article
 treats it as unverified rather than as evidence.
 
-To publish after review: delete the `<!-- DRAFT … -->` comment and the `<meta name="robots" content="noindex"/>` line,
+To publish after approval: `git mv` the page to `articles/` and the two images to `images/articles/`, delete the `<!-- DRAFT … -->` comment and the `<meta name="robots" content="noindex"/>` line,
 add a card to `articles.html`, `articles-all.html` and `authors/semitic-jew.html`, add an entry to `data/articles.json`,
 add the URL to `sitemap.xml`, and remove the draft test at the end of `tests/shop.test.mjs`.
