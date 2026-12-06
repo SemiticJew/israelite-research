@@ -33,6 +33,7 @@ STATIC_PAGES = [
     "media.html",
     "publications.html",
     "books.html",
+    "shop.html",
     "the-case-against-christmas.html",
     "christian-marxism.html",
     "tanakh.html",
@@ -111,7 +112,8 @@ class MetaParser(HTMLParser):
         if tag == "title":
             self.in_title = True
 
-        if tag == "h1":
+        # The first h1 names the page; later ones (e.g. a hidden shop category heading) do not.
+        if tag == "h1" and not self.h1:
             self.in_h1 = True
 
         if tag == "meta":
@@ -339,6 +341,13 @@ def should_include(path):
     if s.startswith("articles/") and name == "article-template.html":
         return False
 
+    # Drafts and private pages opt out of search engines with robots noindex; keep them out of site search too.
+    try:
+        if re.search(r'<meta[^>]+name=["\']robots["\'][^>]*noindex', path.read_text(encoding="utf-8", errors="ignore")[:6000], re.I):
+            return False
+    except OSError:
+        return False
+
     return True
 
 def load_curated_tags(path):
@@ -373,8 +382,9 @@ def build(curated_tags=None):
     article_files = sorted((ROOT / "articles").glob("*.html")) if (ROOT / "articles").exists() else []
     author_files = sorted((ROOT / "authors").glob("*.html")) if (ROOT / "authors").exists() else []
     ology_files = sorted((ROOT / "ologies").glob("*.html")) if (ROOT / "ologies").exists() else []
+    shop_files = sorted((ROOT / "shop").glob("*.html")) if (ROOT / "shop").exists() else []
 
-    for p in article_files + author_files + ology_files:
+    for p in article_files + author_files + ology_files + shop_files:
         if should_include(p) and p not in files:
             files.append(p)
 

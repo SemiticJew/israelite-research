@@ -31,7 +31,7 @@ jobs:
           rsync -a \
             --exclude='/.git' --exclude='/.github' --exclude='/ios/' --exclude='/node_modules/' \
             --exclude='/tests/' --exclude='/tools/' --exclude='/automation/' --exclude='/scripts/' \
-            --exclude='/cloudflare/' --exclude='/workers/' --exclude='/tmp/' --exclude='*.bak*' \
+            --exclude='/cloudflare/' --exclude='/workers/' --exclude='/tmp/' --exclude='/marketing/' --exclude='*.bak*' \
             ./ "$RUNNER_TEMP/site/"
           touch "$RUNNER_TEMP/site/.nojekyll"   # serve files as-is (no Jekyll)
           test -f "$RUNNER_TEMP/site/index.html" && test -f "$RUNNER_TEMP/site/CNAME"
