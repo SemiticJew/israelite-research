@@ -151,6 +151,11 @@
   window.gtag = window.gtag || gtag;
 
   gtag("js", new Date());
+  // Religious-education site: never build ad audiences or remarketing lists from
+  // visits (Google personalized-advertising policy, sensitive categories).
+  // Conversion measurement still works; no email or user data is ever sent.
+  gtag("set", "allow_ad_personalization_signals", false);
+  gtag("set", "allow_google_signals", false);
   gtag("config", "G-32TJCG51NH");
   gtag("config", "AW-18308821309");
 })();
