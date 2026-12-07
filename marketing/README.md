@@ -164,3 +164,11 @@ add the URL to `sitemap.xml`, and remove the draft test at the end of `tests/sho
 **Seller and policies:** under Printify's Pop-Up Store terms (https://printify.com/terms-storefront-merchant/, updated Oct 20, 2026), the merchant is "the seller and the merchant of record" and is responsible for refunds, returns and the return policy. Stripe processes payments. Printify offers no Merchant Center integration for Pop-Up Stores, so this feed is the path.
 
 **Feed:** a `shipping` column now comes from the store's own one-item checkout estimates (`merchant-center/shipping-observed.json`). Confirm those against Printify's rates before you upload. The Good Tree snapback is a "Personalize & Order" listing with no observed shipping.
+
+## 9. Done on 2026-12-06 (second pass)
+
+- Google Ads 217-532-6291: the five "AG |" campaigns were imported **Paused** using `google-ads/ad-grants-campaigns-web-upload.csv`. The web uploader needs an "EU political ads" column and rejects negative-keyword rows, so the 26 negatives (`ad-grants-negatives.txt`) went into a shared list, "AG | Off-mission negatives", which is attached to all five campaigns. Sitelinks are not uploaded yet. "Donate button click" is set to Secondary.
+- Open in Ads (needs the owner's decision): three pre-existing campaigns are **Enabled** (Bible Study & Israelite Research $329/day, Newsletter Growth $120/day, Christian Marxism | Book Launch $200/day), each with 0 impressions in 7 days. The only Primary conversion left is "Page view" (Misconfigured), which is not a meaningful Ad Grants conversion.
+- Merchant Center: none exists for israeliteresearch@gmail.com. Sign-up was started (sells online: https://semiticjew.org; no physical store) and stopped at the "Enter your business info" screen, whose Continue button accepts the Merchant Center Terms of Service.
+- contact@semiticjew.org: a test email sent from admin@semiticjew.org arrived in the Workspace inbox.
+- Returns page draft: `drafts/shop-returns.html` (noindex, has seller-name and address placeholders). The Printify store menu supports an "External" navigation item for linking it once it is published.
