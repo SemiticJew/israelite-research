@@ -243,3 +243,19 @@ add the URL to `sitemap.xml`, and remove the draft test at the end of `tests/sho
   - The signup section was removed from christian-marxism.html on 2026-11-18 (commit cbf98a37), when the book was published.
   - The Worker still uses INSERT OR IGNORE, so it can report new vs repeat signups via `meta.changes`.
   - Re-adding a pre-launch "reader goal" for a published book needs an owner decision.
+
+## 16. Study Edition registration: deployed (2026-12-07)
+- **Live:** https://semiticjew.org/study-resources/israelite-catechism-study-edition.html (noindex), plus the PDF at /assets/study/israelite-catechism-study-edition.pdf (commit b94ceb79). Linked from israelite-catechism.html and study-guides.html. The Catechism stays free online.
+- **Worker** `semitic-jew-book-readers` deployed (version 4c645a6b).
+  - The D1 migration 0002 created `registrations` (PK email+resource).
+  - Production probes reject: no token, no consent, a fake Turnstile token, a foreign origin. 0 rows after testing.
+- **Conversion:** "Study resource registration (server-confirmed)", Primary, label xVhjCOPcqMcdEL3iqZpE.
+  - Fires only on `created:true`, with transaction_id set to a random registration id.
+  - Donation submission and Newsletter are Secondary.
+- **Privacy:**
+  - Account-level enhanced conversions and enhanced conversions for leads are both turned **off** (they were on, with the tag auto-detecting form data).
+  - Site-wide `allow_ad_personalization_signals=false` and `allow_google_signals=false`; live hits show npa=1, ngs=1.
+  - No email or user_data is sent. The GA4 `sign_up` event carries only method=study_resource.
+- **Sitelink** "Free Study Edition" is on Brand, Biblical Research, Scripture and Logic, and Scripture Reading & Study (`google-ads/ad-grants-study-edition-sitelink-web-upload.csv`).
+- **Activation needs both** the campaign and its ad groups enabled (all ad groups are paused).
+  - Educational Publications (HOLD) and Good Tree stay paused.
