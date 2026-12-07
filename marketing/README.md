@@ -214,3 +214,18 @@ add the URL to `sitemap.xml`, and remove the draft test at the end of `tests/sho
 - **Newsletter sign-up form** (Contacts → Sign-up forms): Zeffy has **no redirect option** for sign-up forms; the editor offers only Form, Questions, Lists, Emails and Share. No change made. The "Zeffy newsletter signup" conversion cannot fire until Zeffy supports this or the form changes.
 - Guard verified: opening `donation-thank-you.html?confirmed=1` directly (no zeffy.com referrer) sent only the normal tag config and GA4 page events. No Ads conversion and no `donation_complete` were sent.
 - End-to-end proof needs one real donation through the form. No test donation was made. Campaigns stay paused until the owner authorizes activation.
+
+## 14. Conversion architecture findings (2026-12-07)
+- **Referrer blocker:** Zeffy serves `Referrer-Policy: same-origin`, on both its form and embed paths. Browsers therefore send **no referrer** when Zeffy redirects to semiticjew.org.
+  - The `js/include.js` guard requires a zeffy.com referrer, so it will block **every real donation conversion**.
+  - The guard has to change before activation; awaiting the owner's approval.
+- **Zeffy API and webhooks:**
+  - The API is read-only: Payments, Contacts, Campaigns.
+  - The only documented webhook is `payment.completed`. No sign-up or contact webhook is documented, and the API reference page didn't load.
+  - No gclid or referrer passthrough. UTMs are kept only on donation forms, as an answer-like field.
+  - So there is no zero-cost way to attribute newsletter signups to Ads.
+- **Own-site conversions:**
+  - No quizzes exist.
+  - The researcher application is a mailto form, which can't be tracked.
+  - Community accounts live in the app, which is off-limits.
+  - The book-launch reader signup (`js/book-readers.js`, Cloudflare Worker + Turnstile, server returns `ok:true`) is a genuine, server-confirmed signup on semiticjew.org. It is the best educational conversion candidate.
