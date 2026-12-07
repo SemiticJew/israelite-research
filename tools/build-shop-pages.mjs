@@ -314,5 +314,13 @@ mkdirSync(join(ROOT, 'shop'), { recursive: true });
 for (const p of data.products) writeFileSync(join(ROOT, 'shop', p.slug + '.html'), page(p, data.products));
 mkdirSync(join(ROOT, 'marketing/merchant-center'), { recursive: true });
 writeFileSync(join(ROOT, 'marketing/merchant-center/google-merchant-feed.tsv'), feed(data.products));
+// Public feed Merchant Center fetches daily: only rows with verified shipping.
+{
+  const lines = feed(data.products).split('\n');
+  const col = lines[0].split('\t').indexOf('shipping');
+  const kept = lines.filter((l, i) => i === 0 || (l && l.split('\t')[col]));
+  mkdirSync(join(ROOT, 'feeds'), { recursive: true });
+  writeFileSync(join(ROOT, 'feeds/google-merchant.tsv'), kept.join('\n') + '\n');
+}
 sitemap(data.products);
 console.log(`Built ${data.products.length} product pages, ${feed(data.products).trim().split('\n').length - 1} feed rows, sitemap updated.`);
