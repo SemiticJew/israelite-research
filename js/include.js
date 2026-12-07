@@ -424,3 +424,25 @@ if(window.isArticlePage()) {
  catalog.onload=()=>{const recent=document.createElement('script');recent.src='/js/author-recent.js';document.head.append(recent);const related=document.createElement('script');related.src='/js/article-related.js';document.head.append(related);};
  document.head.append(catalog);
 }
+
+
+// Zeffy completion conversions. Zeffy redirects here only after a successful
+// newsletter signup or donation. Count only arrivals from zeffy.com, once per session.
+(function(){
+  const kind = document.body && document.body.getAttribute("data-zeffy-conversion");
+  if (!kind) return;
+  const TARGETS = {
+    newsletter: "AW-18308821309/tMPXCKSp6sYdEL3iqZpE",
+    donation: "AW-18308821309/5NYCCKep6sYdEL3iqZpE"
+  };
+  const GA4_EVENTS = { newsletter: "sign_up", donation: "donation_complete" };
+  if (!TARGETS[kind]) return;
+  let fromZeffy = false;
+  try { fromZeffy = /(^|\.)zeffy\.com$/i.test(new URL(document.referrer).hostname); } catch (e) {}
+  if (!fromZeffy) return;
+  const key = "sj-zeffy-conv-" + kind;
+  try { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key, "1"); } catch (e) {}
+  if (typeof window.gtag !== "function") return;
+  window.gtag("event", "conversion", { send_to: TARGETS[kind] });
+  window.gtag("event", GA4_EVENTS[kind], { method: "zeffy" });
+})();
