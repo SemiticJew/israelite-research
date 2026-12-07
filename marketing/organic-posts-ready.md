@@ -1,4 +1,6 @@
-# Shop week posts: ready to review (not scheduled, not published)
+# Shop week posts: ready to post (Mon Dec 7 – Sun Dec 13, 2026)
+
+Add this line to every product caption: **Every Good Tree purchase funds Semitic Jew Inc., a 501(c)(3) nonprofit.** Don't mention the returns policy page until it's live.
 
 Every link below is final: copy it as-is. Instagram and TikTok take no caption links, so set the bio link to that day's Instagram/TikTok URL. Captions come from `organic-7-day-campaign.md`; prices are from the 2026-12-06 storefront snapshot.
 
@@ -55,11 +57,36 @@ TRIBE. | 12. Embroidered snapback from the Tribal Collection. Four colorways. Fr
 On-screen text: "Some statements don't need an explanation." Caption: TRIBE. | 12. from the Tribal Collection. Link in bio.
 ```
 
-### Day 2 · Tue Dec 8 · Newsletter #1
+### Day 2 · Tue Dec 8 · Newsletter #1 (full text, ready to send in Zeffy)
 
 ```
-Subject: New: the Heaven's Tribe collection
-Two hats (TRIBE. | 12. from $42.99, 12. | TRIBE. from $39.99), one paragraph on Genesis 49 linking to https://semiticjew.org/tanakh/chapter.html?book=genesis&ch=49, then two buttons. Button 1 → https://semiticjew.org/shop/tribe-12-embroidered-snapback.html?utm_source=newsletter&utm_medium=email&utm_campaign=2026-12-shop-week&utm_content=hats  Button 2 → https://semiticjew.org/shop/12-tribe-embroidered-snapback.html?utm_source=newsletter&utm_medium=email&utm_campaign=2026-12-shop-week&utm_content=hats-12-tribe
+Subject: Wear what you believe. Fund what we teach.
+Preview text: Good Tree hats, tees and hoodies. Every purchase supports free Scripture research.
+
+Shalom,
+
+Good Tree is our apparel line, and it belongs to Semitic Jew Inc., the 501(c)(3) nonprofit behind this newsletter. The proceeds from every order fund our mission: free Scripture research, study guides and teaching, open to everyone.
+
+"Wherefore by their fruits ye shall know them." (Matthew 7:20)
+
+HATS: The Tribal Collection
+TRIBE. | 12. Embroidered Snapback, from $42.99
+→ https://semiticjew.org/shop/tribe-12-embroidered-snapback.html?utm_source=newsletter&utm_medium=email&utm_campaign=2026-12-shop-week&utm_content=nl1-tribe-12
+12. | TRIBE. Embroidered Snapback, from $39.99
+→ https://semiticjew.org/shop/12-tribe-embroidered-snapback.html?utm_source=newsletter&utm_medium=email&utm_campaign=2026-12-shop-week&utm_content=nl1-12-tribe
+
+TEES: Known by the Fruit Vintage T-Shirt, from $27.99
+→ https://semiticjew.org/shop/good-tree-vintage-t-shirt.html?utm_source=newsletter&utm_medium=email&utm_campaign=2026-12-shop-week&utm_content=nl1-tee
+
+HOODIES: Known by the Fruit Vintage Hoodie, from $49.99
+→ https://semiticjew.org/shop/good-tree-vintage-hoodie.html?utm_source=newsletter&utm_medium=email&utm_campaign=2026-12-shop-week&utm_content=nl1-hoodie
+
+Every item is made to order and ships within the U.S. Damaged or wrong item? Email contact@semiticjew.org within 30 days of delivery and we'll replace or refund it.
+
+Shop everything: https://semiticjew.org/shop.html?utm_source=newsletter&utm_medium=email&utm_campaign=2026-12-shop-week&utm_content=nl1-all
+
+Thank you for supporting the work.
+Semitic Jew Inc.
 ```
 
 ### Day 2 · Tue Dec 8 · Instagram / Facebook

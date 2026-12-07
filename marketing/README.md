@@ -172,3 +172,12 @@ add the URL to `sitemap.xml`, and remove the draft test at the end of `tests/sho
 - Merchant Center: none exists for israeliteresearch@gmail.com. Sign-up was started (sells online: https://semiticjew.org; no physical store) and stopped at the "Enter your business info" screen, whose Continue button accepts the Merchant Center Terms of Service.
 - contact@semiticjew.org: a test email sent from admin@semiticjew.org arrived in the Workspace inbox.
 - Returns page draft: `drafts/shop-returns.html` (noindex, has seller-name and address placeholders). The Printify store menu supports an "External" navigation item for linking it once it is published.
+
+## 10. Done on 2026-12-07
+
+- Ads: the three legacy campaigns are **Paused** (not removed). Thirty sitelinks (6 × 5 AG campaigns) were applied from `google-ads/ad-grants-sitelinks-web-upload.csv`, which needs an "Asset action = Create new" column.
+- New Primary conversions: "Newsletter signup (Zeffy confirmed)" `AW-18308821309/tMPXCKSp6sYdEL3iqZpE` and "Donation completed (Zeffy confirmed)" `AW-18308821309/5NYCCKep6sYdEL3iqZpE`. Each is counted once per click at a nominal $1 value. They fire from `/newsletter-confirmed.html` and `/donation-thank-you.html` (noindex), handled in `js/include.js`, and only when the referrer is zeffy.com. **They won't fire until Zeffy redirects to these pages**, which is set on request through Zeffy support. Page view stays Primary until the first real conversion is recorded.
+- Merchant Center: business name entered, marketing opt-ins unchecked, waiting at the terms screen (owner clicks Continue).
+- Feed for submission: `merchant-center/google-merchant-feed-submit.tsv` has 105 of 108 rows. The 3 Good Tree snapback rows are excluded because their shipping is unverified: reading it at checkout requires the storefront's Personalize step, whose Continue button accepts the store's terms.
+- Returns policy is finalized in `drafts/shop-returns.html` (seller Semitic Jew Inc., proceeds statement) and awaits owner approval.
+- Organic: Newsletter #1 is now full text; the proceeds line goes on every product caption. Weekly report template: `weekly-shop-report.md`.
