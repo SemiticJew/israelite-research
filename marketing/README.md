@@ -229,3 +229,17 @@ add the URL to `sitemap.xml`, and remove the draft test at the end of `tests/sho
   - The researcher application is a mailto form, which can't be tracked.
   - Community accounts live in the app, which is off-limits.
   - The book-launch reader signup (`js/book-readers.js`, Cloudflare Worker + Turnstile, server returns `ok:true`) is a genuine, server-confirmed signup on semiticjew.org. It is the best educational conversion candidate.
+
+## 15. Conversion changes executed (2026-12-07)
+- **Donations:** the referrer check is removed (commit 7c04fd6f).
+  - A click on a zeffy.com donation link on semiticjew.org stores a timestamp. The thank-you page (`?confirmed=1`) counts once, only within 3 h of that click, then clears it.
+  - The GA4 event is now `donation_submitted`.
+  - The Ads action is renamed **"Donation submission (Zeffy redirect)"** (Primary, counts One).
+  - It is a submission, not a completed donation: ACH redirects before clearing.
+  - Completed donations = Zeffy Payments with status=succeeded, from the dashboard or `GET /api/v1/payments?status=succeeded`.
+- **Zeffy `payment.completed` webhook:** authoritative for completion, but its payload carries no gclid/UTM passthrough that's documented, so it can't be credited to Ads clicks. Use it (or the Payments API) for reconciliation and reporting only. No receiver built: it would need a new endpoint and adds no ad attribution.
+- **Newsletter:** the Ads action "Newsletter signup (Zeffy confirmed)" is now **Secondary**. Its unreachable tag was removed from include.js. Report subscribers from Zeffy → Contacts → Sign-up forms; there were 21 total on Dec 7.
+- **Book reader signup: NOT implemented.**
+  - The signup section was removed from christian-marxism.html on 2026-11-18 (commit cbf98a37), when the book was published.
+  - The Worker still uses INSERT OR IGNORE, so it can report new vs repeat signups via `meta.changes`.
+  - Re-adding a pre-launch "reader goal" for a published book needs an owner decision.
