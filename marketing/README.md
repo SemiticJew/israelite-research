@@ -268,3 +268,18 @@ add the URL to `sitemap.xml`, and remove the draft test at the end of `tests/sho
 - **Still paused:** AG | Good Tree Apparel, AG | Educational Publications (HOLD), and the 3 legacy campaigns.
 - **Follow-up:** each campaign must keep a click-through rate of at least 5% per month and have at least 1 conversion per month. Check after 2–4 weeks.
 - **Status lag (checked 2:11 PM):** the campaigns still showed "Not eligible – All ad groups are paused". Change history records 13 ad groups enabled (1:43 and 1:44 PM), and all 13 ad groups and their ads show Eligible, so the campaign label is lagging. If it still shows after 24 hours, investigate further.
+
+## 18. Initiative closeout (2026-12-07)
+**Final state**
+- **Ad Grants (217-532-6291):** 4 educational campaigns ENABLED (Brand; Biblical Research & Israelite History; Scripture and Logic; Scripture Reading & Study), with all 13 ad groups enabled. Budgets stay at $100/day each by owner decision. Maximize conversions; Google Search only; United States.
+- **Paused:** AG | Good Tree Apparel, AG | Educational Publications (HOLD), and the legacy Newsletter Growth, Bible Study & Israelite Research, and Christian Marxism | Book Launch campaigns.
+- **Conversions:** the Primary conversion is "Study resource registration (server-confirmed)". Donation submission, newsletter, Donate click and page view are Secondary. Enhanced conversions (both kinds) are off. Ad personalization and Google signals are off site-wide.
+- **Deployed:** Study Edition page, PDF and privacy section (b94ceb79); Worker `semitic-jew-book-readers` with D1 `registrations`; donation click-intent tracking (7c04fd6f); shop pages, the returns policy and the proceeds disclosure (sections 10–12).
+- **Merchant Center:** domain verified and claimed; return policy verified; 105 variants submitted and under review.
+- **Spend:** $0 personal. Billing says "We don't bill you".
+
+**Monitoring (no further work authorized)**
+1. Campaign eligibility and impressions. The campaign labels lagged behind the ad groups at 2:11 PM on Dec 7; investigate if "Not eligible" persists after 24 hours. Ad Grants requires a CTR of at least 5% per month and at least 1 conversion per month.
+2. Merchant Center approval of the 105 product variants.
+3. The first genuine Study Edition registration conversion (none so far; no test conversions were made).
+4. Merchandise sales and nonprofit proceeds (Printify Orders; exclude the owner's order #29787257.4).
