@@ -437,6 +437,9 @@ if(window.isArticlePage()) {
   };
   const GA4_EVENTS = { newsletter: "sign_up", donation: "donation_complete" };
   if (!TARGETS[kind]) return;
+  // Zeffy is asked to redirect to ?confirmed=1 only after a successful submission;
+  // require both that parameter and a zeffy.com referrer so plain visits never count.
+  if (new URLSearchParams(location.search).get("confirmed") !== "1") return;
   let fromZeffy = false;
   try { fromZeffy = /(^|\.)zeffy\.com$/i.test(new URL(document.referrer).hostname); } catch (e) {}
   if (!fromZeffy) return;
