@@ -259,3 +259,11 @@ add the URL to `sitemap.xml`, and remove the draft test at the end of `tests/sho
 - **Sitelink** "Free Study Edition" is on Brand, Biblical Research, Scripture and Logic, and Scripture Reading & Study (`google-ads/ad-grants-study-edition-sitelink-web-upload.csv`).
 - **Activation needs both** the campaign and its ad groups enabled (all ad groups are paused).
   - Educational Publications (HOLD) and Good Tree stay paused.
+
+## 17. Educational campaigns activated (2026-12-07)
+- **Enabled:** AG | Brand - Semitic Jew; Biblical Research & Israelite History; Scripture and Logic; Scripture Reading & Study, plus all 13 of their ad groups. All ad groups show "Eligible".
+- **Billing:** the billing page says "We don't bill you" (an Ad Grants account with no payment method).
+- **Settings:** Search only (Google search network), United States, Maximize conversions, no target CPA. Budget $100/day each, which is within the grant's $10,000/month.
+- **Goals:** account defaults. "Study resource registration (server-confirmed)" is the only Primary conversion.
+- **Still paused:** AG | Good Tree Apparel, AG | Educational Publications (HOLD), and the 3 legacy campaigns.
+- **Follow-up:** each campaign must keep a click-through rate of at least 5% per month and have at least 1 conversion per month. Check after 2–4 weeks.
