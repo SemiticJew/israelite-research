@@ -1,6 +1,6 @@
 {
  "observed": "2026-12-06",
- "method": "One unit added to the cart on goodtree.semiticjew.org, then the 'Shipping (estimated)' line read on the checkout page before any address was entered. Not Printify's published rate table: confirm in Printify (product > Shipping) before submitting, and check Alaska, Hawaii and US territories, which may cost more.",
+ "method": "Buyer price = the cheapest (Economy) shipping the store charges for one item, read from the checkout 'Shipping (estimated)' line. Cross-checked with a real order: Printify order #29787257.3 (hoodie) recorded 'Shipping Total (Economy) USD 8.39'. Buyers may instead choose Standard (costs more). printifyRates are Printify's catalog rates to the merchant (US, per order: first item / each additional), read from Printify's product-catalog-service for each blueprint/print provider.",
  "country": "US",
  "currency": "USD",
  "firstItem": {
@@ -12,6 +12,75 @@
   "good-tree-embroidered-snapback": null
  },
  "notes": {
-  "good-tree-embroidered-snapback": "A 'Personalize & Order' listing: it can't be added to the cart without personalization, so no estimate was read. Leave its shipping blank until confirmed."
+  "good-tree-embroidered-snapback": "Personalize & Order listing: no checkout reading. Printify charges the same rates as the OTTO hats (economy 4.69), whose buyer price is $4.89, so $4.89 is likely but unconfirmed; left blank pending approval."
+ },
+ "verified": "2026-12-06",
+ "printifyRates": {
+  "good-tree-vintage-hoodie": {
+   "blueprint": "2253/217",
+   "economy": [
+    7.99,
+    2.09
+   ],
+   "standard": [
+    10.39,
+    2.49
+   ]
+  },
+  "good-tree-crewneck-sweatshirt": {
+   "blueprint": "49/99",
+   "economy": [
+    7.39,
+    2.09
+   ],
+   "standard": [
+    8.79,
+    2.09
+   ]
+  },
+  "good-tree-vintage-t-shirt": {
+   "blueprint": "10666/99",
+   "economy": [
+    3.99,
+    2.09
+   ],
+   "standard": [
+    4.95,
+    2.4
+   ]
+  },
+  "good-tree-embroidered-snapback": {
+   "blueprint": "5637/99",
+   "economy": [
+    4.69,
+    2.09
+   ],
+   "standard": [
+    5.09,
+    2.19
+   ]
+  },
+  "tribe-12-embroidered-snapback": {
+   "blueprint": "2041/99",
+   "economy": [
+    4.69,
+    2.09
+   ],
+   "standard": [
+    5.09,
+    2.19
+   ]
+  },
+  "12-tribe-embroidered-snapback": {
+   "blueprint": "2041/99",
+   "economy": [
+    4.69,
+    2.09
+   ],
+   "standard": [
+    5.09,
+    2.19
+   ]
+  }
  }
 }
