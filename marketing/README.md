@@ -208,3 +208,9 @@ add the URL to `sitemap.xml`, and remove the draft test at the end of `tests/sho
 - 7-day dashboard (Dec 1–7): https://claude.ai/artifact/V25ctsVur7vDGNDm6FpAqt. Source data: `dashboard/7day-2026-12-01_07.csv`.
   - 0 impressions, 0 clicks, 0 customer orders, $0 revenue, $0 net proceeds.
   - Order #29787257.4 (Dec 4) was placed by the owner and is excluded.
+
+## 13. Zeffy redirects (2026-12-07)
+- **Donation campaign** "Expand Educational Media & Production Capacity": "Redirect to your own thank-you page" is **on**, set to `https://semiticjew.org/donation-thank-you.html?confirmed=1` and applied to this campaign only. Re-opening the editor shows the setting saved.
+- **Newsletter sign-up form** (Contacts → Sign-up forms): Zeffy has **no redirect option** for sign-up forms; the editor offers only Form, Questions, Lists, Emails and Share. No change made. The "Zeffy newsletter signup" conversion cannot fire until Zeffy supports this or the form changes.
+- Guard verified: opening `donation-thank-you.html?confirmed=1` directly (no zeffy.com referrer) sent only the normal tag config and GA4 page events. No Ads conversion and no `donation_complete` were sent.
+- End-to-end proof needs one real donation through the form. No test donation was made. Campaigns stay paused until the owner authorizes activation.
