@@ -263,7 +263,8 @@ add the URL to `sitemap.xml`, and remove the draft test at the end of `tests/sho
 ## 17. Educational campaigns activated (2026-12-07)
 - **Enabled:** AG | Brand - Semitic Jew; Biblical Research & Israelite History; Scripture and Logic; Scripture Reading & Study, plus all 13 of their ad groups. All ad groups show "Eligible".
 - **Billing:** the billing page says "We don't bill you" (an Ad Grants account with no payment method).
-- **Settings:** Search only (Google search network), United States, Maximize conversions, no target CPA. Budget $100/day each, which is within the grant's $10,000/month.
+- **Settings:** Search only (Google search network), United States, Maximize conversions, no target CPA. Budget $100/day each ($400/day combined). That is above the grant cap of about $329/day ($10,000/month); Google caps spending at the grant, so there is no charge risk.
 - **Goals:** account defaults. "Study resource registration (server-confirmed)" is the only Primary conversion.
 - **Still paused:** AG | Good Tree Apparel, AG | Educational Publications (HOLD), and the 3 legacy campaigns.
 - **Follow-up:** each campaign must keep a click-through rate of at least 5% per month and have at least 1 conversion per month. Check after 2–4 weeks.
+- **Status lag (checked 2:11 PM):** the campaigns still showed "Not eligible – All ad groups are paused". Change history records 13 ad groups enabled (1:43 and 1:44 PM), and all 13 ad groups and their ads show Eligible, so the campaign label is lagging. If it still shows after 24 hours, investigate further.
