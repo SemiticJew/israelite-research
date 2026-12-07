@@ -426,26 +426,25 @@ if(window.isArticlePage()) {
 }
 
 
-// Zeffy completion conversions. Zeffy redirects here only after a successful
-// newsletter signup or donation. Count only arrivals from zeffy.com, once per session.
+// Zeffy donation submissions. Zeffy sends Referrer-Policy: same-origin, so the
+// referrer is always empty on arrival and cannot be used. Instead, a click on a
+// zeffy.com donation link on this site records an intent timestamp; the thank-you
+// page (?confirmed=1, reached only via Zeffy's post-submission redirect) counts
+// once within 3 hours of that click, then clears it. This is a SUBMISSION, not a
+// completed donation: ACH payments redirect before they clear. Completed donations
+// are reported from Zeffy Payments (status=succeeded), never from this page.
 (function(){
-  const kind = document.body && document.body.getAttribute("data-zeffy-conversion");
-  if (!kind) return;
-  const TARGETS = {
-    newsletter: "AW-18308821309/tMPXCKSp6sYdEL3iqZpE",
-    donation: "AW-18308821309/5NYCCKep6sYdEL3iqZpE"
-  };
-  const GA4_EVENTS = { newsletter: "sign_up", donation: "donation_complete" };
-  if (!TARGETS[kind]) return;
-  // Zeffy is asked to redirect to ?confirmed=1 only after a successful submission;
-  // require both that parameter and a zeffy.com referrer so plain visits never count.
+  const KEY = "sj-zeffy-donation-intent";
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest && e.target.closest('a[href*="zeffy.com"][href*="donation-form"]');
+    if (a) { try { localStorage.setItem(KEY, String(Date.now())); } catch (err) {} }
+  }, true);
+  if (!document.body || document.body.getAttribute("data-zeffy-conversion") !== "donation") return;
   if (new URLSearchParams(location.search).get("confirmed") !== "1") return;
-  let fromZeffy = false;
-  try { fromZeffy = /(^|\.)zeffy\.com$/i.test(new URL(document.referrer).hostname); } catch (e) {}
-  if (!fromZeffy) return;
-  const key = "sj-zeffy-conv-" + kind;
-  try { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key, "1"); } catch (e) {}
+  let t = 0;
+  try { t = Number(localStorage.getItem(KEY)) || 0; localStorage.removeItem(KEY); } catch (err) { return; }
+  if (!t || Date.now() - t > 3 * 3600 * 1000) return;
   if (typeof window.gtag !== "function") return;
-  window.gtag("event", "conversion", { send_to: TARGETS[kind] });
-  window.gtag("event", GA4_EVENTS[kind], { method: "zeffy" });
+  window.gtag("event", "conversion", { send_to: "AW-18308821309/5NYCCKep6sYdEL3iqZpE" });
+  window.gtag("event", "donation_submitted", { method: "zeffy" });
 })();
