@@ -1,6 +1,6 @@
 # Shop week posts: ready to post (Mon Dec 7 – Sun Dec 13, 2026)
 
-Add this line to every product caption: **Every Good Tree purchase funds Semitic Jew Inc., a 501(c)(3) nonprofit.** Don't mention the returns policy page until it's live.
+Add this line to every product caption: **Every Good Tree purchase funds Semitic Jew Inc., a 501(c)(3) nonprofit.** Returns policy (live): https://semiticjew.org/shop-returns.html
 
 Every link below is final: copy it as-is. Instagram and TikTok take no caption links, so set the bio link to that day's Instagram/TikTok URL. Captions come from `organic-7-day-campaign.md`; prices are from the 2026-12-06 storefront snapshot.
 
@@ -34,6 +34,7 @@ Every link below is final: copy it as-is. Instagram and TikTok take no caption l
 ```
 TRIBE. on the front. 12. on the side. Inspired by the twelve tribes of Israel.
 Structured five-panel snapback, embroidered in coordinated colors. Four colorways, from $42.99.
+Every purchase funds Semitic Jew Inc., a 501(c)(3) nonprofit.
 Shop: link in bio · #HeavensTribe #TribalCollection
 ```
 
@@ -42,6 +43,7 @@ Shop: link in bio · #HeavensTribe #TribalCollection
 ```
 TRIBE. on the front. 12. on the side. Inspired by the twelve tribes of Israel.
 Structured five-panel snapback, embroidered in coordinated colors. Four colorways, from $42.99.
+Every purchase funds Semitic Jew Inc., a 501(c)(3) nonprofit.
 Shop: https://semiticjew.org/shop/tribe-12-embroidered-snapback.html?utm_source=facebook&utm_medium=social&utm_campaign=2026-12-shop-week&utm_content=d1-post
 ```
 
