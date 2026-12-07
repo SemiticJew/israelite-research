@@ -189,3 +189,22 @@ add the URL to `sitemap.xml`, and remove the draft test at the end of `tests/sho
 - Zeffy redirect request sent from admin@semiticjew.org to contact@zeffy.com, asking for redirects to `?confirmed=1`. Conversions fire only when **both** `confirmed=1` and a zeffy.com referrer are present, once per session.
 - Ads conversions: both Zeffy conversions are set to "Don't use a value" (the $1 is removed). Page view and Donate click are Secondary. Both Zeffy conversions are Primary and awaiting conversions.
 - Good Tree Ad Grants evaluation: possible as one small, separate campaign landing on semiticjew.org/shop pages (nonprofit-owned domain, proceeds disclosure live, merch not the site's main purpose). Keywords must be mission/merch-specific (e.g. "twelve tribes hat", "scripture apparel"), never generic apparel terms. Not built; it should start only after the four educational campaigns show compliant CTR (5%+).
+
+## 12. Done on 2026-12-07 (final execution pass)
+- Merchant Center 5926082352: semiticjew.org is **Verified and Claimed**. The US return policy was corrected to match /shop-returns.html: defective items only, no exchanges, free, URL with no tracking parameters. Google shows it as **Verified**. 105 products are **under review**, 0 disapproved so far. The 3 Good Tree snapback variants stay out of the feed. No Performance Max or other paid campaign was created.
+- Ads: **AG | Good Tree Apparel (nonprofit shop)** has been created **PAUSED** (`google-ads/ad-grants-good-tree-web-upload.csv`).
+  - 2 ad groups (Tribal Collection Hats; Known by the Fruit Apparel), 12 mission-specific phrase keywords and 4 RSAs that state the 501(c)(3) proceeds.
+  - Landing pages are semiticjew.org/shop/*.html with utm_campaign=good-tree.
+  - 4 sitelinks: Tribal hats, Tees, Returns, Mission.
+  - Shared list "AG | Off-mission negatives" is attached.
+  - The $20/day budget is the Ad Grants allotment, not paid spend. All campaigns stay paused until a real Zeffy conversion is recorded.
+- Zeffy reply (Dec 7, 12:26 AM):
+  - The redirect is **self-service**: Campaign editor → Advanced settings → More options → "Redirect to your own thank-you page".
+  - Zeffy found no Zeffy account linked to admin@semiticjew.org.
+  - Inside the website embed, the thank-you page loads **inside the iframe**, and the page's own tag still fires there.
+  - ACH donations redirect when the payment is started, before the funds clear.
+  - Still open: someone signed in to Zeffy must set both redirects.
+- Day 1 images and captions: `marketing/posts-ready/2026-12-07-day1/`. Newsletter #1 for review: `marketing/posts-ready/newsletter-1-2026-12-08.md`.
+- 7-day dashboard (Dec 1–7): https://claude.ai/artifact/V25ctsVur7vDGNDm6FpAqt. Source data: `dashboard/7day-2026-12-01_07.csv`.
+  - 0 impressions, 0 clicks, 0 customer orders, $0 revenue, $0 net proceeds.
+  - Order #29787257.4 (Dec 4) was placed by the owner and is excluded.
