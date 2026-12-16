@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'sj-pwa-v195';
+const CACHE_VERSION = 'sj-pwa-v194';
 const APP_SHELL_CACHE = `${CACHE_VERSION}-shell`;
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
 
@@ -84,9 +84,7 @@ const APP_SHELL_ASSETS = [
   '/favicon-32x32.png',
   '/apple-touch-icon.png',
   '/android-chrome-192x192.png',
-  '/android-chrome-512x512.png',
-  '/android-chrome-maskable-192x192.png',
-  '/android-chrome-maskable-512x512.png'
+  '/android-chrome-512x512.png'
 ];
 
 const APP_SHELL = [
