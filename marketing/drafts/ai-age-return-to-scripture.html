@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="">
+<head>
+<!--
+ARTICLE TEMPLATE STANDARD
+
+Use this file as the base for new Semitic Jew articles.
+
+Replace:
+ARTICLE_TITLE
+ARTICLE_DESCRIPTION
+ARTICLE_SLUG
+ARTICLE_IMAGE-700x394.jpg
+
+Image standard:
+700 × 394 px
+
+Bible references:
+Use regular text, not italics.
+Correct: Gen 1:1, Ex 20:8–11, John 17:17
+Avoid italicizing Bible references: Gen 1:1
+
+Recommended article order:
+1. Opening claim
+2. Pullquote
+3. Major section headings
+4. Conclusion
+5. Bibliography / footnotes
+-->
+
+<meta charset="utf-8"/>
+<!-- DRAFT for editorial review: remove the robots noindex line below and list the article (see marketing/README.md) to publish. -->
+<meta name="robots" content="noindex"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>In the Age of Artificial Intelligence, Why Are People Returning to Scripture? — Semitic Jew</title>
+
+<!-- Open Graph -->
+<meta property="og:title" content="In the Age of Artificial Intelligence, Why Are People Returning to Scripture? — Semitic Jew"/>
+<meta property="og:description" content="Bible sales hit a 21-year high as AI entered everyday life. What the data shows, what it does not, and how Scripture and logic answer the moment."/>
+<meta property="og:image" content="https://semiticjew.org/images/articles/ai-return-to-scripture-social-1200x630.png"/>
+<meta property="og:type" content="article"/>
+<meta property="og:url" content="https://semiticjew.org/articles/ai-age-return-to-scripture.html"/>
+<meta property="og:site_name" content="Semitic Jew"/>
+<meta property="article:published_time" content="2026-12-06"/>
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="In the Age of Artificial Intelligence, Why Are People Returning to Scripture? — Semitic Jew"/>
+<meta name="twitter:description" content="Bible sales hit a 21-year high as AI entered everyday life. What the data shows, what it does not, and how Scripture and logic answer the moment."/>
+<meta name="twitter:image" content="https://semiticjew.org/images/articles/ai-return-to-scripture-social-1200x630.png"/>
+<meta name="twitter:site" content="@semitic_jew"/>
+<meta name="twitter:creator" content="@semitic_jew"/>
+
+<link rel="stylesheet" href="/styles.css"/>
+
+<style>
+  .article-head { text-align:center; margin:0 0 .75rem }
+  .article-date { color:#6b7280; margin:.25rem 0 0; font-size:.95rem }
+  .article-title { margin:.25rem 0 0 }
+
+  .meta-row { display:flex; align-items:center; justify-content:space-between; gap:1rem; margin:.75rem 0 1.25rem }
+  .author-inline { display:flex; align-items:center; gap:.6rem }
+  .author-avatar { border-radius:999px; flex:0 0 auto }
+  .byline-name { font-weight:600 }
+  .byline-meta { color:#6b7280 }
+  .author-info-btn { background:none; border:none; padding:0; margin:0; display:inline-flex; align-items:center; cursor:pointer; color:inherit }
+  .author-info-btn svg { width:18px; height:18px; display:block }
+
+  .share-min { display:flex; gap:.5rem; margin-left:auto }
+  .share-btn { display:inline-flex; align-items:center; justify-content:center; padding:.4rem .5rem; border-radius:10px; border:1px solid #e6ebf2; background:#fff }
+  .share-btn:hover { background:#f8fafc }
+
+  /* Fullscreen modal */
+  .modal-overlay{ position:fixed; inset:0; display:none; background:rgba(17,24,39,.6); z-index:1000 }
+  .modal-overlay[aria-hidden="false"]{ display:block }
+  .modal-card{
+    position:relative; margin:6vh auto; width:min(92vw, 900px); max-height:88vh;
+    background:#fff; border-radius:14px; box-shadow:0 20px 50px rgba(0,0,0,.35);
+    overflow:hidden; display:flex; flex-direction:column;
+  }
+  .modal-close{
+    position:absolute; top:10px; right:10px;
+    border:0; background:transparent; cursor:pointer;
+    display:inline-flex; align-items:center; justify-content:center;
+    width:36px; height:36px; border-radius:50%;
+  }
+  .modal-close:hover{ background:#f3f4f6 }
+
+  .modal-body{
+    padding:22px;
+    overflow:auto;
+    display:grid;
+    grid-template-columns:320px 1fr;
+    gap:32px;
+    align-items:stretch;
+    min-height:60vh;
+  }
+  @media (max-width: 720px){
+    .modal-body{ grid-template-columns:1fr; min-height:unset; }
+  }
+
+  /* Left column (centered vertically) */
+  .author-pane {
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    padding-right:12px; text-align:center;
+  }
+  .ap-avatar{ width:120px; height:120px; border-radius:999px; object-fit:cover; display:block; margin:0 auto .6rem }
+  .ap-name-row{ display:inline-flex; align-items:center; gap:.5rem; justify-content:center; margin:0 auto .25rem; }
+  .ap-name{ font-weight:700; font-size:1.1rem }
+  .author-x-head{
+    display:inline-flex; align-items:center; justify-content:center;
+    text-decoration:none; color: var(--brand-accent, var(--brand-primary, #054A91));
+  }
+  .author-x-head svg{ width:18px; height:18px }
+  .ap-text{ color:#0b2340; line-height:1.55; margin:.5rem auto 0; max-width:42ch }
+
+  /* Right column */
+  .author-list{
+    display:flex; flex-direction:column; min-height:0; padding-left:12px;
+  }
+  .author-list h4{ margin:.25rem 0 .5rem; font-size:1rem }
+  .author-list ul{ list-style:none; padding:0; margin:0; flex:1 1 auto; }
+  .author-list li{
+    margin:0; padding:.6rem 0;
+    border-top:1px solid #e6ebf2;
+  }
+  .author-list li:first-child{ border-top:0; }
+  .ra-title{
+    font-weight:700; text-decoration:none; display:inline-block;
+  }
+  .ra-title:hover{ text-decoration:underline; }
+  .ra-meta{
+    display:block; margin-top:.15rem; font-size:.9rem; color:#6b7280;
+  }
+
+  /* Button centered at base of right column */
+  .more-by-btn{
+    margin-top:auto; display:inline-block;
+    padding:.55rem .9rem; border-radius:10px;
+    border:1px solid #e6ebf2; background:#fff;
+    text-decoration:none; font-weight:600;
+    align-self:center;
+  }
+  .more-by-btn:hover{ text-decoration:none; }
+
+  /* Bibliography styles */
+  .footnotes{ font-size:.92rem }
+  .biblio-list p{ margin:.5rem 0; }
+  .footnotes .backref{ text-decoration:none; border-bottom:0; margin-left:.4rem; }
+  .footnotes .backref .badge{
+    display:inline-block; font-size:.8rem; line-height:1; padding:.18rem .38rem;
+    border:1px solid #e6ebf2; border-radius:6px;
+  }
+  .biblio-divider{ border:0; height:1px; background:#e6ebf2; margin:1.2rem 0 .8rem }
+
+  /* Also ensure inline citation refs (if present) are un-underlined */
+  .footnote-ref a{ text-decoration:none; border-bottom:0 }
+  .footnote-ref a:hover{ text-decoration:none }
+
+  .article-abstract{
+    margin:0 0 1.2rem;
+    padding:1rem 1rem 1rem 1.1rem;
+    border-left:4px solid var(--accent, #F17300);
+    background:#f8fafc;
+    color:#111827;
+  }
+
+  .article-abstract h2{
+    margin:0 0 .45rem;
+    color:#111827;
+    font-size:1.02rem;
+    line-height:1.2;
+    letter-spacing:0;
+    text-transform:none;
+  }
+
+  .article-abstract p{
+    margin:0;
+    color:#111827;
+    line-height:1.65;
+  }
+
+  html[data-theme="dark"] .article-abstract{
+    background:#0f1a2b;
+    color:#f8fafc;
+    border-left-color:var(--accent, #F17300);
+  }
+
+  html[data-theme="dark"] .article-abstract h2,
+  html[data-theme="dark"] .article-abstract p{
+    color:#f8fafc;
+  }
+/* Article breadcrumb rhythm: breadcrumb inside article main */
+body.article-doc main.article-page{
+  padding-top:40px !important;
+}
+
+body.article-doc main.article-page > .breadcrumbs{
+  margin:0 auto 18px !important;
+  padding:0 16px !important;
+}
+
+body.article-doc main.article-page > .breadcrumbs + .article-shell{
+  margin-top:0 !important;
+}
+
+@media(max-width:700px){
+  body.article-doc main.article-page{
+    padding-top:30px !important;
+  }
+
+  body.article-doc main.article-page > .breadcrumbs{
+    margin:0 0 14px !important;
+    padding:0 2px 8px !important;
+  }
+}
+
+
+/* === Standard Article Template Modal Refinement === */
+.modal-card{
+  border:1px solid rgba(230,235,242,.95);
+}
+
+.modal-close{
+  color:#0b2340;
+}
+
+.modal-body{
+  background:
+    radial-gradient(circle at top left, rgba(241,115,0,.08), transparent 32%),
+    #ffffff;
+}
+
+.author-pane{
+  border-right:1px solid #e6ebf2;
+}
+
+.ap-avatar{
+  border:3px solid #ffffff;
+  box-shadow:0 12px 28px rgba(5,74,145,.16);
+}
+
+.ap-name{
+  color:#0b2340;
+  font-weight:900;
+}
+
+.ap-role{
+  display:block;
+  margin:.15rem 0 .45rem;
+  color:#6b7280;
+  font-size:.82rem;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+}
+
+.author-list h4{
+  color:#0b2340;
+  font-weight:900;
+  letter-spacing:-.02em;
+}
+
+.ra-title{
+  color:#0b2340;
+}
+
+.ra-title:hover{
+  color:var(--accent);
+  text-decoration:none;
+}
+
+.more-by-btn{
+  color:#0b2340;
+}
+
+.more-by-btn:hover{
+  color:var(--accent);
+}
+
+html[data-theme="dark"] .modal-card{
+  background:#07111f;
+  border-color:rgba(255,255,255,.14);
+}
+
+html[data-theme="dark"] .modal-body{
+  background:
+    radial-gradient(circle at top left, rgba(241,115,0,.18), transparent 32%),
+    #07111f;
+}
+
+html[data-theme="dark"] .modal-close,
+html[data-theme="dark"] .ap-name,
+html[data-theme="dark"] .author-list h4,
+html[data-theme="dark"] .ra-title,
+html[data-theme="dark"] .more-by-btn{
+  color:#ffffff !important;
+}
+
+html[data-theme="dark"] .author-pane{
+  border-right-color:rgba(255,255,255,.14);
+}
+
+html[data-theme="dark"] .ap-text,
+html[data-theme="dark"] .ap-role,
+html[data-theme="dark"] .ra-meta{
+  color:rgba(255,255,255,.72) !important;
+}
+
+html[data-theme="dark"] .more-by-btn{
+  background:#0f1a2b;
+  border-color:rgba(255,255,255,.16);
+}
+
+@media(max-width:720px){
+  .author-pane{
+    border-right:0;
+    border-bottom:1px solid #e6ebf2;
+    padding:0 0 18px;
+  }
+
+  html[data-theme="dark"] .author-pane{
+    border-bottom-color:rgba(255,255,255,.14);
+  }
+}
+
+</style>
+<link rel="stylesheet" href="/css/sj-tokens.css"/>
+<link rel="stylesheet" href="/css/article.css"/>
+<link rel="icon" type="image/x-icon" href="/favicon.ico?v=sj3"/>
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=sj3"/>
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=sj3"/>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=sj3"/>
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=sj3"/>
+<link rel="manifest" href="/site.webmanifest"/>
+<meta name="theme-color" content="#054A91"/>
+
+<!-- page-meta (added by tools/apply_page_meta.py) -->
+<link rel="canonical" href="https://semiticjew.org/articles/ai-age-return-to-scripture.html"/>
+<meta name="description" content="Bible sales hit a 21-year high as AI entered everyday life. What the data shows, what it does not, and how Scripture and logic answer the moment."/>
+</head>
+
+<body class="article-doc" data-page="article">
+<div id="site-header"></div>
+
+<main class="article-page">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="/index.html">Home</a>
+    <span class="sep">›</span>
+    <a href="/articles.html">Articles</a>
+    <span class="sep">›</span>
+    <span class="current">In the Age of Artificial Intelligence, Why Are People Returning to Scripture?</span>
+  </nav>
+  
+  <article class="article-shell" itemscope itemtype="https://schema.org/Article">
+  <header class="article-head">
+    <p class="article-date"><time datetime="2026-12-06" itemprop="datePublished">December 6, 2026</time></p>
+    <h1 class="article-title" itemprop="headline">In the Age of Artificial Intelligence, Why Are People Returning to Scripture?</h1>
+  </header>
+
+  <figure class="hero-image" itemprop="image" itemscope itemtype="https://schema.org/ImageObject">
+    <img alt="In the Age of Artificial Intelligence, Why Are People Returning to Scripture?" height="394" src="/images/articles/ai-return-to-scripture-700x394.png" width="700"/>
+    <meta content="/images/articles/ai-return-to-scripture-700x394.png" itemprop="url"/>
+  </figure>
+
+  <div class="meta-row">
+    <div class="author-inline">
+      <img alt="Semitic Jew" class="author-avatar" height="40" src="/images/authors/semitic-jew.jpg" width="40"/>
+      <span class="byline-name">Semitic Jew</span>
+      <span class="byline-meta">• Article</span>
+      <button aria-label="About the author" class="author-info-btn" id="author-info" type="button">
+        <svg aria-hidden="true" viewBox="0 0 20 20">
+          <g fill="currentColor" fill-rule="evenodd" stroke="none">
+            <path d="M6,6 L3,6 L3,7 L6,7 L6,13 L7,13 L7,7 L13,7 L13,6 L7,6 L7,4 L6,4 L6,6 Z 
+                     M14,13 L14,6 L13,6 L13,13 L6,13 L6,14 L13,14 L13,16 L14,16 L14,14 L17,14 L17,13 L14,13 Z 
+                     M3,16 L14,16 L14,17 L3,17 L3,16 Z 
+                     M3,7 L4,7 L4,16 L3,16 L3,7 Z 
+                     M6,3 L16,3 L16,4 L6,4 L6,3 Z 
+                     M16,3 L17,3 L17,13 L16,13 L16,3 Z"></path>
+          </g>
+        </svg>
+      </button>
+    </div>
+
+    <div aria-label="Share" class="share-min">
+      <a aria-label="Share on X" class="share-btn" href="#" id="share-x" rel="noopener" target="_blank">
+        <svg aria-hidden="true" height="16" viewBox="0 0 24 24" width="16"><path d="M4 4l16 16M20 4L4 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg>
+      </a>
+      <a aria-label="Share on Facebook" class="share-btn" href="#" id="share-fb" rel="noopener" target="_blank">
+        <svg aria-hidden="true" height="16" viewBox="0 0 24 24" width="16"><path d="M15 3h-2.2A3.8 3.8 0 009 6.8V9H7v4h2v8h4v-8h3l1-4h-4V7a1 1 0 011-1H16V3h-1z" fill="currentColor"></path></svg>
+      </a>
+      <button aria-label="Copy link" class="share-btn" id="share-copy" type="button" title="Copy link">
+        <!-- Repaired Copy icon: overlapping rectangles -->
+        <svg aria-hidden="true" height="16" viewBox="0 0 24 24" width="16">
+          <path d="M9 3h9a2 2 0 0 1 2 2v9h-2V5H9V3z" fill="currentColor"></path>
+          <rect x="4" y="8" width="12" height="12" rx="2" ry="2" fill="none" stroke="currentColor" stroke-width="2"></rect>
+        </svg>
+      </button>
+          <a aria-label="Support the work" class="share-btn share-give-btn" href="/donate.html" title="Support the work">Give</a>
+</div>
+  </div>
+
+  <div class="article-content" itemprop="articleBody">
+    <p><strong>Bible sales in the United States reached a 21-year high in 2025, in the same years that artificial intelligence moved from research labs into everyday life.</strong> Some commentators have drawn a straight line between the two: machines are getting smarter, people are getting anxious, and so they are buying Bibles. That story is tidy. It may even be partly true. But a tidy story is not the same thing as evidence, and a ministry that teaches Scripture, logic and truth should be the first to say so.</p>
+
+    <section class="article-abstract" aria-labelledby="article-abstract-title">
+      <h2 id="article-abstract-title">Key points</h2>
+      <p><strong>Reported:</strong> U.S. Bible unit sales hit 19 million in 2025, a 21-year high. Bible use among U.S. adults rose to 41% in 2025, still below its pre-pandemic level. Most Americans say they are concerned that AI could misinterpret Scripture.</p>
+      <p><strong>Not established:</strong> that artificial intelligence or fear of a “technological singularity” is causing the rise. The data shows two trends happening at the same time, not that one produces the other.</p>
+      <p><strong>Our conclusion:</strong> whatever moves a person to open the Bible, the right response to a powerful new technology is not fear but discernment: read the text itself, and test every claim, including claims made by machines.</p>
+    </section>
+
+    <aside class="article-pullquote" aria-label="Quotation from the article">
+      <p>A machine can summarize the Scriptures. It cannot obey them for you.</p>
+    </aside>
+
+    <h2>What the Numbers Actually Show</h2>
+    <p>Begin with what has been measured. According to Circana BookScan, which tracks U.S. print book sales, 19 million Bibles were sold in the United States in 2025. Circana’s Brenna Connor called it “a 21-year high,” noting that the figure was up 12% from 2024 and double the number sold in 2019.<sup class="footnote-ref" id="ref-fn1"><a href="#fn1">1</a></sup> In the United Kingdom, the publisher SPCK reported Bible sales at their highest point on record.<sup class="footnote-ref" id="ref-fn1b"><a href="#fn1">1</a></sup></p>
+    <p>Sales are not reading, so a second measure matters more. The American Bible Society’s <em>State of the Bible 2025</em> survey, conducted among 2,656 U.S. adults in January 2025, found that 41% of adults were “Bible users,” meaning people who engage with Scripture on their own at least three times a year outside a church service. That was up from 38% in 2024, an increase the Society estimates at about 10 million adults. The same report is careful to note that the figure remains below 2019, when it stood at 49%.<sup class="footnote-ref" id="ref-fn2"><a href="#fn2">2</a></sup></p>
+    <p>Then there is the question of technology itself. In a November 2025 survey of 1,514 U.S. adults, Barna Group found that 74% were concerned about AI misinterpreting Scripture, rising to 83% among practicing Christians and 94% among Protestant pastors. Yet the same research found that 30% of U.S. adults agreed that spiritual advice from AI is as trustworthy as advice from a pastor, with agreement near 39% among Gen Z.<sup class="footnote-ref" id="ref-fn3"><a href="#fn3">3</a></sup> People are worried about machines handling sacred text, and many are using them anyway.</p>
+
+    <h2>What the Numbers Do Not Show</h2>
+    <p>None of these sources demonstrates that artificial intelligence is the reason people are returning to Scripture. Logic requires us to separate three different claims:</p>
+    <ul>
+      <li><strong>Correlation:</strong> Bible sales and AI adoption both rose over the same period. That is documented.</li>
+      <li><strong>Plausible contribution:</strong> AI is one of several pressures people may be responding to. SPCK’s chief executive, Sam Richardson, listed “the after-effects of the COVID-19 pandemic, global wars, the rise of AI, and a growing mental health crisis” together, as possible factors behind the trend.<sup class="footnote-ref" id="ref-fn1c"><a href="#fn1">1</a></sup> That is an informed opinion, offered as one cause among many.</li>
+      <li><strong>Causation:</strong> that AI, or fear of a singularity, is driving the increase. No source cited here measures that.</li>
+    </ul>
+    <p>The timeline itself argues for caution. Circana’s comparison point is 2019, and sales had already doubled across a span that includes a pandemic, elections, wars and widely reported public events, all before most people had ever typed a question into a chatbot. To assign the whole increase to one cause would be the fallacy of the single cause: taking an outcome with many contributors and crediting it to the one that best fits our story.</p>
+    <p>We should be equally careful with numbers that cannot be checked. In December 2026, one widely shared online report claimed that sales of Christian books on an unnamed commerce platform had risen by “tens of thousands of percent,” and linked the jump to talk of a technological singularity.<sup class="footnote-ref" id="ref-fn4"><a href="#fn4">4</a></sup> The platform was not identified and no data was published. A figure that cannot be verified should not be repeated as fact, however well it suits the argument. “He that answereth a matter before he heareth it, it is folly and shame unto him” (Proverbs 18:13).</p>
+
+    <h2>What Is the “Technological Singularity”?</h2>
+    <p>The term was popularized by the mathematician and novelist Vernor Vinge in a 1993 essay. “Within thirty years,” he wrote, “we will have the technological means to create superhuman intelligence. Shortly after, the human era will be ended.” He described the singularity as “a point where our models must be discarded and a new reality rules,” and added that he would be surprised if it happened “before 2005 or after 2030.”<sup class="footnote-ref" id="ref-fn5"><a href="#fn5">5</a></sup></p>
+    <p>It is important to name this for what it is: a forecast. It is a prediction about the future made by a thoughtful writer, debated ever since, and not an event that has taken place. Some technologists expect something like it; many others doubt it. Scripture gives us no reason to panic over a forecast, and logic gives us no reason to treat a prediction as a fact.</p>
+
+    <h2>What Scripture Says About Human Knowledge and Power</h2>
+    <p>The Scriptures are not silent about human ingenuity. At Babel, the LORD observed of a united humanity, “now nothing will be restrained from them, which they have imagined to do” (Genesis 11:6). The problem at Babel was not brick-making. It was the purpose: “let us make us a name” (Genesis 11:4). Technology was put in the service of human pride.</p>
+    <p>The Psalms describe what happens when people trust the work of their own hands: “Their idols are silver and gold, the work of men’s hands … They that make them are like unto them; so is every one that trusteth in them” (Psalm 115:4, 8). An idol is not dangerous because it is powerful. It is dangerous because people defer to it. A tool becomes an idol the moment it is given the authority that belongs to the Most High.</p>
+    <p>Daniel was told that at the time of the end “many shall run to and fro, and knowledge shall be increased” (Daniel 12:4). Readers will weigh how that verse applies to our time, and it should be handled with care rather than turned into a headline. What Scripture does not say is that increased knowledge produces increased wisdom. “The fear of the LORD is the beginning of knowledge: but fools despise wisdom and instruction” (Proverbs 1:7). Information can multiply without limit, and wisdom can still be scarce.</p>
+    <p>And as the Preacher observed, “there is no new thing under the sun” (Ecclesiastes 1:9). Every generation has built tools it did not fully understand and been tempted to trust them more than God. The tools change. The temptation does not.</p>
+
+    <h2>Why Israelites Should Read the Text Themselves</h2>
+    <p>For a people who were long taught about Scripture through other people’s interpretations, the most important lesson of this moment may be the oldest one: go to the text. The Bereans “searched the scriptures daily, whether those things were so” (Acts 17:11). They did not outsource their judgment, even to an apostle.</p>
+    <p>Artificial intelligence can be useful for finding a passage, comparing translations or organizing notes. It can also misquote a verse, invent a citation or confidently repeat an interpretation it absorbed from the very traditions many Israelites are working to examine. The Barna findings show that most Americans already sense this risk.<sup class="footnote-ref" id="ref-fn3b"><a href="#fn3">3</a></sup> The command is the same as it has always been: “Ye shall not add unto the word which I command you, neither shall ye diminish ought from it” (Deuteronomy 4:2). Whatever a machine tells you about Scripture, check it against Scripture.</p>
+    <p>That is the method this ministry tries to practice. <strong>Scripture</strong> is the authority. <strong>Logic</strong> is the discipline that keeps us from fooling ourselves. <strong>Truth</strong> is the goal. “Prove all things; hold fast that which is good” (1 Thessalonians 5:21).</p>
+
+    <h2>Where to Begin</h2>
+    <p>If this moment has prompted you to open the Bible, begin with the text itself:</p>
+    <ul>
+      <li>Read the <a href="/tanakh.html">Tanakh</a>, the <a href="/newtestament.html">New Testament</a> and the <a href="/apocrypha.html">Apocrypha</a> chapter by chapter, with cross-references.</li>
+      <li>Work through a book carefully with a <a href="/study-guides.html">study guide</a>, beginning with Genesis 1.</li>
+      <li>Learn the foundations of clear reasoning in <a href="/articles/three-laws-of-logic.html">The Three Laws of Logic</a> and <a href="/articles/is-scripture-and-logic-compatible.html">Scripture and Logic: Friends, Not Foes</a>.</li>
+      <li>Read our longer research in <a href="/books.html">books by Semitic Jew</a>, and receive new studies through the <a href="/newsletter.html">newsletter</a>.</li>
+    </ul>
+
+    <h2>Conclusion</h2>
+    <p>People may be returning to Scripture for many reasons: grief, uncertainty, curiosity, conviction, and perhaps a sense that the world is changing faster than they can understand. Artificial intelligence may be part of that picture. The evidence does not yet show how large a part, and honesty requires us to say so.</p>
+    <p>What we can say with confidence is this. A machine can summarize the Scriptures, but it cannot obey them for you. It can answer questions, but it cannot fear the LORD. The return to Scripture, wherever it comes from, will only bear fruit if it is a return to the text itself, read carefully, tested logically and held as truth. “Sanctify them through thy truth: thy word is truth” (John 17:17).</p>
+  </div>
+
+  <hr class="biblio-divider"/>
+<section class="footnotes">
+    <div class="biblio-list">
+      <p id="fn1">Cathy Lynn Grossman, “Bible Sales Break Records in U.S., U.K.,” <em>Publishers Weekly</em>, January 9, 2026, <a href="https://www.publishersweekly.com/pw/by-topic/industry-news/religion/article/99415-bible-sales-hit-records-in-us-and-uk.html" rel="noopener" target="_blank">publishersweekly.com</a>. Circana BookScan data; quotations from Brenna Connor (Circana) and Sam Richardson (SPCK). <a class="backref" href="#ref-fn1" aria-label="Back to citation 1"><span class="badge">1</span></a></p>
+      <p id="fn2">American Bible Society, <em>State of the Bible: USA 2025</em>, as reported in “State of the Bible: 10 million more adults using Scripture, but numbers lag behind pre-COVID levels,” <em>Baptist Press</em>, <a href="https://www.baptistpress.com/resource-library/news/state-of-the-bible-10-million-more-adults-using-scripture-but-numbers-lag-behind-pre-covid-levels/" rel="noopener" target="_blank">baptistpress.com</a>. Survey of 2,656 U.S. adults, January 2–21, 2025. <a class="backref" href="#ref-fn2" aria-label="Back to citation 2"><span class="badge">2</span></a></p>
+      <p id="fn3">Barna Group, “AI Is Becoming a Spiritual Authority, Even Among Practicing Christians,” May 19, 2026, <a href="https://www.barna.com/research/christians-trust-ai-flourishing-spiritual-authority/" rel="noopener" target="_blank">barna.com</a>. Online surveys of 1,514 U.S. adults (November 2025) and 442 U.S. Protestant pastors (December 2025). <a class="backref" href="#ref-fn3" aria-label="Back to citation 3"><span class="badge">3</span></a></p>
+      <p id="fn4">Steven Soarez, “Christian Book Sales Surge Amid Tech Singularity Buzz,” <em>CapWolf</em>, December 5, 2026, <a href="https://capwolf.com/christian-book-sales-surge-amid-tech-singularity-buzz/" rel="noopener" target="_blank">capwolf.com</a>. Cited as an example of a claim whose underlying data is not identified or published. <a class="backref" href="#ref-fn4" aria-label="Back to citation 4"><span class="badge">4</span></a></p>
+      <p id="fn5">Vernor Vinge, “The Coming Technological Singularity: How to Survive in the Post-Human Era,” VISION-21 Symposium, March 30–31, 1993, <a href="https://edoras.sdsu.edu/~vinge/misc/singularity.html" rel="noopener" target="_blank">edoras.sdsu.edu</a>. <a class="backref" href="#ref-fn5" aria-label="Back to citation 5"><span class="badge">5</span></a></p>
+      <p id="fn6"><em>The Holy Bible</em> (KJV), public domain: Gen 11:4–6; Deut 4:2; Ps 115:4–8; Prov 1:7; Prov 18:13; Eccl 1:9; Dan 12:4; John 17:17; Acts 17:11; 1 Thess 5:21.</p>
+    </div>
+  </section>
+</article>
+</main>
+
+<!-- Modal -->
+<!-- Author modal (shared across articles) -->
+<div aria-hidden="true" aria-modal="true" aria-labelledby="sj-author-modal-title" class="modal-overlay" id="author-modal" role="dialog">
+  <div class="modal-card sj-author-page-modal" role="document" tabindex="-1">
+    <button aria-label="Close author information" class="modal-close sj-author-page-close" id="author-modal-close" type="button">
+      <svg aria-hidden="true" height="26" viewBox="0 0 24 24" width="26">
+        <path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"></path>
+      </svg>
+    </button>
+
+    <div class="modal-body sj-author-page-body">
+      <div class="sj-author-page-grid">
+        <section class="sj-author-page-left" aria-labelledby="sj-author-modal-title">
+          <div class="sj-author-page-top">
+            <img alt="Semitic Jew" class="sj-author-page-avatar" src="/images/authors/semitic-jew.jpg"/>
+            <p class="sj-author-page-kicker">Author</p>
+            <h2 id="sj-author-modal-title">Semitic Jew</h2>
+            <p class="sj-author-page-role">Founder | Teacher | Researcher</p>
+          </div>
+
+          <div class="sj-author-page-description">
+            <p>
+              Semitic Jew produces Scripture-driven teaching, logical analysis, Israelite research, and public educational resources rooted in covenant, history, and disciplined biblical study.
+            </p>
+            <a class="sj-author-social-btn" href="https://x.com/semitic_jew" rel="noopener" target="_blank" aria-label="Follow Semitic Jew on X">
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M4 4l16 16M20 4L4 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path>
+              </svg>
+              <span>Follow on X</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="sj-author-page-right" aria-label="Recent articles by Semitic Jew">
+          <h3>Recent Articles</h3>
+
+          <article>
+            <a href="/articles/250-years-of-christianity-against-god.html">250 Years of Christianity. 250 Years Against God.</a>
+            <p>Semitic Jew <span>•</span> <time datetime="2026-07-02">Jul 2, 2026</time></p>
+          </article>
+
+          <article>
+            <a href="/articles/christian-nationalism-not-biblical-righteousness.html">Christian Nationalism Is Not Biblical Righteousness</a>
+            <p>Semitic Jew <span>•</span> <time datetime="2026-06-23">Jun 23, 2026</time></p>
+          </article>
+
+          <article>
+            <a href="/articles/who-gets-innocence-karmelo-anthony-austin-metcalf.html">Who Gets Innocence? Karmelo Anthony, Austin Metcalf, and America’s Racial Judgment</a>
+            <p>Semitic Jew <span>•</span> <time datetime="2026-06-23">Jun 23, 2026</time></p>
+          </article>
+
+          <article>
+            <a href="/articles/is-creation-logical.html">Is Creation Logical?</a>
+            <p>Semitic Jew <span>•</span> <time datetime="2026-06-23">Jun 23, 2026</time></p>
+          </article>
+
+          <article>
+            <a href="/articles/hamites-historicity.html">Israelites and Hamites: Recovering a Dark-Skinned Legacy</a>
+            <p>Semitic Jew <span>•</span> <time datetime="2026-06-23">Jun 23, 2026</time></p>
+          </article>
+        </section>
+      </div>
+
+      <div class="sj-author-page-footer">
+        <a class="sj-author-page-more" href="/authors/semitic-jew.html">See more from Semitic Jew</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div id="site-footer"></div>
+
+<!-- External scripts -->
+<script src="/js/metadata.js" defer></script>
+<script src="/js/modal.js" defer></script>
+<script src="/js/biblio.js" defer></script>
+<script src="/js/articles.js" defer></script>
+<script src="/js/citations.js?v=20260531-footnotes2" defer></script>
+<script src="/js/article-xref-autowrap.js" defer></script>
+<script src="/js/xref-hover.js" defer></script>
+<script src="/js/include.js"></script>
+</body>
+</html>

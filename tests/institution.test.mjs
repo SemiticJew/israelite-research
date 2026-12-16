@@ -117,7 +117,7 @@ test('workflows: generated-content pushes rebase and retry, and Pages publishes 
   }
   const pages = read('.github/workflows/pages.yml');
   assert.match(pages, /cancel-in-progress: false/);
-  for (const d of ['/ios/', '/tests/', '/tools/', '/automation/']) assert.ok(pages.includes(`--exclude='${d}'`), d);
+  for (const d of ['/ios/', '/tests/', '/tools/', '/automation/', '/marketing/']) assert.ok(pages.includes(`--exclude='${d}'`), d);
   assert.ok(pages.includes('path: ${{ runner.temp }}/site') && pages.includes('CNAME') && pages.includes('.nojekyll'));
   assert.ok(pages.includes('actions/upload-pages-artifact@v3'), 'v3 keeps dotfiles such as .nojekyll');
 });

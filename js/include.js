@@ -151,6 +151,11 @@
   window.gtag = window.gtag || gtag;
 
   gtag("js", new Date());
+  // Religious-education site: never build ad audiences or remarketing lists from
+  // visits (Google personalized-advertising policy, sensitive categories).
+  // Conversion measurement still works; no email or user data is ever sent.
+  gtag("set", "allow_ad_personalization_signals", false);
+  gtag("set", "allow_google_signals", false);
   gtag("config", "G-32TJCG51NH");
   gtag("config", "AW-18308821309");
 })();
@@ -424,3 +429,27 @@ if(window.isArticlePage()) {
  catalog.onload=()=>{const recent=document.createElement('script');recent.src='/js/author-recent.js';document.head.append(recent);const related=document.createElement('script');related.src='/js/article-related.js';document.head.append(related);};
  document.head.append(catalog);
 }
+
+
+// Zeffy donation submissions. Zeffy sends Referrer-Policy: same-origin, so the
+// referrer is always empty on arrival and cannot be used. Instead, a click on a
+// zeffy.com donation link on this site records an intent timestamp; the thank-you
+// page (?confirmed=1, reached only via Zeffy's post-submission redirect) counts
+// once within 3 hours of that click, then clears it. This is a SUBMISSION, not a
+// completed donation: ACH payments redirect before they clear. Completed donations
+// are reported from Zeffy Payments (status=succeeded), never from this page.
+(function(){
+  const KEY = "sj-zeffy-donation-intent";
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest && e.target.closest('a[href*="zeffy.com"][href*="donation-form"]');
+    if (a) { try { localStorage.setItem(KEY, String(Date.now())); } catch (err) {} }
+  }, true);
+  if (!document.body || document.body.getAttribute("data-zeffy-conversion") !== "donation") return;
+  if (new URLSearchParams(location.search).get("confirmed") !== "1") return;
+  let t = 0;
+  try { t = Number(localStorage.getItem(KEY)) || 0; localStorage.removeItem(KEY); } catch (err) { return; }
+  if (!t || Date.now() - t > 3 * 3600 * 1000) return;
+  if (typeof window.gtag !== "function") return;
+  window.gtag("event", "conversion", { send_to: "AW-18308821309/5NYCCKep6sYdEL3iqZpE" });
+  window.gtag("event", "donation_submitted", { method: "zeffy" });
+})();
