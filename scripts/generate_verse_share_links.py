@@ -186,7 +186,7 @@ def render_page(record: VerseRecord) -> str:
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>{title}</title>
   <meta name="description" content="{description}">
-  <meta name="theme-color" content="#054A91">
+  <meta name="theme-color" content="#0B2340">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Semitic Jew">
   <meta property="og:title" content="{title}">
