@@ -453,3 +453,11 @@ if(window.isArticlePage()) {
   window.gtag("event", "conversion", { send_to: "AW-18308821309/5NYCCKep6sYdEL3iqZpE" });
   window.gtag("event", "donation_submitted", { method: "zeffy" });
 })();
+
+
+// Genesis 1 study guide call-to-action on article and Scripture pages (see /js/guide-cta.js).
+(function(){
+  if (document.getElementById("sj-guide-cta-loader")) return;
+  var s = document.createElement("script"); s.id = "sj-guide-cta-loader"; s.src = "/js/guide-cta.js?v=20261216"; s.defer = true;
+  document.head.appendChild(s);
+})();
