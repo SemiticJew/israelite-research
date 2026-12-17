@@ -455,6 +455,35 @@ if(window.isArticlePage()) {
 })();
 
 
+// Zeffy newsletter registrations. The form is an embedded Zeffy iframe, so clicks
+// inside it cannot be seen; instead any page that shows the embed records an intent
+// timestamp. newsletter-confirmed.html?confirmed=1 (Zeffy's post-subscribe redirect)
+// counts once within 3 hours of that, clears it, and will not count again in this
+// browser for 30 days, so reloads and repeat subscriptions are never double-counted.
+(function(){
+  const KEY = "sj-zeffy-newsletter-intent", DONE = "sj-zeffy-newsletter-counted";
+  const markIntent = () => {
+    if (document.querySelector('iframe[src*="zeffy.com"][src*="newsletter-form"], iframe[data-zeffy-embed-src*="newsletter-form"], [data-zeffy-embed][data-form-url*="newsletter-form"]')) {
+      try { localStorage.setItem(KEY, String(Date.now())); } catch (err) {}
+    }
+  };
+  if (document.readyState === "complete") markIntent(); else window.addEventListener("load", markIntent);
+  if (!document.body || document.body.getAttribute("data-zeffy-conversion") !== "newsletter") return;
+  if (new URLSearchParams(location.search).get("confirmed") !== "1") return;
+  let t = 0, done = 0;
+  try {
+    t = Number(localStorage.getItem(KEY)) || 0; done = Number(localStorage.getItem(DONE)) || 0;
+    localStorage.removeItem(KEY);
+  } catch (err) { return; }
+  if (!t || Date.now() - t > 3 * 3600 * 1000) return;
+  if (done && Date.now() - done < 30 * 24 * 3600 * 1000) return;
+  if (typeof window.gtag !== "function") return;
+  try { localStorage.setItem(DONE, String(Date.now())); } catch (err) { return; }
+  window.gtag("event", "conversion", { send_to: "AW-18308821309/tMPXCKSp6sYdEL3iqZpE" });
+  window.gtag("event", "sign_up", { method: "zeffy_newsletter" });
+})();
+
+
 // Genesis 1 study guide call-to-action on article and Scripture pages (see /js/guide-cta.js).
 (function(){
   if (document.getElementById("sj-guide-cta-loader")) return;
