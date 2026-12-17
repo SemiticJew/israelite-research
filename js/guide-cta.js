@@ -29,9 +29,10 @@
       ".sj-guide-cta p{margin:0 0 14px;line-height:1.55}" +
       ".sj-guide-cta a.sj-guide-cta-btn{display:inline-block;padding:10px 18px;border-radius:6px;background:#B85400;color:#fff;font-weight:700;text-decoration:none}" +
       ".sj-guide-cta a.sj-guide-cta-btn:hover,.sj-guide-cta a.sj-guide-cta-btn:focus-visible{background:#9A4600;outline:2px solid #0B2340;outline-offset:2px}" +
-      ".sj-guide-cta .sj-guide-cta-price{margin-left:12px;font-size:.95rem;opacity:.85}" +
+      ".sj-guide-cta .sj-guide-cta-price{margin-left:12px;font-size:.95rem;opacity:.85;white-space:nowrap;display:inline-block}" +
       "html[data-theme='dark'] .sj-guide-cta{background:#13263f;border-color:#2c4566;color:#f3efe6}" +
       "@media (max-width:820px){.sj-guide-cta{margin:32px 16px 20px}}" +
+      "@media (max-width:480px){.sj-guide-cta .sj-guide-cta-price{display:block;margin:10px 0 0}}" +
       "@media print{.sj-guide-cta{display:none}}";
     document.head.appendChild(s);
   }
