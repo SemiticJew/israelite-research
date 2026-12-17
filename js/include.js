@@ -458,6 +458,6 @@ if(window.isArticlePage()) {
 // Genesis 1 study guide call-to-action on article and Scripture pages (see /js/guide-cta.js).
 (function(){
   if (document.getElementById("sj-guide-cta-loader")) return;
-  var s = document.createElement("script"); s.id = "sj-guide-cta-loader"; s.src = "/js/guide-cta.js?v=20261216"; s.defer = true;
+  var s = document.createElement("script"); s.id = "sj-guide-cta-loader"; s.src = "/js/guide-cta.js?v=20261216b"; s.defer = true;
   document.head.appendChild(s);
 })();
