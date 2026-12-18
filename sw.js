@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'sj-pwa-v197';
+const CACHE_VERSION = 'sj-pwa-v198';
 const APP_SHELL_CACHE = `${CACHE_VERSION}-shell`;
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
 
@@ -171,7 +171,8 @@ function shouldCacheRuntime(url){
 
 async function networkFirst(request){
   try{
-    const fresh = await fetch(request);
+    // 'no-cache': revalidate with the server instead of reusing the browser's 10-minute HTTP copy.
+    const fresh = await fetch(request, { cache: 'no-cache' });
     const cache = await caches.open(RUNTIME_CACHE);
     cache.put(request, fresh.clone());
     return fresh;
@@ -215,7 +216,7 @@ async function staleWhileRevalidate(request){
   const cache = await caches.open(RUNTIME_CACHE);
   const cached = await cache.match(request);
 
-  const fetchPromise = fetch(request)
+  const fetchPromise = fetch(request, { cache: 'no-cache' })
     .then(response => {
       if(response && response.ok){
         cache.put(request, response.clone());
