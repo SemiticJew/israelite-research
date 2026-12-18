@@ -52,7 +52,10 @@ test('chapters without reader text are marked, never silently dropped', () => {
   const g = read('tanakh/hosea.html');
   assert.match(g, /ch=14" class="is-unavailable"/, 'Hosea 14 is missing from data/tanakh/hosea and must be marked');
   assert.ok(!existsSync(new URL('data/tanakh/hosea/14.json', root)));
-  assert.match(read('apocrypha/judith.html'), /isn’t in the Apocrypha reader yet/);
+  for (const b of ['judith', 'baruch', 'prayer-of-manasseh']) {
+    assert.equal((read(`apocrypha/${b}.html`).match(/class="is-unavailable"/g) || []).length, 0, `${b} gaps were filled from public-domain KJV text`);
+  }
+  assert.ok(existsSync(new URL('data/apocrypha/baruch/6.json', root)), 'Baruch 6 (Epistle of Jeremy) is in the reader');
   assert.equal((read('apocrypha/wisdom.html').match(/class="is-unavailable"/g) || []).length, 0, 'Wisdom has data for all 19 chapters');
 });
 

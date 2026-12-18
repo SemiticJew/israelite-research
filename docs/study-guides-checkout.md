@@ -21,7 +21,7 @@ GitHub Pages cannot run Stripe webhook code, verify webhook signatures, create o
 - Order success page prepared for verified fulfillment: `/study-guides/order-complete.html`
 - Public sample PDF path: `/assets/study-guides/genesis-1/genesis-1-sample.pdf`
 
-The sample PDF is intentionally public. The complete 36-page paid Genesis 1 PDF must remain outside this public repository and outside the GitHub Pages artifact.
+The sample PDF is intentionally public. The complete paid Genesis 1 PDF (Second Edition, 76 pages) must remain outside this public repository and outside the GitHub Pages artifact.
 
 ## Stripe Purchase Resources
 

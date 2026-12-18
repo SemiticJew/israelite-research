@@ -12,7 +12,7 @@ Expected public assets:
 
 Expected private fulfillment asset:
 
-- The completed 36-page Genesis 1 paid PDF should live outside the public static web root, in the selected payment/fulfillment provider or private backend storage.
+- The completed Genesis 1 paid PDF (Second Edition, 76 pages) should live outside the public static web root, in the selected payment/fulfillment provider or private backend storage.
 
 Recommended secure delivery pattern:
 

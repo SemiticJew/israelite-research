@@ -3,441 +3,135 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>Genesis 1 Study Guide | Biblical Creation Study PDF</title>
-<meta name="description" content="Genesis 1 digital study guide from Semitic Jew Inc. A 36-page Scripture-first PDF on biblical creation, Hebrew word studies, seven 24-hour creation periods, logic, and cross-references."/>
+<title>Genesis 1 Study Guide | Scripture, Logic &amp; Hebrew Word Studies (PDF)</title>
+<meta name="description" content="Genesis 1 study guide from Semitic Jew Inc: a 76-page Scripture-first PDF with nine lessons, Hebrew word studies, cross-references from the Law, Prophets, Writings, Apocrypha and New Testament, and a complete course in biblical reasoning."/>
 <link rel="canonical" href="https://semiticjew.org/study-guides/genesis-1.html"/>
 
 <meta property="og:title" content="Genesis 1 Study Guide - Semitic Jew"/>
-<meta property="og:description" content="Creation, Order &amp; the Beginning of All Things. A 36-page digital Scripture study guide by Semitic Jew."/>
-<meta property="og:image" content="https://semiticjew.org/images/social-preview.png"/>
+<meta property="og:description" content="Creation, Order &amp; the Beginning of All Things. Nine lessons, Hebrew word studies, and a course in reasoning from the text. 76-page digital PDF."/>
+<meta property="og:image" content="https://semiticjew.org/assets/study-guides/genesis-1/cover-v2.jpg"/>
 <meta property="og:type" content="product"/>
 <meta property="og:url" content="https://semiticjew.org/study-guides/genesis-1.html"/>
 <meta property="og:site_name" content="Semitic Jew"/>
 
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="Genesis 1 Study Guide"/>
-<meta name="twitter:description" content="A 36-page digital PDF study guide on Genesis creation, Hebrew study, Scripture cross-references, and biblical logic."/>
-<meta name="twitter:image" content="https://semiticjew.org/images/social-preview.png"/>
+<meta name="twitter:description" content="A 76-page Scripture-first PDF on Genesis 1: nine lessons, Hebrew word studies, cross-references and biblical logic."/>
+<meta name="twitter:image" content="https://semiticjew.org/assets/study-guides/genesis-1/cover-v2.jpg"/>
 
 <link rel="stylesheet" href="/styles.css"/>
 <style>
-  .product-page{
-    max-width:1200px;
-    margin:0 auto;
-    padding:40px 24px 84px;
-  }
+  .g1{--g1-navy:#0b2340;--g1-orange:#F17300;--g1-cream:#faf7f1;--g1-card:#fff;--g1-text:#1d2533;--g1-muted:#5b6575;--g1-line:#e6ebf2;
+      font-family:var(--ff-sans,Roboto,system-ui,sans-serif);color:var(--g1-text)}
+  html[data-theme="dark"] .g1{--g1-cream:#121d30;--g1-card:#0f1a2b;--g1-text:#e9eef6;--g1-muted:#a8b3c2;--g1-line:#223046}
+  .g1 .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+  .g1 h1,.g1 h2,.g1 h3{font-family:Spectral,var(--ff-serif,Georgia),serif;color:inherit;letter-spacing:-.01em}
+  .g1 .eyebrow{font:700 12px/1.2 var(--ff-sans,Roboto,sans-serif);letter-spacing:.18em;text-transform:uppercase;color:var(--g1-orange);margin:0 0 10px}
+  .g1 .breadcrumbs{padding-top:22px}
 
-  .product-hero{
-    display:grid;
-    grid-template-columns:minmax(280px,.86fr) minmax(0,1.14fr);
-    gap:34px;
-    align-items:stretch;
-    margin:24px 0 34px;
-  }
+  /* hero */
+  .g1-hero{background:linear-gradient(160deg,#0b2340 0%,#0a1c33 60%,#07172a 100%);color:#fff;margin-top:14px;position:relative;overflow:hidden}
+  .g1-hero::before{content:"";position:absolute;inset:auto -10% -40% auto;width:70%;height:120%;background:radial-gradient(closest-side,rgba(255,190,110,.20),transparent);pointer-events:none}
+  .g1-hero .wrap{display:grid;grid-template-columns:minmax(260px,.8fr) minmax(0,1.2fr);gap:48px;align-items:center;padding-top:56px;padding-bottom:56px;position:relative}
+  .g1-cover{justify-self:center;width:min(100%,360px)}
+  .g1-cover img{display:block;width:100%;height:auto;box-shadow:0 30px 60px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.08);transform:perspective(1200px) rotateY(-8deg);border-radius:2px}
+  .g1-hero h1{font-size:clamp(38px,5vw,60px);line-height:1.02;margin:0 0 8px;color:#fff}
+  .g1-hero .sub{font:500 clamp(19px,2.2vw,25px)/1.3 Spectral,Georgia,serif;color:#ffd7ad;margin:0 0 18px}
+  .g1-hero p.lead{font-size:17px;line-height:1.65;color:#d6deea;max-width:620px;margin:0 0 22px}
+  .g1-hero p.lead strong{color:#fff}
+  .g1-pills{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px;padding:0;list-style:none}
+  .g1-pills li{font:600 13px var(--ff-sans,Roboto,sans-serif);padding:7px 12px;border:1px solid rgba(255,255,255,.22);border-radius:999px;color:#eef3fa}
+  .g1-buy{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px}
+  .g1-price{font:700 34px Spectral,Georgia,serif;color:#fff}
+  .g1-price small{display:block;font:500 12px var(--ff-sans,Roboto,sans-serif);letter-spacing:.08em;text-transform:uppercase;color:#a9b6c8}
+  .g1-btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:6px;font:700 16px var(--ff-sans,Roboto,sans-serif);text-decoration:none;background:var(--g1-orange);color:#1b1205;border:2px solid var(--g1-orange);transition:transform .15s ease,box-shadow .15s ease}
+  .g1-btn:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(241,115,0,.35)}
+  .g1-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+  .g1-btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+  .g1-trust{font-size:13px;color:#a9b6c8;margin:14px 0 0}
 
-  .product-cover-panel{
-    display:grid;
-    place-items:center;
-    min-height:600px;
-    padding:34px;
-    border:1px solid var(--border);
-    background:
-      linear-gradient(160deg, rgba(11,35,64,.96), rgba(5,74,145,.92) 58%, rgba(241,115,0,.9));
-  }
+  /* sections */
+  .g1-sec{padding:64px 0}
+  .g1-sec.alt{background:var(--g1-cream)}
+  .g1-sec h2{font-size:clamp(28px,3.4vw,40px);line-height:1.1;margin:0 0 14px}
+  .g1-sec .intro{font-size:17px;line-height:1.7;color:var(--g1-muted);max-width:760px;margin:0 0 30px}
+  .g1-pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .g1-pillar{background:var(--g1-card);border:1px solid var(--g1-line);border-top:4px solid var(--g1-navy);padding:24px}
+  html[data-theme="dark"] .g1-pillar{border-top-color:var(--g1-orange)}
+  .g1-pillar h3{font-size:22px;margin:0 0 8px}
+  .g1-pillar p{margin:0;line-height:1.6;color:var(--g1-muted)}
 
-  .product-cover{
-    width:min(100%, 330px);
-    aspect-ratio:2 / 3;
-    display:flex;
-    flex-direction:column;
-    justify-content:space-between;
-    padding:32px 24px;
-    border:1px solid rgba(255,255,255,.35);
-    background:
-      linear-gradient(180deg, rgba(255,255,255,.12), transparent 34%),
-      #07172a;
-    color:#fff;
-    box-shadow:0 28px 46px rgba(0,0,0,.3);
-  }
+  /* features */
+  .g1-features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .g1-feature{background:var(--g1-card);border:1px solid var(--g1-line);padding:20px}
+  .g1-feature b{display:block;font:700 12px var(--ff-sans,Roboto,sans-serif);letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px}
+  .g1-feature p{margin:0;line-height:1.55;color:var(--g1-muted);font-size:15px}
+  .f-ev b{color:#054a91} .f-ld b{color:var(--g1-navy)} .f-ct b{color:#b35500} .f-fw b{color:#a32121} .f-ar b{color:#b35500} .f-ak b{color:var(--g1-navy)}
+  html[data-theme="dark"] .f-ev b{color:#93c2ff} html[data-theme="dark"] .f-ld b,html[data-theme="dark"] .f-ak b{color:#e9eef6} html[data-theme="dark"] .f-fw b{color:#ff8f8f} html[data-theme="dark"] .f-ct b,html[data-theme="dark"] .f-ar b{color:#ffb066}
 
-  .product-cover small{
-    color:#f7b37c;
-    font-weight:900;
-    text-transform:uppercase;
-    letter-spacing:.12em;
-  }
+  /* outcomes */
+  .g1-outcomes{display:grid;grid-template-columns:1fr 1fr;gap:12px 32px;list-style:none;padding:0;margin:0}
+  .g1-outcomes li{position:relative;padding-left:30px;line-height:1.6}
+  .g1-outcomes li::before{content:"";position:absolute;left:0;top:7px;width:16px;height:9px;border-left:3px solid var(--g1-orange);border-bottom:3px solid var(--g1-orange);transform:rotate(-45deg)}
 
-  .product-cover strong{
-    font-size:3.65rem;
-    line-height:.9;
-    font-weight:900;
-  }
+  /* previews */
+  .g1-previews{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px}
+  .g1-previews:focus-visible{outline:3px solid var(--g1-orange);outline-offset:4px}
+  .g1-previews figure{flex:0 0 min(260px,72vw);margin:0;scroll-snap-align:start}
+  .g1-previews img{width:100%;height:auto;display:block;border:1px solid var(--g1-line);box-shadow:0 10px 24px rgba(11,35,64,.12);background:#fff}
+  .g1-previews figcaption{font-size:13px;color:var(--g1-muted);margin-top:8px}
 
-  .product-cover span{
-    color:#dbe4ee;
-    font-size:.94rem;
-    line-height:1.5;
-    font-weight:700;
-  }
+  /* contents */
+  .g1-toc{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .g1-toc section{background:var(--g1-card);border:1px solid var(--g1-line);padding:22px}
+  .g1-toc h3{font:700 12px var(--ff-sans,Roboto,sans-serif);letter-spacing:.16em;text-transform:uppercase;color:var(--g1-orange);margin:0 0 12px}
+  .g1-toc ol{margin:0;padding-left:20px;line-height:1.75}
+  .g1-toc li::marker{color:var(--g1-muted);font-weight:700}
 
-  .product-cover-image{
-    width:min(100%, 330px);
-    height:auto;
-    max-height:530px;
-    object-fit:contain;
-    box-shadow:0 28px 46px rgba(0,0,0,.3);
-  }
+  /* episodes */
+  .g1-eps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .g1-ep{display:block;text-decoration:none;color:inherit;background:var(--g1-card);border:1px solid var(--g1-line);padding:16px 18px;transition:border-color .15s}
+  .g1-ep:hover,.g1-ep:focus-visible{border-color:var(--g1-orange)}
+  .g1-ep small{display:block;font:700 11px var(--ff-sans,Roboto,sans-serif);letter-spacing:.14em;color:var(--g1-orange);text-transform:uppercase}
+  .g1-ep strong{display:block;font:600 17px/1.3 Spectral,Georgia,serif;margin:4px 0}
+  .g1-ep span{font-size:13px;color:var(--g1-muted)}
 
-  .product-cover-image[hidden],
-  .product-cover[hidden]{
-    display:none;
-  }
-
-  .product-summary{
-    padding:36px;
-    border:1px solid var(--border);
-    background:
-      radial-gradient(circle at top right, rgba(241,115,0,.12), transparent 32%),
-      var(--surface);
-  }
-
-  .product-kicker{
-    margin:0 0 10px;
-    color:var(--accent);
-    font-size:.76rem;
-    font-weight:900;
-    text-transform:uppercase;
-    letter-spacing:.15em;
-  }
-
-  .product-summary h1{
-    margin:0;
-    color:var(--ink);
-    font-size:clamp(2.7rem, 5.5vw, 5rem);
-    line-height:.96;
-    font-weight:900;
-  }
-
-  .product-summary h2{
-    margin:14px 0 18px;
-    color:var(--ink);
-    font-size:clamp(1.35rem, 2.4vw, 1.85rem);
-    line-height:1.18;
-  }
-
-  .product-desc{
-    margin:0;
-    color:var(--muted);
-    font-size:1.05rem;
-    line-height:1.72;
-  }
-
-  .product-meta{
-    display:flex;
-    flex-wrap:wrap;
-    gap:10px;
-    margin:22px 0;
-  }
-
-  .product-meta span{
-    display:inline-flex;
-    align-items:center;
-    min-height:34px;
-    padding:0 11px;
-    border:1px solid var(--border);
-    color:var(--ink);
-    background:rgba(5,74,145,.035);
-    font-size:.78rem;
-    font-weight:900;
-    text-transform:uppercase;
-    letter-spacing:.08em;
-  }
-
-  .price-box{
-    display:flex;
-    align-items:baseline;
-    gap:12px;
-    margin:24px 0;
-    padding:18px 0;
-    border-top:1px solid var(--border);
-    border-bottom:1px solid var(--border);
-  }
-
-  .price-box span{
-    color:var(--muted);
-    font-size:.82rem;
-    font-weight:900;
-    text-transform:uppercase;
-    letter-spacing:.12em;
-  }
-
-  .price-box strong{
-    color:var(--ink);
-    font-size:2.55rem;
-    line-height:1;
-  }
-
-  .product-actions{
-    display:flex;
-    flex-wrap:wrap;
-    gap:12px;
-  }
-
-  .product-btn{
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    min-height:50px;
-    padding:0 18px;
-    border:1px solid var(--accent);
-    background:var(--accent);
-    color:#fff;
-    text-decoration:none;
-    font-size:.82rem;
-    font-weight:900;
-    text-transform:uppercase;
-    letter-spacing:.08em;
-    cursor:pointer;
-  }
-
-  .product-btn.secondary{
-    background:transparent;
-    border-color:var(--border);
-    color:var(--ink);
-  }
-
-  .product-btn[disabled],
-  .product-btn.is-disabled{
-    border-color:var(--border);
-    background:rgba(5,74,145,.07);
-    color:var(--muted);
-    cursor:not-allowed;
-  }
-
-  .product-btn:hover,
-  .product-btn:focus,
-  .product-btn:focus-visible{
-    background:var(--ink);
-    border-color:var(--ink);
-    color:#fff;
-    text-decoration:none;
-    outline:none;
-  }
-
-  .product-btn[disabled]:hover,
-  .product-btn[disabled]:focus,
-  .product-btn[disabled]:focus-visible,
-  .product-btn.is-disabled:hover,
-  .product-btn.is-disabled:focus,
-  .product-btn.is-disabled:focus-visible{
-    border-color:var(--border);
-    background:rgba(5,74,145,.07);
-    color:var(--muted);
-    outline:2px solid rgba(17,24,39,.25);
-    outline-offset:3px;
-  }
-
-  .checkout-note{
-    width:100%;
-    margin:0;
-    padding:14px 16px;
-    border:1px solid var(--border);
-    background:rgba(5,74,145,.045);
-    color:var(--muted);
-    line-height:1.6;
-  }
-
-  .checkout-note:focus{
-    outline:2px solid rgba(17,24,39,.35);
-    outline-offset:3px;
-  }
-
-  .product-grid{
-    display:grid;
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:22px;
-    margin-top:34px;
-  }
-
-  .product-section{
-    border:1px solid var(--border);
-    background:var(--surface);
-    padding:26px;
-  }
-
-  .product-section.wide{
-    grid-column:1 / -1;
-  }
-
-  .product-section h2{
-    margin:0 0 14px;
-    color:var(--ink);
-    font-size:1.55rem;
-    font-weight:900;
-  }
-
-  .product-section p,
-  .product-section li{
-    color:var(--muted);
-    line-height:1.7;
-  }
-
-  .study-list{
-    margin:0;
-    padding:0;
-    list-style:none;
-    display:grid;
-    gap:11px;
-  }
-
-  .study-list li{
-    position:relative;
-    padding-left:18px;
-    color:var(--ink);
-    font-weight:650;
-  }
-
-  .study-list li::before{
-    content:"";
-    position:absolute;
-    left:0;
-    top:.68em;
-    width:7px;
-    height:7px;
-    background:var(--accent);
-  }
-
-  .preview-panel{
-    display:grid;
-    grid-template-columns:minmax(0,1fr) minmax(250px,.8fr);
-    gap:22px;
-    align-items:center;
-  }
-
-  .preview-card{
-    min-height:220px;
-    padding:22px;
-    border:1px solid var(--border);
-    background:
-      linear-gradient(135deg, rgba(5,74,145,.08), rgba(241,115,0,.08)),
-      var(--surface);
-  }
-
-  .preview-card strong{
-    display:block;
-    margin-bottom:10px;
-    color:var(--ink);
-    font-size:1.05rem;
-  }
-
-  .mission-callout{
-    grid-column:1 / -1;
-    padding:30px;
-    border:1px solid var(--border);
-    background:
-      radial-gradient(circle at top left, rgba(241,115,0,.13), transparent 32%),
-      linear-gradient(135deg, rgba(5,74,145,.08), rgba(129,164,205,.06));
-  }
-
-  .mission-callout h2{
-    margin:0 0 12px;
-    color:var(--ink);
-    font-size:1.7rem;
-    font-weight:900;
-  }
-
-  .mission-callout p{
-    max-width:850px;
-    margin:0;
-    color:var(--muted);
-    line-height:1.72;
-  }
-
-  details{
-    border-top:1px solid var(--border);
-    padding:16px 0;
-  }
-
-  details:first-of-type{
-    border-top:0;
-    padding-top:0;
-  }
-
-  summary{
-    color:var(--ink);
-    cursor:pointer;
-    font-weight:900;
-  }
-
-  details p{
-    margin:10px 0 0;
-  }
-
-  .visually-hidden{
-    position:absolute;
-    width:1px;
-    height:1px;
-    padding:0;
-    margin:-1px;
-    overflow:hidden;
-    clip:rect(0,0,0,0);
-    white-space:nowrap;
-    border:0;
-  }
-
-  html[data-theme="dark"] .product-summary h1,
-  html[data-theme="dark"] .product-summary h2,
-  html[data-theme="dark"] .product-meta span,
-  html[data-theme="dark"] .price-box strong,
-  html[data-theme="dark"] .product-section h2,
-  html[data-theme="dark"] .study-list li,
-  html[data-theme="dark"] .preview-card strong,
-  html[data-theme="dark"] .mission-callout h2,
-  html[data-theme="dark"] summary{
-    color:#fff;
-  }
-
-  html[data-theme="dark"] .mission-callout{
-    background:
-      radial-gradient(circle at top left, rgba(241,115,0,.22), transparent 34%),
-      linear-gradient(135deg, rgba(5,74,145,.24), rgba(15,23,42,.92));
-  }
+  /* table & FAQ */
+  .g1-compare{width:100%;border-collapse:collapse;background:var(--g1-card)}
+  .g1-compare th,.g1-compare td{padding:12px 14px;border-bottom:1px solid var(--g1-line);text-align:left;vertical-align:top}
+  .g1-compare th{font:700 12px var(--ff-sans,Roboto,sans-serif);letter-spacing:.12em;text-transform:uppercase;color:var(--g1-muted)}
+  .g1-faq details{border-bottom:1px solid var(--g1-line);padding:16px 0}
+  .g1-faq summary{cursor:pointer;font:600 18px Spectral,Georgia,serif}
+  .g1-faq p{margin:10px 0 0;line-height:1.65;color:var(--g1-muted)}
+  .g1-cta{background:var(--g1-navy);color:#fff;text-align:center;padding:60px 24px}
+  .g1-cta h2{color:#fff;margin:0 0 10px;font-size:clamp(28px,3.4vw,40px)}
+  .g1-cta p{color:#cfd8e6;max-width:640px;margin:0 auto 24px;line-height:1.6}
+  .g1-cta .g1-buy{justify-content:center}
+  .g1-note{font-size:14px;color:var(--g1-muted);line-height:1.6}
+  .g1 a:not(.g1-btn):not(.g1-ep){color:inherit;text-decoration-color:var(--g1-orange)}
+  .visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
   @media(max-width:960px){
-    .product-hero,
-    .product-grid,
-    .preview-panel{
-      grid-template-columns:1fr;
-    }
-
-    .product-cover-panel{
-      min-height:430px;
-    }
+    .g1-hero .wrap{grid-template-columns:1fr;gap:30px;padding-top:36px;padding-bottom:40px}
+    .g1-cover{width:min(70%,300px)} .g1-cover img{transform:none}
+    .g1-pillars,.g1-features,.g1-toc,.g1-eps{grid-template-columns:1fr 1fr}
   }
-
-  @media(max-width:700px){
-    .product-page{
-      padding:22px 20px 64px;
-      overflow-x:hidden;
-    }
-
-    .product-summary,
-    .product-section,
-    .mission-callout{
-      padding:22px 18px;
-    }
-
-    .product-btn{
-      width:100%;
-    }
+  @media(max-width:640px){
+    .g1-pillars,.g1-features,.g1-toc,.g1-eps,.g1-outcomes{grid-template-columns:1fr}
+    .g1-sec{padding:44px 0}
+    .g1-btn{width:100%}
+    .g1-buy{flex-direction:column;align-items:stretch}
+    .g1-price{text-align:center}
   }
+  @media (prefers-reduced-motion:reduce){.g1-btn,.g1-ep{transition:none}.g1-btn:hover{transform:none}}
 </style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Product",
   "name": "Genesis 1: Creation, Order & the Beginning of All Things",
-  "description": "A 36-page downloadable digital Scripture study guide on Genesis 1, biblical creation, Hebrew word studies, cross-references, logic, and careful interpretation.",
+  "description": "A 76-page downloadable Scripture-first study guide on Genesis 1: nine lessons, Hebrew word studies, cross-references from the Law, Prophets, Writings, Apocrypha and New Testament, and a complete course in biblical reasoning with worked answer key.",
+  "image": "https://semiticjew.org/assets/study-guides/genesis-1/cover-v2.jpg",
   "brand": {
     "@type": "Organization",
     "name": "Semitic Jew Inc"
@@ -468,160 +162,179 @@
 <body data-study-guide="genesis-1">
 <div id="site-header"></div>
 
-<main class="product-page">
-  <nav class="breadcrumbs" aria-label="Breadcrumb">
-    <a href="/index.html">Home</a>
-    <span class="sep">/</span>
-    <a href="/study-guides.html">Study Guides</a>
-    <span class="sep">/</span>
-    <span class="current">Genesis 1</span>
-  </nav>
+<main class="g1" id="main">
+  <div class="wrap">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/index.html">Home</a>
+      <span class="sep">/</span>
+      <a href="/study-guides.html">Study Guides</a>
+      <span class="sep">/</span>
+      <span class="current" aria-current="page">Genesis 1</span>
+    </nav>
+  </div>
 
-  <section class="product-hero">
-    <div class="product-cover-panel" aria-label="Genesis 1 digital study guide cover preview">
-      <!-- Real cover image slot: /assets/study-guides/genesis-1/cover.jpg -->
-      <img class="product-cover-image" data-study-guide-cover data-cover-src="/assets/study-guides/genesis-1/cover.jpg" data-cover-fallback="genesis-1-cover-fallback-product" alt="Genesis 1: Creation, Order &amp; the Beginning of All Things study guide cover" hidden>
-      <div class="product-cover" id="genesis-1-cover-fallback-product">
-        <small>36-Page Digital PDF</small>
-        <strong>Genesis 1</strong>
-        <span>Creation, Order &amp; the Beginning of All Things<br/>Semitic Jew</span>
+  <!-- HERO -->
+  <section class="g1-hero" aria-labelledby="g1-title">
+    <div class="wrap">
+      <div class="g1-cover">
+        <img data-study-guide-cover data-cover-src="/assets/study-guides/genesis-1/cover-v2.jpg" src="/assets/study-guides/genesis-1/cover-v2.jpg" width="1275" height="1650" alt="Cover of Genesis 1: Creation, Order &amp; the Beginning of All Things, Semitic Jew Study Guide No. 1, second edition"/>
       </div>
-    </div>
-
-    <div class="product-summary">
-      <p class="product-kicker">Digital Download Study Guide</p>
-      <h1>Genesis 1</h1>
-      <h2>Creation, Order &amp; the Beginning of All Things</h2>
-      <p class="product-desc">
-        A 36-page Scripture-first PDF study of Genesis 1 through the chapter's language, order, repeated patterns, Hebrew terms, biblical cross-references, and logical argumentation. The guide defends creation week as seven consecutive 24-hour periods, rejects reading the creation days as vast ages, and treats the Sabbath as the rest commanded by The Most High, Yah, for His covenant people.
-      </p>
-
-      <div class="product-meta" aria-label="Product details">
-        <span>Digital PDF</span>
-        <span>36 Pages</span>
-        <span>Personal Use</span>
-        <span>Scripture Study</span>
-      </div>
-
-      <div class="price-box" aria-label="Price">
-        <span>Price</span>
-        <strong>$9.99</strong>
-      </div>
-
-      <div class="product-actions">
-        <a class="product-btn" href="https://donate.semiticjew.org/b/bJe9AN8Wq8s1biZ8oscbC01" data-study-guide-checkout data-checkout-context="product_page_primary">Buy Digital Guide - $9.99</a>
-        <a class="product-btn secondary" href="/study-guides.html">Digital Study Library</a>
+      <div>
+        <p class="eyebrow">Semitic Jew Study Guides · No. 1 · Second Edition</p>
+        <h1 id="g1-title">Genesis 1</h1>
+        <p class="sub">Creation, Order &amp; the Beginning of All Things</p>
+        <p class="lead">A Scripture-first study of the creation week that teaches you <em>how</em> to read, not only what to conclude. Nine lessons follow the text day by day, trace every theme through the Law, the Prophets, the Writings, the Apocrypha and the apostolic writings, and train you to separate what Scripture <strong>states</strong> from what <strong>reasonably follows</strong> and what remains <strong>uncertain</strong>.</p>
+        <ul class="g1-pills" aria-label="Product details">
+          <li>76-page digital PDF</li><li>9 lessons</li><li>Hebrew word studies</li><li>Worked answer key</li><li>Print-ready</li>
+        </ul>
+        <div class="g1-buy">
+          <div class="g1-price"><small>Price</small>$9.99</div>
+          <a class="g1-btn" href="https://donate.semiticjew.org/b/bJe9AN8Wq8s1biZ8oscbC01" data-study-guide-checkout data-checkout-context="product_page_primary">Buy the Digital Guide · $9.99</a>
+          <a class="g1-btn ghost" href="/study-guides/genesis-1-preview.html" data-study-guide-event="select_item" data-item-list-name="Genesis 1 Sample">Read a free sample</a>
+        </div>
+        <p class="g1-trust">Secure checkout by Stripe · Instant PDF download · Supports the educational work of Semitic Jew Inc, a 501(c)(3) nonprofit</p>
       </div>
     </div>
   </section>
 
-  <section class="product-grid">
-    <article class="product-section wide">
-      <h2>Genesis 1, Read on Its Own Terms</h2>
-      <p>
-        Genesis 1 must first be read according to its own language, structure, literary context, and biblical cross-references. This guide does not force later scientific, philosophical, denominational, or cultural assumptions back into the chapter. It follows the text as The Most High creates, orders, divides, names, fills, blesses, and gives dominion.
-      </p>
-      <p>
-        The study argues for seven consecutive 24-hour creation periods and rejects treating the creation days as vast geological ages. It presents mature creation as an interpretive and theological argument, distinguishes man's created dependence from the self-existent supremacy of The Most High, and respects Psalm 82 where appointed rulers or Israelites may be called "gods" in a delegated or judicial sense.
-      </p>
-      <p>
-        It also guards against anachronism, etymological fallacy, context neglect, and illegitimate totality transfer. Where "Israel" could be ambiguous, biblical ethnic Israel is not automatically conflated with the modern State of Israel.
-      </p>
-    </article>
-
-    <article class="product-section">
-      <h2>What You Will Study</h2>
-      <ul class="study-list">
-        <li>The order and structure of Genesis 1</li>
-        <li>The biblical meaning of "day" in the creation account</li>
-        <li>Seven consecutive 24-hour creation periods</li>
-        <li>The mature-creation argument</li>
-        <li>Male and female, dominion, and the institution of marriage</li>
-        <li>Later biblical law that regulates households involving multiple wives</li>
-        <li>Image and likeness without confusing man with The Most High</li>
-        <li>Anachronism, etymological fallacy, context neglect, and illegitimate totality transfer</li>
-      </ul>
-    </article>
-
-    <article class="product-section">
-      <h2>What Is Included</h2>
-      <ul class="study-list">
-        <li>36-page downloadable PDF</li>
-        <li>Hebrew word studies</li>
-        <li>Cross-reference tables</li>
-        <li>Study questions</li>
-        <li>Answer key</li>
-        <li>Bibliography and further study</li>
-      </ul>
-    </article>
-
-    <article class="product-section">
-      <h2>For Readers Who Intend to Study the Text</h2>
-      <ul class="study-list">
-        <li>Students of Scripture who want careful argumentation, not surface commentary</li>
-        <li>Readers studying Genesis creation without vast-age assumptions</li>
-        <li>Teachers preparing structured Scripture-first lessons</li>
-        <li>Families and study groups building biblical literacy</li>
-        <li>Researchers comparing Scripture, language, history, and logic</li>
-      </ul>
-    </article>
-
-    <article class="product-section">
-      <h2>Digital Download</h2>
-      <p>
-        This product is a downloadable digital PDF, not a physical book. Purchase is for the purchaser's personal use unless Semitic Jew Inc grants broader written permission.
-      </p>
-      <p>
-        Donations remain separate from purchases. Buying this guide is a purchase of an educational resource, not a charitable contribution. Proceeds from study guide sales go to Semitic Jew Inc., a 501(c)(3) nonprofit, and fund its Scripture research, publications and free educational content.
-      </p>
-    </article>
-
-    <article class="product-section wide">
-      <h2>Read Before You Buy</h2>
-      <div class="preview-panel">
-        <p>
-          Selected pages from Genesis 1 are available to read before purchase. The sample shows the study format, argument style, cross-reference work, and question layout without giving away the full guide.
-        </p>
-        <div class="preview-card">
-          <strong>Genesis 1 Free Sample</strong>
-          <p>
-            Read the public sample, then return here for the complete 36-page digital guide.
-          </p>
-          <a class="product-btn secondary" href="/study-guides/genesis-1-preview.html" data-study-guide-event="select_item" data-item-list-name="Genesis 1 Sample">READ A FREE SAMPLE</a>
-        </div>
+  <!-- PILLARS -->
+  <section class="g1-sec" aria-labelledby="pillars-title">
+    <div class="wrap">
+      <p class="eyebrow">Scripture · Logic · Truth</p>
+      <h2 id="pillars-title">Not a reformatted handout. A course in reading Genesis.</h2>
+      <p class="intro">Genesis 1 is the foundation the rest of Scripture builds on. This edition expands the original guide into a full study course, drawn from the nine-episode Semitic Jew podcast series on Genesis 1 and organised for individual study, families, classrooms and study groups.</p>
+      <div class="g1-pillars">
+        <article class="g1-pillar"><h3>Scripture</h3><p>Every lesson opens with the KJV text and follows its words through the whole canon: Law, Prophets, Writings, Apocrypha and the apostolic writings. Scripture interprets Scripture.</p></article>
+        <article class="g1-pillar"><h3>Logic</h3><p>Premises and conclusions, valid versus sound, deduction and induction, <em>modus ponens</em> and <em>modus tollens</em>, all explained in plain language and applied to real questions about Genesis.</p></article>
+        <article class="g1-pillar"><h3>Truth</h3><p>Each conclusion carries a label: stated, reasonably follows, or uncertain. You will see where an argument is strong, where it is an inference, and where Scripture leaves the question open.</p></article>
       </div>
-    </article>
+    </div>
+  </section>
 
-    <section class="mission-callout" aria-labelledby="mission-title">
-      <h2 id="mission-title">Semitic Jew Inc Educational Mission</h2>
-      <p>
-        Semitic Jew Inc produces biblical research, digital publishing, media education, Bible-study tools, and teaching resources for public benefit. The Study Guides library extends that mission through disciplined Scripture study resources rooted in Scripture, logic, historical context, language, and truth.
-      </p>
-    </section>
+  <!-- PREVIEWS -->
+  <section class="g1-sec alt" aria-labelledby="preview-title">
+    <div class="wrap">
+      <p class="eyebrow">Look inside</p>
+      <h2 id="preview-title">Designed for study, on screen and on paper</h2>
+      <p class="intro">Callout boxes, diagrams, tables, Hebrew word studies and write-in space, laid out for reading on a tablet or printing at home.</p>
+      <div class="g1-previews" tabindex="0" role="region" aria-label="Sample pages, scroll horizontally">
+        <figure><img src="/assets/study-guides/genesis-1/previews/contents.jpg" loading="lazy" width="850" height="1100" alt="Contents page listing Part One The Reader's Toolkit, nine lessons in Part Two, and Part Three review sections"/><figcaption>Contents</figcaption></figure>
+        <figure><img src="/assets/study-guides/genesis-1/previews/three-tiers.jpg" loading="lazy" width="850" height="1100" alt="Page explaining the three tiers: stated, reasonably follows, uncertain"/><figcaption>Stated · Reasonably follows · Uncertain</figcaption></figure>
+        <figure><img src="/assets/study-guides/genesis-1/previews/at-a-glance.jpg" loading="lazy" width="850" height="1100" alt="Genesis 1 at a Glance diagram pairing days one to three with days four to six"/><figcaption>Genesis 1 at a Glance</figcaption></figure>
+        <figure><img src="/assets/study-guides/genesis-1/previews/lesson-first-day.jpg" loading="lazy" width="850" height="1100" alt="Opening page of Lesson 2, The First Day, with learning objectives and the KJV text of Genesis 1:1-5"/><figcaption>Lesson 2 · The First Day</figcaption></figure>
+        <figure><img src="/assets/study-guides/genesis-1/previews/fallacy-watch.jpg" loading="lazy" width="850" height="1100" alt="Page with a Hebrew word study of tohu and bohu and Fallacy Watch boxes"/><figcaption>Word study &amp; Fallacy Watch</figcaption></figure>
+      </div>
+    </div>
+  </section>
 
-    <article class="product-section wide">
-      <h2>FAQ</h2>
-      <details>
-        <summary>Is this a physical book?</summary>
-        <p>No. This is a downloadable digital PDF.</p>
-      </details>
-      <details>
-        <summary>How many pages?</summary>
-        <p>36 pages.</p>
-      </details>
-      <details>
-        <summary>What Bible-study approach does it use?</summary>
-        <p>Scripture interpreting Scripture, supported by language study, logic, cross-references, and historical context.</p>
-      </details>
-      <details>
-        <summary>Is this a donation?</summary>
-        <p>No. This is a purchase of an educational resource. Donations to Semitic Jew Inc remain separate.</p>
-      </details>
-      <details>
-        <summary>Can I share the PDF?</summary>
-        <p>Purchase is for the purchaser's personal use unless Semitic Jew Inc grants broader permission.</p>
-      </details>
-    </article>
+  <!-- FEATURES -->
+  <section class="g1-sec" aria-labelledby="features-title">
+    <div class="wrap">
+      <p class="eyebrow">Inside every lesson</p>
+      <h2 id="features-title">Six recurring study features</h2>
+      <div class="g1-features">
+        <div class="g1-feature f-ev"><b>Scriptural Evidence</b><p>The passages that speak to the subject, from every part of Scripture, with what each one adds.</p></div>
+        <div class="g1-feature f-ld"><b>Logical Deduction</b><p>Arguments laid out as numbered premises and a conclusion, each premise sourced and labelled.</p></div>
+        <div class="g1-feature f-ct"><b>Critical Thinking</b><p>Questions that test assumptions, including the reader’s own.</p></div>
+        <div class="g1-feature f-fw"><b>Fallacy Watch</b><p>Argument from silence, appeal to the crowd, the shared-word fallacy and more, shown where they really occur.</p></div>
+        <div class="g1-feature f-ar"><b>Apply Your Reasoning</b><p>Exercises with space to write, for personal study or group homework.</p></div>
+        <div class="g1-feature f-ak"><b>Answer Key</b><p>Worked solutions that show the reasoning process, not just the result.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OUTCOMES -->
+  <section class="g1-sec alt" aria-labelledby="outcomes-title">
+    <div class="wrap">
+      <p class="eyebrow">Learning objectives</p>
+      <h2 id="outcomes-title">By the end of this guide you will be able to</h2>
+      <ul class="g1-outcomes">
+        <li>Read Genesis 1 in its own words and structure, day by day.</li>
+        <li>Show from Scripture and logic why Genesis 1:1–5 describes the first day.</li>
+        <li>Explain the firmament, “after his kind,” and the lights by what the text states.</li>
+        <li>Explain image and likeness through Genesis 5:1–3 and 9:6.</li>
+        <li>Identify premises and conclusions, and tell valid reasoning from sound reasoning.</li>
+        <li>Use <em>modus ponens</em> and <em>modus tollens</em>, and spot their invalid look-alikes.</li>
+        <li>Recognise more than a dozen common fallacies in debates about creation.</li>
+        <li>Classify any conclusion as stated, reasonably following, or uncertain.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- CONTENTS -->
+  <section class="g1-sec" aria-labelledby="toc-title">
+    <div class="wrap">
+      <p class="eyebrow">What’s inside</p>
+      <h2 id="toc-title">Contents</h2>
+      <div class="g1-toc">
+        <section aria-label="Part One"><h3>Part One · The Reader’s Toolkit</h3><ol><li>The Controlling Principle</li><li>Premises, Conclusions &amp; Arguments</li><li>If… Then: Conditional Reasoning</li><li>Laws of Thought &amp; Real Contradictions</li><li>Stated · Reasonably Follows · Uncertain</li><li>A Field Guide to Fallacies</li><li>Genesis 1 at a Glance</li></ol></section>
+        <section aria-label="Part Two"><h3>Part Two · The Creation Week</h3><ol><li>Who Stands at the Beginning?</li><li>The First Day</li><li>The Firmament</li><li>Seas, Land and Seed</li><li>Lights for Signs and Seasons</li><li>Living Beings Above and Below</li><li>Who Defines Man?</li><li>A Mature Creation</li><li>The Seventh Day</li></ol></section>
+        <section aria-label="Part Three"><h3>Part Three · Review &amp; Apply</h3><ol><li>Who Taught You How to Read Genesis?</li><li>Creation Through the Rest of Scripture</li><li>Study Questions</li><li>Knowledge Check</li><li>Answer Key</li><li>Personal Study &amp; Notes Pages</li><li>Further Study &amp; Bibliography</li></ol></section>
+      </div>
+    </div>
+  </section>
+
+  <!-- PODCAST -->
+  <section class="g1-sec alt" aria-labelledby="podcast-title">
+    <div class="wrap">
+      <p class="eyebrow">Study alongside the series</p>
+      <h2 id="podcast-title">Listen to the Genesis 1 podcast episodes</h2>
+      <p class="intro">Each lesson is paired with an episode of Season 3 of the Semitic Jew podcast. Watch on YouTube, or listen on Spotify and Apple Podcasts.</p>
+      <div class="g1-eps">
+        <a class="g1-ep" href="https://www.youtube.com/watch?v=h2DFf0AeGJk" rel="noopener" target="_blank"><small>S3 E1 · Lesson 1</small><strong>Who Is God?</strong><span>Watch on YouTube</span></a>
+        <a class="g1-ep" href="https://www.youtube.com/watch?v=NK6m4JjLviI" rel="noopener" target="_blank"><small>S3 E2 · Toolkit</small><strong>How Do We Study Scripture?</strong><span>Watch on YouTube</span></a>
+        <a class="g1-ep" href="https://www.youtube.com/watch?v=X11Jb9HLZkQ" rel="noopener" target="_blank"><small>S3 E3 · Lesson 2</small><strong>The First Day</strong><span>Watch on YouTube</span></a>
+        <a class="g1-ep" href="https://www.youtube.com/watch?v=mnD4KHGKbnU" rel="noopener" target="_blank"><small>S3 E4 · Lesson 3</small><strong>What Is the Firmament?</strong><span>Watch on YouTube</span></a>
+        <a class="g1-ep" href="https://www.youtube.com/watch?v=kTim3LXVI8s" rel="noopener" target="_blank"><small>S3 E5 · Lesson 4</small><strong>Sea, Earth, and Seeds</strong><span>Watch on YouTube</span></a>
+        <a class="g1-ep" href="https://www.youtube.com/watch?v=zRAMhomzh9k" rel="noopener" target="_blank"><small>S3 E6 · Lesson 5</small><strong>Seasons, Days, and Years</strong><span>Watch on YouTube</span></a>
+        <a class="g1-ep" href="https://www.youtube.com/watch?v=l3B7yy0nTOA" rel="noopener" target="_blank"><small>S3 E7 · Lesson 6</small><strong>Living Beings Above and Below</strong><span>Watch on YouTube</span></a>
+        <a class="g1-ep" href="https://www.youtube.com/watch?v=2eaHpzXdlUI" rel="noopener" target="_blank"><small>S3 E8 · Lesson 7</small><strong>Who Defines What a Human Being Is?</strong><span>Watch on YouTube</span></a>
+        <a class="g1-ep" href="https://www.youtube.com/watch?v=J5a3QDSa030" rel="noopener" target="_blank"><small>S3 E9 · Part Three</small><strong>Who Taught You How to Read Genesis?</strong><span>Watch on YouTube</span></a>
+      </div>
+      <p class="g1-note" style="margin-top:18px">Also on <a href="https://open.spotify.com/show/0GvSSHiBeVAmvHMIXP6lOi" rel="noopener" target="_blank">Spotify</a> · <a href="https://podcasts.apple.com/us/podcast/semitic-jew/id1693178004" rel="noopener" target="_blank">Apple Podcasts</a> · <a href="/media.html">All media</a></p>
+    </div>
+  </section>
+
+  <!-- WHO FOR / FORMAT -->
+  <section class="g1-sec" aria-labelledby="who-title">
+    <div class="wrap">
+      <h2 id="who-title">Who this guide is for</h2>
+      <table class="g1-compare">
+        <thead><tr><th scope="col">Reader</th><th scope="col">How to use it</th></tr></thead>
+        <tbody>
+          <tr><td>Personal study</td><td>One lesson a week: read, reason, write, then check the Answer Key.</td></tr>
+          <tr><td>Families &amp; homeschool</td><td>Read the passage aloud, work through the Logical Deduction together, and use the exercises as assignments.</td></tr>
+          <tr><td>Study groups &amp; classrooms</td><td>Nine sessions plus review. Print the write-in pages for each participant’s own copy.</td></tr>
+          <tr><td>Teachers &amp; researchers</td><td>Cross-reference tables, Strong’s numbers and a fallacy field guide for building careful lessons.</td></tr>
+        </tbody>
+      </table>
+      <p class="g1-note" style="margin-top:18px"><strong>Format:</strong> a downloadable digital PDF (US Letter), designed for screens and home printing. Not a physical book. Scripture quotations are from the King James Version, including the Apocrypha. Purchase is for the purchaser’s personal, family or study-group use unless Semitic Jew Inc grants broader written permission.</p>
+      <p class="g1-note">Donations remain separate from purchases. Buying this guide is a purchase of an educational resource, not a charitable contribution. Proceeds from study guide sales go to Semitic Jew Inc., a 501(c)(3) nonprofit, and fund its Scripture research, publications and free educational content.</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="g1-sec alt" aria-labelledby="faq-title">
+    <div class="wrap g1-faq">
+      <h2 id="faq-title">Questions</h2>
+      <details><summary>Is this a physical book?</summary><p>No. This is a downloadable digital PDF that you can read on any device or print at home.</p></details>
+      <details><summary>How many pages?</summary><p>76 pages, including nine lessons, the reader’s toolkit, study questions, a knowledge check, a worked answer key and write-in notes pages.</p></details>
+      <details><summary>I bought the first edition. What changed?</summary><p>The second edition expands the original 36-page guide with a full logic toolkit, nine lessons drawn from the podcast series, recurring study features, new diagrams and a worked answer key.</p></details>
+      <details><summary>What Bible-study approach does it use?</summary><p>Scripture interpreting Scripture, supported by Hebrew word study, logic and cross-references. The guide reads the creation week as seven consecutive ordinary days and labels each conclusion as stated, reasonably following, or uncertain.</p></details>
+      <details><summary>Do I need to know Hebrew or formal logic?</summary><p>No. Hebrew words come with transliteration and Strong’s numbers, and every logic term is explained in plain language with examples from Genesis.</p></details>
+      <details><summary>Is this a donation?</summary><p>No. This is a purchase of an educational resource. Donations to Semitic Jew Inc remain separate.</p></details>
+      <details><summary>Can I share the PDF?</summary><p>You may print it for personal, family, classroom or study-group use. Please don’t resell or redistribute the file.</p></details>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="g1-cta" aria-labelledby="cta-title">
+    <h2 id="cta-title">Begin at the beginning</h2>
+    <p>Study Genesis 1 the way it asks to be read: carefully, in context, and with every conclusion tested.</p>
+    <div class="g1-buy">
+      <a class="g1-btn" href="https://donate.semiticjew.org/b/bJe9AN8Wq8s1biZ8oscbC01" data-study-guide-checkout data-checkout-context="product_page_footer">Buy the Digital Guide · $9.99</a>
+      <a class="g1-btn ghost" href="/study-guides.html">Digital Study Library</a>
+    </div>
   </section>
 </main>
 

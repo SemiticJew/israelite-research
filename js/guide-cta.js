@@ -42,7 +42,7 @@
     box.className = "sj-guide-cta"; box.setAttribute("aria-labelledby", "sj-guide-cta-title");
     box.innerHTML =
       '<h2 id="sj-guide-cta-title">Study Genesis 1 closely</h2>' +
-      '<p>A 36-page Scripture-first study guide: Hebrew word studies, cross-references and the creation account read in order. Read the free sample first.</p>' +
+      '<p>A 76-page Scripture-first study guide: nine lessons, Hebrew word studies, cross-references and a course in biblical reasoning. Read the free sample first.</p>' +
       '<a class="sj-guide-cta-btn" href="' + SAMPLE_URL + '">Read the free sample</a>' +
       '<span class="sj-guide-cta-price">Full guide $9.99</span>';
     box.querySelector("a").addEventListener("click", function(){ send("select_promotion", creativeSlot); });
