@@ -7,7 +7,7 @@
     currency: "USD"
   };
 
-  const CHECKOUT_URL = "https://donate.semiticjew.org/b/bJe9AN8Wq8s1biZ8oscbC01";
+  const CHECKOUT_URL = "https://buy.stripe.com/bJe9AN8Wq8s1biZ8oscbC01";
 
   function sendGuideEvent(name, extra){
     if (typeof window.gtag !== "function") return;

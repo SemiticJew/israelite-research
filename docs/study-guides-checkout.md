@@ -29,14 +29,14 @@ The sample PDF is intentionally public. The complete paid Genesis 1 PDF (Second 
 - Product: `prod_VC2WrX2A6LnBvG`
 - Price: `price_1UBeRh9hNc2IU49VZrBLmmZp`
 - Price amount: `$9.99 USD`
-- Payment Link: `https://donate.semiticjew.org/b/bJe9AN8Wq8s1biZ8oscbC01`
+- Payment Link: `https://buy.stripe.com/bJe9AN8Wq8s1biZ8oscbC01`
 - Payment Link ID: `plink_1UBeRz9hNc2IU49VhLNd8EVS`
 - Expected metadata:
   - `product_slug = genesis-1`
   - `product_type = digital_study_guide`
   - `source = semiticjew_storefront`
 
-This Payment Link sells a digital educational resource. It is not a donation. The current `donate.semiticjew.org` checkout domain may confuse purchasers and should be renamed or separated later, but DNS/domain changes are outside this storefront pass.
+This Payment Link sells a digital educational resource. It is not a donation. Checkout runs on Stripe's default `buy.stripe.com` domain (the paid `donate.semiticjew.org` custom domain was retired to save $10/month) later, but DNS/domain changes are outside this storefront pass.
 
 ## Required Secure Flow
 
@@ -113,7 +113,7 @@ Buy buttons currently remain unconnected because the verifier and private storag
 2. Configure the static success page with the verifier endpoint, for example:
    `window.SEMITIC_JEW_FULFILLMENT_ENDPOINT = "https://fulfillment.semiticjew.org/study-guides/verify-order";`
 3. Connect `data-study-guide-checkout` buttons to:
-   `https://donate.semiticjew.org/b/bJe9AN8Wq8s1biZ8oscbC01`
+   `https://buy.stripe.com/bJe9AN8Wq8s1biZ8oscbC01`
 
 The order page script expects the verifier to return JSON like:
 

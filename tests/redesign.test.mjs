@@ -74,7 +74,7 @@ test('Encyclopedia and Biblical References keep their script hooks; entries open
 
 test('Study Guides keeps the Stripe checkout, sample and cover hooks', () => {
   const s = read('study-guides.html');
-  assert.ok(s.includes('href="https://donate.semiticjew.org/b/bJe9AN8Wq8s1biZ8oscbC01" data-study-guide-checkout data-checkout-context="storefront_featured">Buy Digital Guide - $9.99</a>'));
+  assert.ok(s.includes('href="https://buy.stripe.com/bJe9AN8Wq8s1biZ8oscbC01" data-study-guide-checkout data-checkout-context="storefront_featured">Buy Digital Guide - $9.99</a>'));
   assert.ok(s.includes('href="/study-guides/genesis-1-preview.html"') && s.includes('data-study-guide-cover'));
   assert.equal((s.match(/class="coming-card rs-tile"/g) || []).length, 5);
 });

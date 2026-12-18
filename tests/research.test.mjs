@@ -48,7 +48,7 @@ test('every related-resource and sub-navigation link points at something that ex
 });
 
 test('study-guide purchase links, checkout hooks and fulfillment are unchanged', () => {
-  const PAY = 'https://donate.semiticjew.org/b/bJe9AN8Wq8s1biZ8oscbC01';
+  const PAY = 'https://buy.stripe.com/bJe9AN8Wq8s1biZ8oscbC01';
   const store = read('study-guides.html'), product = read('study-guides/genesis-1.html');
   assert.ok(store.includes(`<a class="study-btn" href="${PAY}" data-study-guide-checkout data-checkout-context="storefront_featured">`), 'storefront Buy link');
   assert.ok(product.includes(`href="${PAY}" data-study-guide-checkout data-checkout-context="product_page_primary"`), 'product page Buy link');
