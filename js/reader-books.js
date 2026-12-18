@@ -24,13 +24,14 @@
       ['Prophecy', ['revelation']]
     ],
     apocrypha: [
-      ['Apocrypha', ['tobit','wisdom','sirach','baruch','susanna','bel-and-the-dragon','1-maccabees','2-maccabees','1-esdras','2-esdras']]
+      ['Apocrypha', ['tobit','judith','additions-to-esther','wisdom','sirach','baruch','letter-of-jeremiah','prayer-of-azariah','susanna','bel-and-the-dragon','prayer-of-manasseh','1-maccabees','2-maccabees','1-esdras','2-esdras']]
     ]
   };
 
   const NAMES = {
     'psalm': 'Psalms', 'song-of-solomon': 'Song of Solomon', 'bel-and-the-dragon': 'Bel and the Dragon',
-    'addesth': 'Additions to Esther', 'adddan': 'Additions to Daniel', 'judit': 'Judith', 'manassse': 'Prayer of Manasseh'
+    'addesth': 'Additions to Esther', 'additions-to-esther': 'Additions to Esther', 'prayer-of-azariah': 'Prayer of Azariah',
+    'letter-of-jeremiah': 'Letter of Jeremiah', 'prayer-of-manasseh': 'Prayer of Manasseh', 'adddan': 'Additions to Daniel', 'judit': 'Judith', 'manassse': 'Prayer of Manasseh'
   };
 
   // A chapter heading reads "Psalm 23", not "Psalms 23".
@@ -42,7 +43,7 @@
     'lamentations': 'Lam', 'zephaniah': 'Zeph', 'zechariah': 'Zech', 'habakkuk': 'Hab', 'leviticus': 'Lev',
     '1-corinthians': '1 Cor', '2-corinthians': '2 Cor', 'galatians': 'Gal', 'ephesians': 'Eph', 'philippians': 'Phil', 'colossians': 'Col',
     '1-thessalonians': '1 Thess', '2-thessalonians': '2 Thess', '1-timothy': '1 Tim', '2-timothy': '2 Tim', 'philemon': 'Philem', 'revelation': 'Rev',
-    '1-maccabees': '1 Macc', '2-maccabees': '2 Macc', 'bel-and-the-dragon': 'Bel', 'addesth': 'Add Esth', 'adddan': 'Add Dan', 'manassse': 'Pr Man'
+    '1-maccabees': '1 Macc', '2-maccabees': '2 Macc', 'bel-and-the-dragon': 'Bel', 'addesth': 'Add Esth', 'additions-to-esther': 'Add Esth', 'prayer-of-azariah': 'Pr Azar', 'letter-of-jeremiah': 'Let Jer', 'prayer-of-manasseh': 'Pr Man', 'adddan': 'Add Dan', 'manassse': 'Pr Man'
   };
   function shortName(slug){ const s = canonical(slug); return SHORT[s] || chapterName(s); }
 

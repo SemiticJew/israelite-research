@@ -32,7 +32,11 @@ test('books are listed in biblical order (not alphabetical) and every data book 
 
 test('Apocrypha canon mapping is untouched: only the books in apocrypha/books.json are offered', () => {
   assert.deepEqual(B.ordered('apocrypha', counts.apocrypha).map(b => b.slug),
-    ['tobit', 'wisdom', 'sirach', 'baruch', 'susanna', 'bel-and-the-dragon', '1-maccabees', '2-maccabees', '1-esdras', '2-esdras']);
+    ['tobit', 'judith', 'additions-to-esther', 'wisdom', 'sirach', 'baruch', 'letter-of-jeremiah', 'prayer-of-azariah', 'susanna', 'bel-and-the-dragon', 'prayer-of-manasseh', '1-maccabees', '2-maccabees', '1-esdras', '2-esdras']);
+  // Books filled on 2026-12-17 open under the same slugs their book pages link to, with proper names.
+  assert.equal(B.name('prayer-of-manasseh'), 'Prayer of Manasseh');
+  assert.equal(B.name('letter-of-jeremiah'), 'Letter of Jeremiah');
+  assert.equal(B.landingHref('apocrypha', 'additions-to-esther'), '/apocrypha/additions-to-esther.html');
 });
 
 test('Psalms: aliases, headings, book page and cross-reference folder', () => {

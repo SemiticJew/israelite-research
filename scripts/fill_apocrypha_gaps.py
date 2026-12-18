@@ -42,17 +42,17 @@ if __name__ == '__main__':
     epj = usfm_chapter(sys.argv[1], 6)
     assert len(epj) == 73, len(epj)
     write('baruch', 6, epj, 'Baruch')
-    write('epj', 1, epj, 'The Epistle of Jeremy')
-    meta('epj', 1, 'The Epistle of Jeremy (Letter of Jeremiah)')
+    write('letter-of-jeremiah', 1, epj, 'The Epistle of Jeremy')
+    meta('letter-of-jeremiah', 1, 'The Epistle of Jeremy (Letter of Jeremiah)')
     rows = [{'v': v, 't': t, 'c': [], 's': [], 'note': ''} for v, t in epj]
     json.dump(rows, open(os.path.join(FLAT, 'baruch', '6.json'), 'w'), ensure_ascii=False, indent=2)
     n = {
         'judith': from_flat('judit', 'judith', 'Judith'),
-        'aes': from_flat('addesth', 'aes', 'Additions to Esther'),
-        'aza': from_flat('adddan', 'aza', 'Prayer of Azariah'),
+        'additions-to-esther': from_flat('addesth', 'additions-to-esther', 'Additions to Esther'),
+        'prayer-of-azariah': from_flat('adddan', 'prayer-of-azariah', 'Prayer of Azariah'),
         'prayer-of-manasseh': from_flat('manassse', 'prayer-of-manasseh', 'Prayer of Manasseh'),
     }
     books = json.load(open(os.path.join(APOC, 'books.json')))
-    books.update({'baruch': 6, 'epj': 1, **n})
+    books.update({'baruch': 6, 'letter-of-jeremiah': 1, **n})
     json.dump(dict(sorted(books.items())), open(os.path.join(APOC, 'books.json'), 'w'), indent=2)
     print('filled', {'baruch/6': len(epj), **n})

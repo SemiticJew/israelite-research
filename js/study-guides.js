@@ -62,7 +62,7 @@
   }
 
   function setupSamplePdf(){
-    const sample = document.querySelector("[data-study-guide-sample]");
+    const sample = document.querySelector("[data-study-guide-sample][data-sample-src]");
     if (!sample) return;
 
     sendGuideEvent("view_study_guide_sample", { item_list_name: "Genesis 1 Sample" });

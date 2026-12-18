@@ -92,3 +92,25 @@ test('security: the page script never builds HTML and only follows same-site rea
   for (const bad of ['javascript:alert(1)', '//evil.example/tanakh/chapter.html?book=a&ch=1', '/tanakh/chapter.html?book=a"><x&ch=1', 'https://evil.example/'])
     assert.ok(!re.test(bad), bad);
 });
+
+test('every available chapter link on a book page opens in the reader (books.json + data file)', () => {
+  for (const canon of ['tanakh', 'newtestament', 'apocrypha']) {
+    const books = JSON.parse(read(`data/${canon}/books.json`));
+    for (const f of readdirSync(new URL(`${canon}/`, root)).filter(f => f.endsWith('.html') && f !== 'chapter.html')) {
+      const html = read(`${canon}/${f}`);
+      for (const m of html.matchAll(/<a href="\/[a-z]+\/chapter\.html\?book=([a-z0-9-]+)&(?:amp;)?ch=(\d+)"(?![^>]*is-unavailable)/g)) {
+        const book = ({ psalms: 'psalm' })[m[1]] || m[1], ch = m[2]; // reader alias: psalms → psalm
+        assert.ok(book in books, `${canon}/${f}: “${book}” is not in data/${canon}/books.json, so the reader shows “Book not found”`);
+        assert.ok(Number(ch) <= Number(books[book]), `${canon}/${f}: ${book} ${ch} is beyond books.json`);
+        assert.ok(existsSync(new URL(`data/${canon}/${book}/${ch}.json`, root)), `${canon}/${f}: data/${canon}/${book}/${ch}.json is missing`);
+      }
+    }
+  }
+});
+
+test('the free-sample script reads the element that carries the sample URL, not <body>', () => {
+  const page = read('study-guides/genesis-1-preview.html');
+  assert.match(page, /<body data-study-guide-sample=/, 'the body also carries the attribute');
+  assert.match(read('js/study-guides.js'), /querySelector\("\[data-study-guide-sample\]\[data-sample-src\]"\)/);
+  assert.match(page, /data-sample-src="\/assets\/study-guides\/genesis-1\/genesis-1-sample\.pdf"/);
+});
