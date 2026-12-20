@@ -7,15 +7,30 @@
     currency: "USD"
   };
 
+  const SCRIPTURE_LOGIC = {
+    item_id: "scripture-and-logic-handbook",
+    item_name: "Scripture & Logic: A Reader's Handbook",
+    item_category: "Digital Handbook",
+    price: 7.99,
+    currency: "USD"
+  };
+
+  const ITEMS = { "genesis-1": GENESIS_ONE, "scripture-and-logic": SCRIPTURE_LOGIC };
+  function itemFor(node){
+    const holder = node && node.closest("[data-product]");
+    return (holder && ITEMS[holder.dataset.product]) || GENESIS_ONE;
+  }
+
   const CHECKOUT_URL = "https://buy.stripe.com/bJe9AN8Wq8s1biZ8oscbC01";
 
-  function sendGuideEvent(name, extra){
+  function sendGuideEvent(name, extra, item){
     if (typeof window.gtag !== "function") return;
+    item = item || GENESIS_ONE;
 
     window.gtag("event", name, Object.assign({
-      currency: GENESIS_ONE.currency,
-      value: GENESIS_ONE.price,
-      items: [GENESIS_ONE]
+      currency: item.currency,
+      value: item.price,
+      items: [item]
     }, extra || {}));
   }
 
@@ -108,17 +123,18 @@
     document.addEventListener("click", function(event){
       const itemLink = event.target.closest("[data-study-guide-event='select_item']");
       if (itemLink) {
-        sendGuideEvent("select_item", { item_list_name: itemLink.dataset.itemListName || "Study Guides" });
+        sendGuideEvent("select_item", { item_list_name: itemLink.dataset.itemListName || "Study Guides" }, itemFor(itemLink));
       }
 
       const checkout = event.target.closest("[data-study-guide-checkout]");
       if (!checkout) return;
 
       event.preventDefault();
-      sendGuideEvent("begin_checkout", { checkout_context: checkout.dataset.checkoutContext || "study_guides_placeholder" });
+      const item = itemFor(checkout);
+      sendGuideEvent("begin_checkout", { checkout_context: checkout.dataset.checkoutContext || "study_guides_placeholder" }, item);
 
       const checkoutUrl = checkout.dataset.checkoutUrl || checkout.getAttribute("href") || CHECKOUT_URL;
-      announce("Opening secure checkout for Genesis 1.");
+      announce("Opening secure checkout for " + (item === GENESIS_ONE ? "Genesis 1" : item.item_name) + ".");
 
       window.setTimeout(function(){
         window.location.assign(checkoutUrl);
