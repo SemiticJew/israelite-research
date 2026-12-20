@@ -5,8 +5,14 @@
     item_category: "Digital Study Guide",
     price: 9.99,
     currency: "USD",
-    product_slug: "genesis-1"
+    product_slug: "genesis-1",
+    page_label: "Genesis 1"
   };
+  // A second product's order page sets data-product on this script tag.
+  try {
+    const own = document.currentScript;
+    if (own && own.dataset && own.dataset.product) Object.assign(PRODUCT, JSON.parse(own.dataset.product));
+  } catch (error) {}
 
   const MAX_VERIFY_ATTEMPTS = 6;
   const VERIFY_RETRY_MS = 2500;
@@ -100,7 +106,7 @@
     const verifier = endpoint();
 
     if (!sessionId) {
-      showUnverified("We could not verify this purchase. Return to the Genesis 1 page or contact Semitic Jew support if you completed checkout.");
+      showUnverified("We could not verify this purchase. Return to the " + PRODUCT.page_label + " page or contact Semitic Jew support if you completed checkout.");
       return;
     }
 
