@@ -39,7 +39,8 @@ function session(overrides = {}){
 }
 
 test("validates a paid Genesis 1 Checkout Session", () => {
-  assert.deepEqual(validateCheckoutSession(session(), env), { ok: true });
+  assert.equal(validateCheckoutSession(session(), env).ok, true);
+  assert.equal(validateCheckoutSession(session(), env).product.slug, "genesis-1");
 });
 
 test("rejects unpaid sessions", () => {
@@ -137,4 +138,34 @@ test("restricts CORS to Semitic Jew and localhost", () => {
 test("documents 24-hour presigned URL expiry", () => {
   assert.equal(DOWNLOAD_EXPIRES_IN_SECONDS, 86400);
   assert.equal(accessExpiresAt(new Date("2026-09-03T12:00:00.000Z")), "2026-09-10T12:00:00.000Z");
+});
+
+const env2 = { ...env, SCRIPTURE_LOGIC_PAYMENT_LINK_ID: "plink_handbook_test_123" };
+const handbook = (overrides = {}) => session({
+  payment_link: "plink_handbook_test_123",
+  amount_total: 799,
+  metadata: { product_slug: "scripture-and-logic", product_type: "digital_study_guide", source: "semiticjew_storefront" },
+  ...overrides
+});
+
+test("handbook session validates only when its payment link is configured", () => {
+  assert.equal(validateCheckoutSession(handbook(), env).ok, false);
+  const result = validateCheckoutSession(handbook(), env2);
+  assert.equal(result.ok, true);
+  assert.equal(result.product.slug, "scripture-and-logic");
+  assert.equal(result.product.key, "private/study-guides/scripture-and-logic/scripture-and-logic-complete.pdf");
+});
+
+test("handbook rejects wrong amount and cross-product metadata", () => {
+  assert.equal(validateCheckoutSession(handbook({ amount_total: 999 }), env2).reason, "wrong_amount");
+  assert.equal(validateCheckoutSession(handbook({ metadata: { product_slug: "genesis-1", product_type: "digital_study_guide", source: "semiticjew_storefront" } }), env2).reason, "wrong_product_slug");
+  assert.equal(validateCheckoutSession(session({ metadata: { product_slug: "scripture-and-logic", product_type: "digital_study_guide", source: "semiticjew_storefront" } }), env2).reason, "wrong_product_slug");
+});
+
+test("handbook fulfillment record carries its own slug and access check", () => {
+  const record = fulfillmentRecordFromSession({ id: "evt_2" }, handbook(), new Date("2026-12-20T00:00:00Z"), "scripture-and-logic");
+  assert.equal(record.product_slug, "scripture-and-logic");
+  assert.equal(isAccessActive(record, new Date("2026-12-21T00:00:00Z"), env2), true);
+  assert.equal(isAccessActive(record, new Date("2026-12-21T00:00:00Z"), env), false);
+  assert.equal(isAccessActive({ ...record, product_slug: "other" }, new Date("2026-12-21T00:00:00Z"), env2), false);
 });

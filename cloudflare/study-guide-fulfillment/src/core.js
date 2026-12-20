@@ -1,4 +1,34 @@
 export const COMPLETE_GUIDE_KEY = "private/study-guides/genesis-1/genesis-1-complete.pdf";
+
+// Paid digital products. Each is identified by its Stripe Payment Link (an env var),
+// and must match slug, amount and metadata exactly before anything is fulfilled.
+export function productCatalog(env = {}){
+  const products = [
+    {
+      slug: "genesis-1",
+      paymentLinkId: env.GENESIS_PAYMENT_LINK_ID,
+      amount: 999,
+      key: COMPLETE_GUIDE_KEY,
+      filename: "Genesis_1_Creation_Order_and_the_Beginning_of_All_Things.pdf"
+    },
+    {
+      slug: "scripture-and-logic",
+      paymentLinkId: env.SCRIPTURE_LOGIC_PAYMENT_LINK_ID,
+      amount: 799,
+      key: "private/study-guides/scripture-and-logic/scripture-and-logic-complete.pdf",
+      filename: "Scripture_and_Logic_A_Readers_Handbook.pdf"
+    }
+  ];
+  return products.filter((product) => typeof product.paymentLinkId === "string" && product.paymentLinkId.startsWith("plink_"));
+}
+
+export function productBySlug(slug, env = {}){
+  return productCatalog(env).find((product) => product.slug === slug) || null;
+}
+
+export function productByPaymentLink(paymentLinkId, env = {}){
+  return productCatalog(env).find((product) => product.paymentLinkId === paymentLinkId) || null;
+}
 export const DOWNLOAD_EXPIRES_IN_SECONDS = 86400;
 export const ACCESS_WINDOW_DAYS = 7;
 export const ALLOWED_EVENTS = new Set([
@@ -102,10 +132,12 @@ export function accessExpiresAt(now = new Date()){
   return expires.toISOString();
 }
 
-export function isAccessActive(record, now = new Date()){
+/** @param {any} record @param {Date} [now] @param {any} [env] */
+export function isAccessActive(record, now = new Date(), env = null){
   if (!record) return false;
   if (record.payment_status !== "paid") return false;
-  if (record.product_slug !== "genesis-1") return false;
+  const knownSlugs = env ? productCatalog(env).map((product) => product.slug) : ["genesis-1", "scripture-and-logic"];
+  if (!knownSlugs.includes(record.product_slug)) return false;
   return new Date(record.access_expires_at).getTime() >= now.getTime();
 }
 
@@ -118,12 +150,13 @@ export function validateCheckoutSession(session, env){
     return { ok: false, reason: "unpaid" };
   }
 
-  if (session.payment_link !== env.GENESIS_PAYMENT_LINK_ID) {
+  const product = productByPaymentLink(session.payment_link, env);
+  if (!product) {
     return { ok: false, reason: "wrong_payment_link" };
   }
 
   const metadata = session.metadata || {};
-  if (metadata.product_slug !== env.GENESIS_PRODUCT_SLUG) {
+  if (metadata.product_slug !== product.slug) {
     return { ok: false, reason: "wrong_product_slug" };
   }
 
@@ -135,7 +168,7 @@ export function validateCheckoutSession(session, env){
     return { ok: false, reason: "wrong_source" };
   }
 
-  if (session.amount_total !== 999) {
+  if (session.amount_total !== product.amount) {
     return { ok: false, reason: "wrong_amount" };
   }
 
@@ -147,17 +180,17 @@ export function validateCheckoutSession(session, env){
     return { ok: false, reason: "bad_session_id" };
   }
 
-  return { ok: true };
+  return { ok: true, product };
 }
 
-export function fulfillmentRecordFromSession(event, session, now = new Date()){
+export function fulfillmentRecordFromSession(event, session, now = new Date(), productSlug = "genesis-1"){
   const customer = session.customer_details || {};
   return {
     stripe_checkout_session_id: session.id,
     stripe_payment_intent_id: session.payment_intent || null,
     stripe_event_id: event.id,
     customer_email: customer.email || session.customer_email || null,
-    product_slug: "genesis-1",
+    product_slug: productSlug,
     payment_link_id: session.payment_link,
     amount_total: session.amount_total,
     currency: String(session.currency || "").toLowerCase(),

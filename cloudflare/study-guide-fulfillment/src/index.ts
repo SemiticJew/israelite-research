@@ -1,6 +1,6 @@
 import { AwsClient } from "aws4fetch";
 import {
-  COMPLETE_GUIDE_KEY,
+  productBySlug,
   DOWNLOAD_EXPIRES_IN_SECONDS,
   ALLOWED_EVENTS,
   corsHeaders,
@@ -25,7 +25,10 @@ export interface Env {
   GENESIS_PAYMENT_LINK_ID: string;
   GENESIS_PRICE_ID: string;
   GENESIS_PRODUCT_SLUG: string;
+  SCRIPTURE_LOGIC_PAYMENT_LINK_ID?: string;
 }
+
+type Product = { slug: string; key: string; filename: string };
 
 type StripeEvent = {
   id: string;
@@ -69,7 +72,7 @@ async function handleWebhook(request: Request, env: Env): Promise<Response> {
     return jsonResponse({ received: false }, 400, env, origin);
   }
 
-  const record = fulfillmentRecordFromSession(event, session);
+  const record = fulfillmentRecordFromSession(event, session, new Date(), (validation.product as Product).slug);
   await env.FULFILLMENT_DB.prepare(`
     INSERT OR IGNORE INTO fulfillments (
       stripe_checkout_session_id,
@@ -105,7 +108,7 @@ async function handleWebhook(request: Request, env: Env): Promise<Response> {
   return jsonResponse({ received: true }, 200, env, origin);
 }
 
-async function generatePresignedUrl(env: Env): Promise<string> {
+async function generatePresignedUrl(env: Env, product: Product): Promise<string> {
   if (!env.R2_ACCESS_KEY_ID || !env.R2_SECRET_ACCESS_KEY || !env.R2_ACCOUNT_ID) {
     throw new Error("R2 signing is not configured.");
   }
@@ -117,10 +120,10 @@ async function generatePresignedUrl(env: Env): Promise<string> {
     region: "auto"
   });
 
-  const encodedKey = COMPLETE_GUIDE_KEY.split("/").map(encodeURIComponent).join("/");
+  const encodedKey = product.key.split("/").map(encodeURIComponent).join("/");
   const url = new URL(`https://${env.R2_ACCOUNT_ID}.r2.cloudflarestorage.com/${env.R2_BUCKET_NAME}/${encodedKey}`);
   url.searchParams.set("X-Amz-Expires", String(DOWNLOAD_EXPIRES_IN_SECONDS));
-  url.searchParams.set("response-content-disposition", "attachment; filename=\"Genesis_1_Creation_Order_and_the_Beginning_of_All_Things.pdf\"");
+  url.searchParams.set("response-content-disposition", `attachment; filename="${product.filename}"`);
 
   const signed = await client.sign(url.toString(), {
     method: "GET",
@@ -150,22 +153,23 @@ async function handleVerify(request: Request, env: Env): Promise<Response> {
     return jsonResponse({ verified: false, status: "processing" }, 202, env, origin);
   }
 
-  if (!isAccessActive(record)) {
+  const product = productBySlug(record.product_slug, env) as Product | null;
+  if (!product || !isAccessActive(record, new Date(), env)) {
     return jsonResponse(safeFailure("expired"), 403, env, origin);
   }
 
-  const object = await env.STUDY_GUIDES_BUCKET.head(COMPLETE_GUIDE_KEY);
+  const object = await env.STUDY_GUIDES_BUCKET.head(product.key);
   if (!object) {
     return jsonResponse({ verified: false, status: "unavailable" }, 503, env, origin);
   }
 
   try {
-    const downloadUrl = await generatePresignedUrl(env);
+    const downloadUrl = await generatePresignedUrl(env, product);
     return jsonResponse({
       verified: true,
       status: "ready",
-      product_slug: "genesis-1",
-      product: "genesis-1",
+      product_slug: product.slug,
+      product: product.slug,
       checkout_session_id: sessionId,
       download_url: downloadUrl,
       download_expires_in: DOWNLOAD_EXPIRES_IN_SECONDS
