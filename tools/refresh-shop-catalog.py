@@ -27,6 +27,13 @@ PRODUCTS = [
      "listings": [34781634, 34783603, 34783339, 34783949]},
 ]
 
+# The storefront's default photo for these colors is the plain back of the hoodie. Use the front photo instead.
+# Values are the mockup file IDs in the storefront's image URLs.
+FRONT_PHOTOS = {
+    (34633853, "Vintage Zinc"): "1f1e4edb-3f07-6336-98a4-8e6df2c701c9",
+    (34633853, "Vintage Denim"): "1f1e4edb-4089-67a4-b878-ba0fe31e2c90",
+}
+
 
 def fetch(url):
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (SemiticJew catalog refresh)"})
@@ -82,6 +89,12 @@ def listing(pid):
     for v in p["variants"]:
         o = dict(labels.get(x, ("?", str(x))) for x in v["options"])
         mock = sorted(v.get("mockups") or [], key=lambda m: (not m.get("_default"), m.get("order", 99)))
+        front = FRONT_PHOTOS.get((pid, o.get("color")))
+        if front:
+            match = [m for m in mock if front in m["url"]]
+            if not match:
+                print(f'warning: {pid} {o.get("color")} {o.get("size")}: front photo {front} is gone, using the default', file=sys.stderr)
+            mock = match or mock
         variants.append({
             "sku": v["sku"], "color": o.get("color"), "size": o.get("size"),
             "price": round(v["retailPrice"] / 100, 2), "inStock": not v.get("outOfStock"),
