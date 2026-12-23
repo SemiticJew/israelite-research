@@ -40,6 +40,27 @@ test('product structured data matches storefront prices and stock exactly, with 
   }
 });
 
+test('Merchant Center feed matches the storefront snapshot, one price per variant', () => {
+  const [head, ...rows] = read('feeds/google-merchant.tsv').trim().split('\n').map(l => l.split('\t'));
+  const truth = new Map(catalog.products.flatMap(p => p.listings.flatMap(l => l.variants.map(v => [v.sku, { ...v, url: l.url }]))));
+  assert.ok(rows.length > 0);
+  for (const row of rows) {
+    assert.equal(row.length, head.length);
+    const r = Object.fromEntries(head.map((h, i) => [h, row[i]]));
+    const t = truth.get(r.id);
+    assert.ok(t, `unknown sku ${r.id}`);
+    assert.equal(r.price, `${t.price.toFixed(2)} USD`);
+    assert.equal(r.availability, t.inStock ? 'in_stock' : 'out_of_stock');
+    assert.equal(r.link, t.url);
+    assert.match(r.shipping, /^US:::\d+\.\d{2} USD$/);
+    assert.ok(r.title.length <= 150 && r.material && r.product_highlight.split(',').length >= 2);
+    for (const u of [r.image_link, ...r.additional_image_link.split(',').filter(Boolean)]) {
+      assert.match(u, /^https:\/\//);
+      if (u.startsWith('https://semiticjew.org/')) assert.match(readFileSync(new URL(u.slice(23), root), 'latin1'), /trainedAlgorithmicMedia/);
+    }
+  }
+});
+
 test('shop cards show the true lowest price and link to real storefront listings and detail pages', () => {
   const js = read('js/shop-catalog.js');
   for (const product of catalog.products) {

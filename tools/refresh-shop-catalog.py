@@ -74,6 +74,15 @@ def text_ref(s, value):
     return s[m.end():].encode("utf-8")[:int(m.group(1), 16)].decode("utf-8", "ignore")
 
 
+def plain(desc_html):
+    """Storefront description as one line of readable sentences (headings and bullets keep a separator)."""
+    s = re.sub(r"</(h[1-6])>", ": ", desc_html)
+    s = re.sub(r"</(li|p|div)>|<br\s*/?>", "\x00", s)
+    parts = [re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", x))).strip() for x in s.split("\x00")]
+    parts = [x if x[-1] in ".!?:;—" else x + "." for x in parts if x]
+    return re.sub(r"\s+([.,:;])", r"\1", " ".join(parts))
+
+
 def listing(pid):
     url, raw = fetch(f"{STORE}/product/{pid}")
     s = payload(raw)
@@ -85,7 +94,7 @@ def listing(pid):
     for opt in p["options"]:
         for item in opt["items"]:
             labels[int(item["externalId"])] = (opt["type"], item["label"])
-    variants = []
+    variants, photos = [], {}
     for v in p["variants"]:
         o = dict(labels.get(x, ("?", str(x))) for x in v["options"])
         mock = sorted(v.get("mockups") or [], key=lambda m: (not m.get("_default"), m.get("order", 99)))
@@ -94,7 +103,8 @@ def listing(pid):
             match = [m for m in mock if front in m["url"]]
             if not match:
                 print(f'warning: {pid} {o.get("color")} {o.get("size")}: front photo {front} is gone, using the default', file=sys.stderr)
-            mock = match or mock
+            mock = match + [m for m in mock if m not in match]
+        photos.setdefault(o.get("color"), [m["url"] for m in mock])
         variants.append({
             "sku": v["sku"], "color": o.get("color"), "size": o.get("size"),
             "price": round(v["retailPrice"] / 100, 2), "inStock": not v.get("outOfStock"),
@@ -102,7 +112,8 @@ def listing(pid):
         })
     desc_html = text_ref(s, p.get("description"))
     desc = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", desc_html))).strip()
-    return {"id": p["id"], "title": p["title"], "url": url.split("?")[0], "description": desc, "variants": variants}
+    return {"id": p["id"], "title": p["title"], "url": url.split("?")[0], "description": desc,
+            "descriptionText": plain(desc_html), "photos": photos, "variants": variants}
 
 
 def build():

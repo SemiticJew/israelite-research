@@ -7,7 +7,7 @@
 // Writes shop/<slug>.html, marketing/merchant-center/google-merchant-feed.tsv and updates sitemap.xml.
 // Prices, variants, stock and images come only from the snapshot; nothing here invents inventory,
 // shipping, ratings or reviews.
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -27,6 +27,8 @@ const COPY = {
     features: ['100% ring-spun cotton (8.3 oz/yd²) with a mineral-washed vintage finish', 'Regular fit with raglan sleeves', 'Adjustable hood with matching drawcord', 'Front kangaroo pocket; ribbed cuffs and waistband', 'Double-needle stitching; tear-away label'],
     care: 'Machine wash cold (max 30°C / 90°F). Do not bleach. Tumble dry low. Do not iron or dry clean.',
     verse: { ref: 'Matthew 7:16–20', href: '/newtestament/chapter.html?book=matthew&ch=7' },
+    feedTitle: "Good Tree Vintage Hoodie, Unisex Mineral-Washed Cotton, Known by the Fruit", material: "Cotton",
+    highlights: ["100% ring-spun cotton (8.3 oz/yd²)", "Mineral-washed finish for a vintage look", "Regular fit with raglan sleeves", "Adjustable hood with matching drawcord", "Front kangaroo pocket", "Ribbed cuffs and waistband"],
     feedCategory: 'Apparel & Accessories > Clothing > Activewear > Sweatshirts', gender: 'unisex', ageGroup: 'adult'
   },
   'good-tree-vintage-t-shirt': {
@@ -38,6 +40,8 @@ const COPY = {
     features: ['Soft cotton with a vintage-washed, worn-in finish', 'Classic unisex fit, crew neckline, short sleeves', '“Known by the Fruit” front graphic with the Good Tree olive-branch design', 'Five vintage-inspired colors'],
     care: 'Machine wash cold, inside out, with similar colors. Tumble dry low. Do not iron over the design. Do not dry clean.',
     verse: { ref: 'Matthew 7:16–20', href: '/newtestament/chapter.html?book=matthew&ch=7' },
+    feedTitle: "Good Tree Vintage T-Shirt, Unisex Washed Cotton, Known by the Fruit", material: "Cotton",
+    highlights: ["100% cotton with a vintage-washed finish", "Classic unisex fit", "Crew neckline and short sleeves", "Olive-branch and “Known by the Fruit” front graphic"],
     feedCategory: 'Apparel & Accessories > Clothing > Shirts & Tops', gender: 'unisex', ageGroup: 'adult'
   },
   'good-tree-crewneck-sweatshirt': {
@@ -49,6 +53,8 @@ const COPY = {
     features: ['Medium-heavy 8 oz cotton-polyester blend', 'Classic unisex fit with crew neckline', 'Ribbed collar, cuffs and waistband', 'Double-needle stitching; tear-away label', 'Sizes S through 5XL'],
     care: 'Machine wash cold. Tumble dry low. Non-chlorine bleach only when necessary. Do not iron over the design. Do not dry clean.',
     verse: { ref: 'Matthew 7:16–20', href: '/newtestament/chapter.html?book=matthew&ch=7' },
+    feedTitle: "Good Tree Crewneck Sweatshirt, Unisex Cotton Blend, Known by the Fruit", material: "Cotton/Polyester",
+    highlights: ["Medium-heavy 8 oz cotton-polyester blend", "Classic unisex fit with crew neckline", "Ribbed collar and cuffs and waistband", "Double-needle stitching", "Tear-away label"],
     feedCategory: 'Apparel & Accessories > Clothing > Activewear > Sweatshirts', gender: 'unisex', ageGroup: 'adult'
   },
   'good-tree-embroidered-snapback': {
@@ -60,6 +66,8 @@ const COPY = {
     features: ['Embroidered Good Tree olive-branch emblem', '100% cotton, unstructured five-panel, mid-profile', 'Two-tone crown and brim; flat peak', 'Adjustable plastic snapback, one size fits most', 'Tonal embroidered eyelets'],
     care: 'Spot clean with a damp cloth and mild detergent. Air dry. Do not bleach, machine wash or tumble dry.',
     verse: { ref: 'Matthew 7:16–20', href: '/newtestament/chapter.html?book=matthew&ch=7' },
+    feedTitle: "Good Tree Snapback Cap, Embroidered Olive Branch, Two-Tone Cotton", material: "Cotton",
+    highlights: ["Embroidered olive-branch emblem", "100% cotton", "Unstructured five-panel mid-profile shape", "Flat peak", "Adjustable plastic snapback", "One size fits most"],
     feedCategory: 'Apparel & Accessories > Clothing Accessories > Hats', gender: 'unisex', ageGroup: 'adult'
   },
   'tribe-12-embroidered-snapback': {
@@ -71,6 +79,8 @@ const COPY = {
     features: ['Embroidered TRIBE. front and coordinating 12. side design', '65% polyester / 35% cotton', 'Structured five-panel, mid-profile, buckram-supported seamless front', 'Premium plastic snap closure', 'Matching undervisor and cotton twill sweatband; six sewn eyelets'],
     care: null,
     verse: { ref: 'Genesis 49', href: '/tanakh/chapter.html?book=genesis&ch=49' },
+    feedTitle: "TRIBE. 12. Embroidered Snapback Cap, Five-Panel, Tribal Collection", material: "Polyester/Cotton",
+    highlights: ["Embroidered TRIBE. front and 12. side", "65% polyester and 35% cotton", "Structured five-panel mid-profile shape", "Adjustable plastic snap closure", "Cotton twill sweatband"],
     feedCategory: 'Apparel & Accessories > Clothing Accessories > Hats', gender: 'unisex', ageGroup: 'adult'
   },
   '12-tribe-embroidered-snapback': {
@@ -82,6 +92,8 @@ const COPY = {
     features: ['Embroidered 12. front design with TRIBE. on the sides', '65% polyester / 35% cotton', 'Structured five-panel, mid-profile, buckram-supported seamless front', 'Premium plastic snap closure', 'Matching undervisor and cotton twill sweatband; six sewn eyelets'],
     care: null,
     verse: { ref: 'Genesis 49', href: '/tanakh/chapter.html?book=genesis&ch=49' },
+    feedTitle: "12. TRIBE. Embroidered Snapback Cap, Five-Panel, Tribal Collection", material: "Polyester/Cotton",
+    highlights: ["Embroidered 12. front with TRIBE. on the sides", "65% polyester and 35% cotton", "Structured five-panel mid-profile shape", "Adjustable plastic snap closure", "Cotton twill sweatband"],
     feedCategory: 'Apparel & Accessories > Clothing Accessories > Hats', gender: 'unisex', ageGroup: 'adult'
   }
 };
@@ -110,6 +122,18 @@ function colorsOf(product) {
   return [...byColor.values()];
 }
 const range = (lo, hi) => lo === hi ? money(lo) : `${money(lo)} – ${money(hi)}`;
+
+// "XS–XL $49.99 · 2XL $54.99", or '' when every size costs the same or colors differ in price.
+function priceBySize(colors, sizes) {
+  const priced = sizes.map(size => [size, [...new Set(colors.flatMap(c => c.variants.filter(v => v.size === size).map(v => v.price)))]]);
+  if (priced.some(([, p]) => p.length !== 1)) return '';
+  const groups = [];
+  for (const [size, [price]] of priced) {
+    const last = groups.at(-1);
+    if (last && last.price === price) last.to = size; else groups.push({ from: size, to: size, price });
+  }
+  return groups.length < 2 ? '' : groups.map(g => `${g.from === g.to ? g.from : g.from + '–' + g.to} ${money(g.price)}`).join(' · ');
+}
 
 function jsonLd(product, copy, colors, pageUrl) {
   const sizes = new Set(colors.flatMap(c => c.variants.map(v => v.size)));
@@ -160,6 +184,7 @@ function page(product, all) {
   const pageUrl = `${SITE}/shop/${product.slug}.html`;
   const unavailable = colors.flatMap(c => c.variants.filter(v => !v.inStock).map(v => `${c.color}${v.size && v.size !== 'One size' ? ' · ' + v.size : ''}`));
   const sizes = [...new Set(colors.flatMap(c => c.variants.map(v => v.size)))].sort((a, b) => SIZE_ORDER.indexOf(a) - SIZE_ORDER.indexOf(b));
+  const bySize = priceBySize(colors, sizes);
   const related = all.filter(p => p.slug !== product.slug)
     .sort((a, b) => (b.category === product.category) - (a.category === product.category) || (b.collection === product.collection) - (a.collection === product.collection))
     .slice(0, 3);
@@ -233,6 +258,7 @@ function page(product, all) {
           <ul class="pd-swatches" role="list">${swatches}</ul>
         </fieldset>
         <p class="pd-sizes"><span>Sizes</span> ${esc(sizes.join(' · '))}</p>
+        ${bySize ? `<p class="pd-sizes"><span>Price by size</span> ${esc(bySize)}</p>` : ''}
         ${unavailable.length ? `<p class="pd-note">Currently unavailable: ${esc(unavailable.join(', '))}.</p>` : ''}
         <a class="catalog-cta pd-cta" id="pd-cta" href="${esc(first.url)}" target="_blank" rel="noopener">Choose size &amp; buy on our storefront <span aria-hidden="true">↗</span></a>
         <ul class="pd-trust">
@@ -278,22 +304,44 @@ function page(product, all) {
 `;
 }
 
+// Storefront photos left out of the feed: outfit scenes with other brands' shoes and printed labels, and an
+// Indigo Blue folded shot whose artwork differs from the printed design.
+const NOT_IN_FEED = ['1f1e315b-5c7c-617a', '1f1e315b-5b41-69ea', '1f1e315b-5dc7-6f48', '1f1e49cb-80cf-629c'];
+// Prefer our copy when tools/label-ai-photos.py had to restore the AI-generated tag Google requires.
+function feedPhoto(url) {
+  const id = /(1f1e[0-9a-f-]+)\.png/.exec(url || '');
+  const local = id && `images/good-tree/labeled/${id[1]}.jpg`;
+  return local && existsSync(join(ROOT, local)) ? `${SITE}/${local}` : url;
+}
+// The storefront's own description, features first; the list of other colors is dropped from each variant.
+function feedDescription(text) {
+  const t = text.replace(/Available Colors\. .*?(?=Care Instructions\.)/, '');
+  const i = t.search(/Product (Features|Details)\. /);
+  const j = t.indexOf('Care Instructions.');
+  if (i < 0) return t;
+  const end = j < 0 ? t.length : j;
+  return `${t.slice(i, end).replace(/^Product (Features|Details)\. /, '')} ${t.slice(0, i)} ${j < 0 ? '' : t.slice(j).replace('Care Instructions.', 'Care:')}`.replace(/\s+/g, ' ').trim();
+}
+
 // Google Merchant Center feed (tab-separated). One row per purchasable variant.
 function feed(products) {
   // Shipping: the storefront's own one-item checkout estimate (see shipping-observed.json); blank when not observed.
   const ship = JSON.parse(readFileSync(join(ROOT, 'marketing/merchant-center/shipping-observed.json'), 'utf8'));
-  const cols = ['id', 'item_group_id', 'title', 'description', 'link', 'image_link', 'availability', 'price', 'condition', 'brand', 'google_product_category', 'product_type', 'color', 'size', 'gender', 'age_group', 'identifier_exists', 'shipping'];
+  const cols = ['id', 'item_group_id', 'title', 'description', 'link', 'image_link', 'additional_image_link', 'availability', 'price', 'condition', 'brand', 'google_product_category', 'product_type', 'color', 'size', 'material', 'product_highlight', 'gender', 'age_group', 'identifier_exists', 'shipping'];
   const clean = s => String(s ?? '').replace(/[\t\r\n]+/g, ' ').trim();
   const rows = [cols.join('\t')];
   for (const p of products) {
     const copy = COPY[p.slug];
+    const photosOf = c => p.listings.find(l => l.url === c.url).photos[c.color] || [];
     for (const c of colorsOf(p)) for (const v of c.variants) {
+      const main = v.image || c.image;
+      const more = photosOf(c).filter(u => u !== main && !NOT_IN_FEED.some(id => u.includes(id)));
       rows.push([
         v.sku, p.slug,
-        `${copy.title} – ${c.color}${v.size && v.size !== 'One size' ? ' – ' + v.size : ''}`.slice(0, 150),
-        `${copy.lede} ${copy.features.join('. ')}.`.slice(0, 5000),
-        c.url, v.image || c.image, v.inStock ? 'in_stock' : 'out_of_stock', `${v.price.toFixed(2)} USD`, 'new',
-        copy.brand, copy.feedCategory, `Shop > ${copy.categoryLabel}`, c.color, v.size, copy.gender, copy.ageGroup, 'no',
+        `${copy.feedTitle} – ${c.color}${v.size && v.size !== 'One size' ? ' – ' + v.size : ''}`.slice(0, 150),
+        feedDescription(p.listings.find(l => l.url === c.url).descriptionText).slice(0, 5000),
+        c.url, feedPhoto(main), more.map(feedPhoto).join(','), v.inStock ? 'in_stock' : 'out_of_stock', `${v.price.toFixed(2)} USD`, 'new',
+        copy.brand, copy.feedCategory, `Shop > ${copy.categoryLabel}`, c.color, v.size, copy.material, copy.highlights.join(','), copy.gender, copy.ageGroup, 'no',
         ship.firstItem[p.slug] == null ? '' : `${ship.country}:::${ship.firstItem[p.slug].toFixed(2)} ${ship.currency}`
       ].map(clean).join('\t'));
     }
