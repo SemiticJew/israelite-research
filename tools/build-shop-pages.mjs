@@ -22,6 +22,7 @@ const COPY = {
     photo: '/images/good-tree/vintage-hoodie-black-folded.jpg',
     name: 'Good Tree Vintage Hoodie', brand: 'Good Tree', categoryLabel: 'Hoodies',
     title: 'Good Tree “Known by the Fruit” Vintage Hoodie',
+    searchTitle: 'Vintage Christian Hoodie, Olive Branch, Known by the Fruit',
     meta: 'Mineral-washed 100% ring-spun cotton hoodie with the Good Tree olive-branch emblem and “Known by the Fruit,” inspired by Matthew 7:16–20. Four vintage colors, XS–3XL.',
     lede: 'The Good Tree olive-branch emblem and the words “Known by the Fruit” on a soft, mineral-washed hoodie. A quiet reminder that our actions reveal our character.',
     features: ['100% ring-spun cotton (8.3 oz/yd²) with a mineral-washed vintage finish', 'Regular fit with raglan sleeves', 'Adjustable hood with matching drawcord', 'Front kangaroo pocket; ribbed cuffs and waistband', 'Double-needle stitching; tear-away label'],
@@ -35,6 +36,7 @@ const COPY = {
     photo: '/images/good-tree/vintage-t-shirt.webp',
     name: 'Good Tree Vintage T-Shirt', brand: 'Good Tree', categoryLabel: 'T-Shirts',
     title: 'Good Tree “Known by the Fruit” Vintage T-Shirt',
+    searchTitle: 'Vintage Christian T-Shirt, Olive Branch, Known by the Fruit',
     meta: 'Vintage-washed unisex cotton T-shirt with the Good Tree olive-branch emblem and “Known by the Fruit,” inspired by Matthew 7:16–20. Five colors, XS–3XL.',
     lede: 'The signature Good Tree emblem and “Known by the Fruit” on a soft, vintage-washed tee. Character is shown by what we produce, not merely by what we say.',
     features: ['Soft cotton with a vintage-washed, worn-in finish', 'Classic unisex fit, crew neckline, short sleeves', '“Known by the Fruit” front graphic with the Good Tree olive-branch design', 'Five vintage-inspired colors'],
@@ -48,6 +50,7 @@ const COPY = {
     photo: '/images/good-tree/crewneck-sweatshirt.webp',
     name: 'Good Tree Crewneck Sweatshirt', brand: 'Good Tree', categoryLabel: 'Sweatshirts',
     title: 'Good Tree “Known by the Fruit” Crewneck Sweatshirt',
+    searchTitle: 'Christian Crewneck Sweatshirt, Known by the Fruit',
     meta: 'Medium-heavy cotton-poly crewneck sweatshirt with the Good Tree botanical emblem and “Known by the Fruit,” inspired by Matthew 7:16–20. Five colors, S–5XL.',
     lede: 'A minimalist crewneck carrying the Good Tree botanical emblem and “Known by the Fruit.” A message of accountability and intentional living, made for everyday wear.',
     features: ['Medium-heavy 8 oz cotton-polyester blend', 'Classic unisex fit with crew neckline', 'Ribbed collar, cuffs and waistband', 'Double-needle stitching; tear-away label', 'Sizes S through 5XL'],
@@ -61,6 +64,7 @@ const COPY = {
     photo: '/images/good-tree/embroidered-snapback.webp',
     name: 'Good Tree Embroidered Snapback', brand: 'Good Tree', categoryLabel: 'Hats',
     title: 'Good Tree Signature Embroidered Two-Tone Snapback',
+    searchTitle: 'Embroidered Olive Branch Hat, Two-Tone Cotton Snapback',
     meta: 'Two-tone 100% cotton snapback with the Good Tree olive-branch emblem embroidered on the front. Unstructured five-panel, one size, three colorways.',
     lede: 'The Good Tree olive-branch emblem, embroidered on a two-tone cotton cap with a contrasting crown and brim.',
     features: ['Embroidered Good Tree olive-branch emblem', '100% cotton, unstructured five-panel, mid-profile', 'Two-tone crown and brim; flat peak', 'Adjustable plastic snapback, one size fits most', 'Tonal embroidered eyelets'],
@@ -74,6 +78,7 @@ const COPY = {
     photo: '/images/good-tree/tribe-12-snapback.jpg',
     name: 'TRIBE. | 12. Embroidered Snapback', brand: 'Semitic Jew', categoryLabel: 'Hats',
     title: 'TRIBE. | 12. Embroidered Two-Tone Snapback, Tribal Collection',
+    searchTitle: 'TRIBE. Hat, Embroidered Twelve Tribes of Israel Snapback',
     meta: 'Structured snapback from the Heaven’s Tribe collection, inspired by the twelve tribes of Israel: TRIBE. embroidered on the front, 12. on the side. Four colorways.',
     lede: 'Inspired by the twelve tribes of Israel. TRIBE. in bold collegiate lettering on the front, with a subtle 12. on the side, in coordinated embroidery colors.',
     features: ['Embroidered TRIBE. front and coordinating 12. side design', '65% polyester / 35% cotton', 'Structured five-panel, mid-profile, buckram-supported seamless front', 'Premium plastic snap closure', 'Matching undervisor and cotton twill sweatband; six sewn eyelets'],
@@ -87,6 +92,7 @@ const COPY = {
     photo: '/images/good-tree/12-tribe-snapback.jpg',
     name: '12. | TRIBE. Embroidered Snapback', brand: 'Semitic Jew', categoryLabel: 'Hats',
     title: '12. | TRIBE. Embroidered Two-Tone Snapback, Tribal Collection',
+    searchTitle: '12. Hat, Embroidered Twelve Tribes of Israel Snapback',
     meta: 'Structured snapback from the Heaven’s Tribe collection, inspired by the twelve tribes of Israel: 12. embroidered on the front, TRIBE. on the sides. Four colorways.',
     lede: 'Inspired by the twelve tribes of Israel. A bold 12. on the front, 1 and 2 split across the back seam, and TRIBE. on the sides in coordinated colors.',
     features: ['Embroidered 12. front design with TRIBE. on the sides', '65% polyester / 35% cotton', 'Structured five-panel, mid-profile, buckram-supported seamless front', 'Premium plastic snap closure', 'Matching undervisor and cotton twill sweatband; six sewn eyelets'],
@@ -196,7 +202,7 @@ function page(product, all) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>${esc(copy.title)} | Semitic Jew Shop</title>
+  <title>${esc(copy.searchTitle)} | Semitic Jew Shop</title>
   <meta name="description" content="${esc(copy.meta)}">
   <link rel="canonical" href="${pageUrl}">
   <meta property="og:type" content="product">
