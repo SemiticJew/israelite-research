@@ -483,15 +483,12 @@ html body.lb-guides .lb-mast--shop{ padding-bottom:clamp(48px, 6vw, 88px) !impor
 html body.lb-guides .lb-mast--shop .rs-hero{ display:grid; gap:0 4rem; }
 @media (min-width:1000px){
   html body.lb-guides .lb-mast--shop .rs-hero{ grid-template-columns:minmax(0, 1.3fr) minmax(0, 1fr); align-items:end; }
-  html body.lb-guides .lb-mast--shop .rs-kicker, html body.lb-guides .lb-mast--shop .rs-title{ grid-column:1; }
-  html body.lb-guides .lb-mast--shop .rs-tagline{ grid-column:2; grid-row:2; }
-  html body.lb-guides .lb-mast--shop .rs-lede{ grid-column:2; grid-row:2; align-self:end; }
 }
 html body.lb-guides .lb-mast--shop .rs-title{ font-size:clamp(3rem, 1.7rem + 5vw, 6rem) !important; }
 html body.lb-guides .lb-mast--shop .rs-tagline{
   font:italic 700 clamp(1.75rem, 1.3rem + 1.5vw, 2.5rem)/1.05 var(--lb-script) !important; letter-spacing:0 !important; color:var(--lb-orange) !important; margin:1rem 0 0 !important; align-self:start;
 }
-@media (min-width:1000px){ html body.lb-guides .lb-mast--shop .rs-tagline{ margin:0 0 6.5rem !important; } }
+@media (min-width:1000px){ html body.lb-guides .lb-mast--shop .rs-tagline{ margin:0 !important; } }
 
 /* the featured guide on a ruled stage */
 html body.lb-guides .lb-stage{

@@ -86,8 +86,8 @@ test('Catechism has one page-level h1; its section titles are h2s with the same 
   assert.deepEqual(secs, ['Israelites', 'Biography', 'Purpose Statement', 'Doctrinal Statement', 'Copyright Policy']);
 });
 
-test('Study Guides title reads "Semitic Jew Study Guides"', () => {
-  assert.ok(read('study-guides.html').includes('<h1 class="study-title rs-title">Semitic Jew Study Guides</h1>'));
+test('Study Guides heading reads "Study Guides"', () => {
+  assert.ok(read('study-guides.html').includes('<h1 class="study-title rs-title">Study Guides</h1>'));
 });
 
 test('search-index workflow rebuilds when Ologies, Study Guides or the Encyclopedia data change', () => {
