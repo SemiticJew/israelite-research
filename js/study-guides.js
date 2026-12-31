@@ -112,7 +112,19 @@
     });
   }
 
+  // Links such as study-guides.html#download-help open that answer.
+  function openLinkedAnswer(){
+    const target = window.location.hash ? document.getElementById(window.location.hash.slice(1)) : null;
+    if (target && target.tagName === "DETAILS") {
+      target.open = true;
+      target.scrollIntoView();
+    }
+  }
+
   function setup(){
+    openLinkedAnswer();
+    window.addEventListener("hashchange", openLinkedAnswer);
+
     if (document.body?.dataset?.studyGuide === "genesis-1") {
       sendGuideEvent("view_item");
     }

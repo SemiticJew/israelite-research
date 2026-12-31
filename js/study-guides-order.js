@@ -48,6 +48,8 @@
 
   function fireVerifiedPurchase(sessionId){
     if (typeof window.gtag !== "function" || !sessionId) return;
+    // A download-recovery link reopens an old order; it is not a new sale.
+    if (new URLSearchParams(window.location.search).get("recovery") === "1") return;
 
     const storageKey = "sj_purchase_" + sessionId;
     try {

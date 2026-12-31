@@ -103,3 +103,12 @@ test('the study-guide refund policy is stated in Terms and linked from every gui
   }
   assert.match(read('cloudflare/study-guide-fulfillment/src/core.js'), /ACCESS_WINDOW_DAYS = 14;/, 're-download window matches the 14-day reporting period');
 });
+
+test('download recovery: buyers are told how, and a recovery link never counts as a new sale', () => {
+  assert.ok(read('study-guides.html').includes('id="download-help"'));
+  for (const f of ['study-guides/order-complete.html', 'study-guides/scripture-and-logic-order-complete.html']) {
+    assert.ok(read(f).includes('href="/study-guides.html#download-help"'), f);
+  }
+  const js = read('js/study-guides-order.js');
+  assert.ok(js.indexOf('get("recovery") === "1") return;') > 0 && js.indexOf('get("recovery")') < js.indexOf('"event", "purchase"'));
+});
