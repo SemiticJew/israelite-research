@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>Semitic Jew Study Guides | Scripture Study Resources</title>
-<meta name="description" content="Digital Scripture study guides from Semitic Jew Inc, including Genesis 1 Bible study resources on creation, Hebrew word studies, logic, cross-references, and historical context."/>
+<meta name="description" content="Digital Scripture study guides from Semitic Jew Inc.: the 76-page Genesis 1 guide, the Scripture &amp; Logic handbook, a free sample and free study resources."/>
 <link rel="canonical" href="https://semiticjew.org/study-guides.html"/>
 
 <meta property="og:title" content="Semitic Jew Study Guides"/>
@@ -21,366 +21,83 @@
 
 <link rel="stylesheet" href="/styles.css"/>
 <style>
-  .study-page{
-    max-width:1200px;
-    margin:0 auto;
-    padding:40px 24px 84px;
+  /* Study Guides storefront. sg- classes are used only on this page; colours and type come from css/library.css. */
+  .study-page{ max-width:1200px; margin:0 auto; padding:0 24px 72px; }
+  html body.lb-guides .lb-mast--shop{ padding-bottom:clamp(32px, 4vw, 56px) !important; }
+  html body.lb-guides .lb-mast--shop .study-title{ font-size:clamp(2.75rem, 1.8rem + 4vw, 5rem) !important; }
+  .sg-jump{ display:flex; flex-wrap:wrap; gap:.6rem; margin:1.5rem 0 0; padding:0; list-style:none; }
+  .sg-jump a{ display:inline-flex; align-items:center; min-height:44px; padding:0 1rem; border:1.5px solid rgba(219,228,238,.45); border-radius:2px; color:#fff; font:600 .9375rem/1 var(--lb-ui); text-decoration:none; }
+  .sg-jump a:hover{ border-color:#fff; text-decoration:underline; }
+  .sg :is(a,summary):focus-visible, .sg-jump a:focus-visible, .sg-pages:focus-visible{ outline:3px solid var(--lb-orange) !important; outline-offset:3px; }
+
+  .sg section{ padding:clamp(40px, 5.5vw, 80px) 0 0; scroll-margin-top:90px; }
+  .sg #guides{ padding-top:clamp(28px, 3.5vw, 48px); }
+  .sg #guides .sg-item:first-of-type{ margin-top:clamp(20px, 2.5vw, 32px); padding-top:clamp(20px, 2.5vw, 32px); }
+  .sg h2{ margin:0; max-width:44rem; font:900 clamp(1.75rem, 1.3rem + 1.8vw, 2.75rem)/1.05 var(--lb-display); letter-spacing:-.02em; color:var(--lb-ink); }
+  .sg .sg-intro{ max-width:44rem; margin:.9rem 0 0; font:400 1.125rem/1.6 var(--lb-serif); color:var(--lb-ink-soft); }
+
+  .sg-item{ display:grid; gap:clamp(24px, 4vw, 56px); margin-top:clamp(28px, 4vw, 48px); padding-top:clamp(28px, 4vw, 48px); border-top:1px solid var(--lb-line-strong); }
+  .sg-item > *{ min-width:0; }
+  .sg-cover{ width:min(42vw, 180px); margin:0; }
+  .sg-cover img, .sg-cover .sg-made{ display:block; width:100%; height:auto; border-radius:2px; box-shadow:0 30px 50px -28px rgba(11,35,64,.6), 0 8px 18px -10px rgba(11,35,64,.35); }
+  .sg-cover .sg-made{ aspect-ratio:17 / 22; display:flex; flex-direction:column; justify-content:space-between; padding:1.6rem 1.35rem; background:linear-gradient(160deg, #10305A 0%, #0B2340 60%, #071A31 100%); color:#fff; }
+  .sg-made small{ font:600 .8125rem/1.3 var(--lb-ui); color:#F7B37C; }
+  @media (max-width:759px){ .sg-cover .sg-made{ padding:1rem .9rem; } .sg-cover .sg-made span{ font-size:.8125rem; } .sg-cover .sg-made small{ font-size:.75rem; } }
+  .sg-made strong{ font:900 clamp(1.45rem, 1.1rem + 1.6vw, 2.5rem)/.98 var(--lb-display); letter-spacing:-.02em; }
+  .sg-made span{ font:italic 400 1rem/1.4 var(--lb-serif); color:#DBE4EE; }
+  .sg-item h3{ margin:0; font:900 clamp(2rem, 1.5rem + 2vw, 3.25rem)/1 var(--lb-display); letter-spacing:-.025em; color:var(--lb-ink); }
+  .sg-sub{ margin:.5rem 0 0; font:italic 700 clamp(1.125rem, 1rem + .5vw, 1.375rem)/1.25 var(--lb-script); color:var(--lb-ink); }
+  .sg-item .sg-desc{ margin:1rem 0 0; max-width:40rem; font:400 1.125rem/1.6 var(--lb-serif); color:var(--lb-ink-soft); }
+  .sg-spec{ display:flex; flex-wrap:wrap; gap:.4rem 1.4rem; margin:1rem 0 0; padding:0; list-style:none; font:600 .9375rem/1.4 var(--lb-ui); color:var(--lb-ink); }
+  .sg-spec li{ position:relative; padding-left:1rem; }
+  .sg-spec li::before{ content:""; position:absolute; left:0; top:.5em; width:6px; height:6px; background:var(--lb-orange); }
+  .sg-buy{ display:flex; flex-wrap:wrap; align-items:center; gap:.75rem 1rem; margin:1.4rem 0 0; }
+  .sg-price{ font:900 2rem/1 var(--lb-display); color:var(--lb-ink); }
+  .sg-buy .study-btn{ order:0 !important; }
+  .sg-fine{ margin:.8rem 0 0; max-width:40rem; font:400 .9375rem/1.55 var(--lb-ui); color:var(--lb-muted); }
+  .sg details{ border-top:1px solid var(--lb-line-strong); }
+  .sg details:last-of-type{ border-bottom:1px solid var(--lb-line-strong); }
+  .sg-item details{ margin-top:1.4rem; }
+  .sg summary{ display:flex; align-items:center; justify-content:space-between; gap:1rem; min-height:52px; cursor:pointer; list-style:none; font:700 1rem/1.35 var(--lb-ui); color:var(--lb-ink); }
+  .sg summary::-webkit-details-marker{ display:none; }
+  .sg summary::after{ content:"+"; font:400 1.6rem/1 var(--lb-ui); color:var(--lb-accent); }
+  .sg details[open] > summary::after{ content:"\2212"; }
+  .sg details p{ margin:0 0 1.1rem; max-width:44rem; font:400 1.0625rem/1.6 var(--lb-serif); color:var(--lb-ink-soft); }
+  .sg details ul{ margin:0 0 1.2rem; padding:0 0 0 1.1rem; font:400 1rem/1.7 var(--lb-ui); color:var(--lb-ink-soft); }
+  @media (min-width:700px){ .sg-item details ul{ columns:2; column-gap:2.5rem; } .sg details li{ break-inside:avoid; } }
+
+  .sg-pages{ display:flex; gap:1rem; margin:1.5rem 0 0; padding:0 0 .75rem; overflow-x:auto; scroll-snap-type:x proximity; }
+  .sg-pages figure{ flex:0 0 clamp(150px, 42vw, 185px); margin:0; scroll-snap-align:start; }
+  .sg-pages img{ display:block; width:100%; height:auto; border:1px solid var(--lb-line-strong); background:#fff; }
+  .sg-pages figcaption{ margin-top:.5rem; font:400 .875rem/1.4 var(--lb-ui); color:var(--lb-muted); }
+
+  .sg-free{ display:grid; margin:1.75rem 0 0; padding:0; list-style:none; border-top:2px solid var(--lb-ink); }
+  .sg-free li{ display:grid; gap:.3rem 2rem; padding:1.15rem 0; border-bottom:1px solid var(--lb-line-strong); }
+  .sg-free h3{ margin:0; font:800 1.25rem/1.2 var(--lb-display); color:var(--lb-ink); }
+  .sg-free p{ margin:0; font:400 1.0625rem/1.55 var(--lb-serif); color:var(--lb-ink-soft); }
+  .sg-free a{ display:inline-flex; align-items:center; min-height:44px; font:700 1rem/1.2 var(--lb-ui); color:var(--lb-blue); text-decoration:underline; text-underline-offset:.2em; }
+  html[data-theme="dark"] .sg-free a, html[data-theme="dark"] .sg a.sg-in{ color:#9DBCE0; }
+  .sg a.sg-in{ color:var(--lb-blue); text-decoration:underline; text-underline-offset:.2em; }
+
+  .sg-steps{ display:grid; gap:1.5rem 2.5rem; margin:1.75rem 0 0; padding:0; list-style:none; counter-reset:s; }
+  .sg-steps li{ counter-increment:s; padding-top:1rem; border-top:2px solid var(--lb-ink); font:400 1.0625rem/1.55 var(--lb-serif); color:var(--lb-ink-soft); }
+  .sg-steps strong{ display:block; margin-bottom:.3rem; font:800 1.1875rem/1.2 var(--lb-display); color:var(--lb-ink); }
+  .sg-steps strong::before{ content:counter(s) ". "; color:var(--lb-accent); }
+  .sg-faq{ margin-top:1.75rem; }
+  .sg-soon{ margin:1.25rem 0 0; padding:0; list-style:none; display:flex; flex-wrap:wrap; gap:.5rem 2rem; font:italic 700 1.1875rem/1.5 var(--lb-script); color:var(--lb-ink); }
+
+  @media (min-width:760px){
+    .sg-item{ grid-template-columns:minmax(200px, 300px) minmax(0, 1fr); }
+    .sg-cover{ width:100%; margin:0; }
+    .sg-free li{ grid-template-columns:minmax(0, 5fr) minmax(0, 6fr) minmax(170px, auto); align-items:center; }
+    .sg-steps{ grid-template-columns:repeat(3, minmax(0, 1fr)); }
   }
-
-  .study-hero{
-    margin:24px 0 34px;
-    padding:62px 34px;
-    border:1px solid var(--border);
-    background:
-      radial-gradient(circle at top left, rgba(241,115,0,.16), transparent 34%),
-      linear-gradient(135deg, rgba(5,74,145,.11), rgba(129,164,205,.08));
-  }
-
-  .study-kicker{
-    margin:0 0 12px;
-    color:var(--accent);
-    font-size:.78rem;
-    font-weight:900;
-    text-transform:uppercase;
-    letter-spacing:.16em;
-  }
-
-  .study-title{
-    max-width:900px;
-    margin:0;
-    color:var(--ink);
-    font-size:clamp(2.5rem, 6vw, 5.35rem);
-    line-height:.96;
-    font-weight:900;
-  }
-
-  .study-tagline{
-    margin:18px 0 0;
-    color:var(--ink);
-    font-size:clamp(1.2rem, 2vw, 1.65rem);
-    font-weight:900;
-  }
-
-  .study-subtitle{
-    max-width:820px;
-    margin:14px 0 0;
-    color:var(--muted);
-    font-size:1.06rem;
-    line-height:1.72;
-  }
-
-  .featured-guide{
-    display:grid;
-    grid-template-columns:minmax(260px,.82fr) minmax(0,1.18fr);
-    gap:30px;
-    align-items:stretch;
-    padding:30px;
-    border:1px solid var(--border);
-    background:var(--surface);
-  }
-
-  .guide-cover-frame{
-    min-height:470px;
-    display:grid;
-    place-items:center;
-    padding:28px;
-    border:1px solid rgba(5,74,145,.18);
-    background:
-      linear-gradient(160deg, rgba(11,35,64,.96), rgba(5,74,145,.92) 58%, rgba(241,115,0,.9));
-  }
-
-  .guide-cover{
-    width:min(100%, 290px);
-    aspect-ratio:2 / 3;
-    display:flex;
-    flex-direction:column;
-    justify-content:space-between;
-    padding:28px 22px;
-    border:1px solid rgba(255,255,255,.35);
-    background:
-      linear-gradient(180deg, rgba(255,255,255,.11), transparent 34%),
-      #07172a;
-    color:#fff;
-    box-shadow:0 24px 40px rgba(0,0,0,.28);
-  }
-
-  .guide-cover small{
-    color:#f7b37c;
-    font-weight:900;
-    text-transform:uppercase;
-    letter-spacing:.12em;
-  }
-
-  .guide-cover strong{
-    font-size:3.2rem;
-    line-height:.92;
-    font-weight:900;
-  }
-
-  .guide-cover span{
-    color:#dbe4ee;
-    font-size:.92rem;
-    line-height:1.45;
-    font-weight:700;
-  }
-
-  .guide-cover-image{
-    width:min(100%, 290px);
-    height:auto;
-    max-height:435px;
-    object-fit:contain;
-    box-shadow:0 24px 40px rgba(0,0,0,.28);
-  }
-
-  .guide-cover-image[hidden],
-  .guide-cover[hidden]{
-    display:none;
-  }
-
-  .guide-body h2{
-    margin:0 0 8px;
-    color:var(--ink);
-    font-size:clamp(2rem, 4vw, 3.2rem);
-    line-height:1;
-    font-weight:900;
-  }
-
-  .guide-body h3{
-    margin:0 0 18px;
-    color:var(--ink);
-    font-size:1.35rem;
-    line-height:1.25;
-  }
-
-  .guide-label{
-    margin:0 0 8px;
-    color:var(--accent);
-    font-size:.76rem;
-    font-weight:900;
-    text-transform:uppercase;
-    letter-spacing:.15em;
-  }
-
-  .price-row{
-    display:flex;
-    align-items:baseline;
-    gap:10px;
-    margin:18px 0;
-  }
-
-  .price-row span:first-child{
-    color:var(--muted);
-    font-size:.84rem;
-    font-weight:900;
-    text-transform:uppercase;
-    letter-spacing:.12em;
-  }
-
-  .price-row strong{
-    color:var(--ink);
-    font-size:2.2rem;
-    line-height:1;
-  }
-
-  .guide-points{
-    columns:2;
-    column-gap:26px;
-    margin:22px 0;
-    padding:0;
-    list-style:none;
-  }
-
-  .guide-points li{
-    break-inside:avoid;
-    position:relative;
-    margin:0 0 10px;
-    padding-left:17px;
-    color:var(--ink);
-    line-height:1.45;
-    font-weight:650;
-  }
-
-  .guide-points li::before{
-    content:"";
-    position:absolute;
-    left:0;
-    top:.63em;
-    width:7px;
-    height:7px;
-    background:var(--accent);
-  }
-
-  .guide-actions{
-    display:flex;
-    flex-wrap:wrap;
-    gap:12px;
-    margin-top:24px;
-  }
-
-  .study-btn{
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    min-height:48px;
-    padding:0 18px;
-    border:1px solid var(--accent);
-    background:var(--accent);
-    color:#fff;
-    text-decoration:none;
-    font-size:.82rem;
-    font-weight:900;
-    text-transform:uppercase;
-    letter-spacing:.08em;
-    cursor:pointer;
-  }
-
-  .study-btn.secondary{
-    background:transparent;
-    border-color:var(--border);
-    color:var(--ink);
-  }
-
-  .study-btn:hover,
-  .study-btn:focus,
-  .study-btn:focus-visible{
-    background:var(--ink);
-    border-color:var(--ink);
-    color:#fff;
-    text-decoration:none;
-    outline:none;
-  }
-
-  .checkout-note{
-    width:100%;
-    margin:0;
-    padding:14px 16px;
-    border:1px solid var(--border);
-    background:rgba(5,74,145,.045);
-    color:var(--muted);
-    line-height:1.6;
-  }
-
-  .checkout-note:focus{
-    outline:2px solid rgba(17,24,39,.35);
-    outline-offset:3px;
-  }
-
-  .library-section{
-    margin-top:54px;
-  }
-
-  .section-heading{
-    margin:0 0 8px;
-    color:var(--ink);
-    font-size:clamp(1.8rem, 3vw, 2.45rem);
-    font-weight:900;
-  }
-
-  .section-copy{
-    max-width:720px;
-    margin:0 0 22px;
-    color:var(--muted);
-    line-height:1.7;
-  }
-
-  .coming-grid{
-    display:grid;
-    grid-template-columns:repeat(5,minmax(0,1fr));
-    gap:14px;
-  }
-
-  .coming-card{
-    min-height:180px;
-    padding:18px;
-    border:1px solid var(--border);
-    background:
-      linear-gradient(180deg, rgba(5,74,145,.04), transparent),
-      var(--surface);
-    display:flex;
-    flex-direction:column;
-    justify-content:space-between;
-  }
-
-  .coming-card h3{
-    margin:0;
-    color:var(--ink);
-    font-size:1.08rem;
-    line-height:1.22;
-  }
-
-  .coming-card span{
-    width:max-content;
-    max-width:100%;
-    color:var(--accent);
-    font-size:.72rem;
-    font-weight:900;
-    text-transform:uppercase;
-    letter-spacing:.13em;
-  }
-
-  html[data-theme="dark"] .study-hero{
-    background:
-      radial-gradient(circle at top left, rgba(241,115,0,.22), transparent 34%),
-      linear-gradient(135deg, rgba(5,74,145,.25), rgba(15,23,42,.92));
-  }
-
-  html[data-theme="dark"] .study-title,
-  html[data-theme="dark"] .study-tagline,
-  html[data-theme="dark"] .guide-body h2,
-  html[data-theme="dark"] .guide-body h3,
-  html[data-theme="dark"] .price-row strong,
-  html[data-theme="dark"] .guide-points li,
-  html[data-theme="dark"] .section-heading,
-  html[data-theme="dark"] .coming-card h3{
-    color:#fff;
-  }
-
-  @media(max-width:980px){
-    .featured-guide{
-      grid-template-columns:1fr;
-    }
-
-    .guide-cover-frame{
-      min-height:390px;
-    }
-  }
-
-  @media(max-width:1180px){
-    .coming-grid{
-      grid-template-columns:repeat(3,minmax(0,1fr));
-    }
-  }
-
-  @media(max-width:760px){
-    .coming-grid{
-      grid-template-columns:1fr;
-    }
-  }
-
-  @media(max-width:700px){
-    .study-page{
-      padding:22px 20px 64px;
-      overflow-x:hidden;
-    }
-
-    .study-hero{
-      margin:18px 0 28px;
-      padding:42px 20px;
-    }
-
-    .featured-guide{
-      padding:20px;
-    }
-
-    .guide-points{
-      columns:1;
-    }
-
-    .study-btn{
-      width:100%;
-    }
+  @media (max-width:759px){
+    .study-page{ padding:0 16px 56px; }
+    .sg-buy .study-btn{ width:100%; justify-content:center; }
   }
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "name": "Semitic Jew Study Guides", "itemListElement": [{"@type": "ListItem", "position": 1, "item": {"@type": "Product", "name": "Genesis 1: Creation, Order & the Beginning of All Things", "description": "76-page digital PDF study guide, second edition.", "image": "https://semiticjew.org/assets/study-guides/genesis-1/cover-v2.jpg", "brand": {"@type": "Brand", "name": "Semitic Jew"}, "offers": {"@type": "Offer", "price": "9.99", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://semiticjew.org/study-guides/genesis-1.html"}}}, {"@type": "ListItem", "position": 2, "item": {"@type": "Product", "name": "Scripture & Logic: A Reader's Handbook", "description": "21-page digital PDF: six essays with study questions.", "image": "https://semiticjew.org/assets/study-guides/scripture-and-logic/preview-contents.jpg", "brand": {"@type": "Brand", "name": "Semitic Jew"}, "offers": {"@type": "Offer", "price": "7.99", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://semiticjew.org/study-guides.html#sl-title"}}}]}</script>
 <link rel="icon" type="image/x-icon" href="/favicon.ico?v=sj3"/>
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=sj3"/>
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=sj3"/>
@@ -396,28 +113,28 @@
 <body class="sj-research sj-lib lb-guides" data-study-storefront="true">
 <div id="site-header"></div>
 
-<main class="study-page">
+<main class="study-page" id="main">
   <header class="lb-mast lb-mast--navy lb-mast--shop lb-bleed">
   <nav class="breadcrumbs" aria-label="Breadcrumb">
     <a href="/index.html">Home</a>
     <span class="sep">/</span>
-    <span class="current">Study Guides</span>
+    <span class="current" aria-current="page">Study Guides</span>
   </nav>
   <section class="study-hero rs-hero">
     <div class="lb-shop-head">
-    <p class="study-kicker rs-kicker">Digital Study Library</p>
     <h1 class="study-title rs-title">Study Guides</h1>
+    <p class="study-tagline rs-tagline">Scripture. Logic. Truth.</p>
     </div>
     <div class="lb-shop-copy">
-    <p class="study-tagline rs-tagline">Scripture. Logic. Truth.</p>
-    <p class="study-subtitle rs-lede">
-      Serious educational resources for studying Scripture through Scripture, historical context, language, logic, and careful argumentation.
-    </p>
-    <p class="study-subtitle rs-lede">Proceeds from study guide sales go to Semitic Jew Inc., a 501(c)(3) nonprofit, and fund its Scripture research, publications and free educational content.</p>
+    <p class="study-subtitle rs-lede">Digital guides for reading Scripture closely, on your own, with your family or in a study group. Two are for sale. The rest are free.</p>
+    <ul class="sg-jump">
+      <li><a href="#guides">Guides to buy</a></li>
+      <li><a href="#free">Free resources</a></li>
+      <li><a href="#how">How buying works</a></li>
+    </ul>
     </div>
   </section>
   </header>
-
 
 <nav class="rs-subnav" aria-label="Research library">
   <ul>
@@ -434,126 +151,95 @@
   </ul>
 </nav>
 
+<div class="sg">
+  <section id="guides" aria-labelledby="guides-title">
+    <h2 id="guides-title">Guides to buy</h2>
+    <p class="sg-intro">Choose Genesis 1 for a full course on one chapter, or Scripture &amp; Logic for six short essays to discuss.</p>
 
-  <section class="featured-guide lb-stage lb-bleed" aria-labelledby="featured-guide-title">
-    <div class="guide-cover-frame" aria-label="Genesis 1 digital study guide cover preview">
-      <!-- Real cover image slot: /assets/study-guides/genesis-1/cover.jpg -->
-      <img class="guide-cover-image" data-study-guide-cover data-cover-src="/assets/study-guides/genesis-1/cover.jpg" data-cover-fallback="genesis-1-cover-fallback-storefront" alt="Genesis 1: Creation, Order &amp; the Beginning of All Things study guide cover" hidden>
-      <div class="guide-cover" id="genesis-1-cover-fallback-storefront">
-        <small>Scripture-First Study Guide</small>
-        <strong>Genesis 1</strong>
-        <span>Creation, Order &amp; the Beginning of All Things<br/>Semitic Jew</span>
+    <article class="sg-item" data-product="genesis-1" aria-labelledby="g1-title">
+      <div class="sg-cover"><a href="/study-guides/genesis-1.html" data-study-guide-event="select_item" data-item-list-name="Study Guides Cover"><img src="/assets/study-guides/genesis-1/cover-v2.jpg" width="1275" height="1650" alt="Cover of the Genesis 1 study guide, second edition"></a></div>
+      <div>
+        <h3 id="g1-title">Genesis 1</h3>
+        <p class="sg-sub">Creation, Order &amp; the Beginning of All Things</p>
+        <p class="sg-desc">Nine lessons through the creation week, day by day. Each one separates what Scripture states from what reasonably follows and what remains uncertain, so you learn how to read the chapter as well as what it says.</p>
+        <ul class="sg-spec"><li>76-page PDF</li><li>Second edition</li><li>Hebrew word studies</li><li>Answer key</li></ul>
+        <div class="sg-buy">
+          <span class="sg-price">$9.99</span>
+          <a class="study-btn" href="https://buy.stripe.com/bJe9AN8Wq8s1biZ8oscbC01" data-study-guide-checkout data-checkout-context="storefront_featured">Buy Genesis 1</a>
+          <a class="study-btn secondary" href="/study-guides/genesis-1-preview.html" data-study-guide-event="select_item" data-item-list-name="Genesis 1 Sample">Read a free sample</a>
+        </div>
+        <p class="sg-fine">Secure checkout by Stripe. Download as soon as payment is confirmed. <a class="sg-in" href="/study-guides/genesis-1.html" data-study-guide-event="select_item" data-item-list-name="Featured Guide">See full details</a></p>
+        <div class="sg-pages" tabindex="0" role="region" aria-label="Pages from the Genesis 1 guide, scroll sideways">
+          <figure><img src="/assets/study-guides/genesis-1/previews/contents.jpg" width="850" height="1100" loading="lazy" decoding="async" alt="Genesis 1 guide contents page"><figcaption>Contents</figcaption></figure>
+          <figure><img src="/assets/study-guides/genesis-1/previews/lesson-first-day.jpg" width="850" height="1100" loading="lazy" decoding="async" alt="Opening page of the lesson on the first day, with the text of Genesis 1:1-5"><figcaption>Lesson 2: The First Day</figcaption></figure>
+          <figure><img src="/assets/study-guides/genesis-1/previews/at-a-glance.jpg" width="850" height="1100" loading="lazy" decoding="async" alt="Diagram pairing days one to three with days four to six"><figcaption>Genesis 1 at a glance</figcaption></figure>
+          <figure><img src="/assets/study-guides/genesis-1/previews/three-tiers.jpg" width="850" height="1100" loading="lazy" decoding="async" alt="Page explaining stated, reasonably follows and uncertain"><figcaption>Stated, follows or uncertain</figcaption></figure>
+          <figure><img src="/assets/study-guides/genesis-1/previews/fallacy-watch.jpg" width="850" height="1100" loading="lazy" decoding="async" alt="Hebrew word study page with Fallacy Watch boxes"><figcaption>Hebrew word study</figcaption></figure>
+          </div>
+        <details><summary>What is inside Genesis 1</summary>
+          <ul><li>Nine lessons on the creation week</li><li>A reader's toolkit for sound reasoning</li><li>Hebrew word studies with Strong's numbers</li><li>Creation order and dominion</li><li>Image and likeness</li><li>The meaning of "day" and the first day</li><li>The mature-creation argument</li><li>Common fallacies in debates about creation</li><li>Cross-reference tables</li><li>Study questions with a worked answer key</li><li>Write-in notes pages</li><li>Bibliography and further study</li></ul>
+        </details>
       </div>
-    </div>
+    </article>
 
-    <div class="guide-body">
-      <p class="guide-label">Featured Guide</p>
-      <h2 id="featured-guide-title">Genesis 1</h2>
-      <h3>Creation, Order &amp; the Beginning of All Things</h3>
-      <p>
-        A Scripture-first guide to the opening chapter of Scripture: creation, order, dominion, the Sabbath pattern, and the authority of The Most High.
-      </p>
-
-      <div class="price-row" aria-label="Price">
-        <span>Price</span>
-        <strong>$9.99</strong>
+    <article class="sg-item" data-product="scripture-and-logic" aria-labelledby="sl-title">
+      <div class="sg-cover"><div class="sg-made" role="img" aria-label="Scripture and Logic, a reader's handbook by Semitic Jew"><small>Reader's handbook</small><strong>Scripture &amp; Logic</strong><span>Six essays with study questions<br>Semitic Jew</span></div></div>
+      <div>
+        <h3 id="sl-title">Scripture &amp; Logic</h3>
+        <p class="sg-sub">A Reader's Handbook</p>
+        <p class="sg-desc">Six Semitic Jew essays on reading Scripture coherently, in one printable PDF. Each closes with four new study questions. The essays are also free to read on this site; the handbook puts them in order for study.</p>
+        <ul class="sg-spec"><li>21-page PDF</li><li>Six chapters</li><li>24 study questions</li></ul>
+        <div class="sg-buy">
+          <span class="sg-price">$7.99</span>
+          <a class="study-btn" href="https://buy.stripe.com/6oUbIV3C6dMlbiZ204cbC02" data-study-guide-checkout data-checkout-context="storefront_handbook">Buy the handbook</a>
+          <a class="study-btn secondary" href="/articles/three-laws-of-logic.html" data-study-guide-event="select_item" data-item-list-name="Handbook Free Chapter">Read a chapter free</a>
+        </div>
+        <p class="sg-fine">Secure checkout by Stripe. Download as soon as payment is confirmed.</p>
+        <div class="sg-pages" tabindex="0" role="region" aria-label="Pages from the Scripture and Logic handbook, scroll sideways">
+          <figure><img src="/assets/study-guides/scripture-and-logic/preview-contents.jpg" width="850" height="1100" loading="lazy" decoding="async" alt="Handbook contents page listing six essays"><figcaption>Contents</figcaption></figure>
+          <figure><img src="/assets/study-guides/scripture-and-logic/preview-study-questions.jpg" width="850" height="1100" loading="lazy" decoding="async" alt="Handbook page with the study questions that close Chapter 1"><figcaption>Study questions, Chapter 1</figcaption></figure>
+          </div>
+        <details><summary>What is inside Scripture &amp; Logic</summary>
+          <ul><li>Scripture &amp; Logic: Friends, Not Foes</li><li>Three Laws of Logic</li><li>Is Truth Reliable?</li><li>Is Creation Logical?</li><li>Credibility Is Not Proof</li><li>Christianity's False Dichotomy</li></ul>
+        </details>
       </div>
+    </article>
+  </section>
 
-      <p class="lb-inside">Inside the guide</p>
-      <ul class="guide-points">
-        <li>Genesis 1 structure and the six days of creation</li>
-        <li>Scripture interpreting Scripture</li>
-        <li>Hebrew word studies</li>
-        <li>Creation order and dominion</li>
-        <li>Image and likeness</li>
-        <li>The biblical meaning of "day"</li>
-        <li>Seven consecutive 24-hour creation periods</li>
-        <li>Mature-creation argument</li>
-        <li>Logic and interpretive fallacies</li>
-        <li>Study questions and answer key</li>
-        <li>Cross-reference tables</li>
-        <li>Bibliography and further study</li>
-      </ul>
+  <section id="free" aria-labelledby="free-title">
+    <h2 id="free-title">Free resources</h2>
+    <p class="sg-intro">No payment needed for any of these.</p>
+    <ul class="sg-free">
+      <li><h3>Israelite Catechism Study Edition</h3><p>A printable 7-page PDF on identity, purpose and doctrine. Free with an email address.</p><a href="/study-resources/israelite-catechism-study-edition.html">Get the study edition</a></li>
+      <li><h3>Genesis 1 sample</h3><p>Read pages from the guide before you decide.</p><a href="/study-guides/genesis-1-preview.html" data-study-guide-event="select_item" data-item-list-name="Free Resources Sample">Read the sample</a></li>
+      <li><h3>The Case Against Christmas</h3><p>Study questions to use alongside the book.</p><a href="/the-case-against-christmas-study.html">Open the study page</a></li>
+      <li><h3>Christian Marxism</h3><p>Study questions to use alongside the book.</p><a href="/christian-marxism-study.html">Open the study page</a></li>
+      <li><h3>Semitic Institute app</h3><p>A Scripture reader with word study and the Israelite Encyclopedia.</p><a href="/semitic-institute-app.html">See the app</a></li>
+      <li><h3>Little Hebrews</h3><p>An early-learning app for young children and their parents.</p><a href="/little-hebrews.html">See Little Hebrews</a></li>
+    </ul>
+  </section>
 
-      <div class="guide-actions">
-        <a class="study-btn secondary" href="/study-guides/genesis-1.html" data-study-guide-event="select_item" data-item-list-name="Featured Guide">View Study Guide</a>
-        <a class="study-btn secondary" href="/study-guides/genesis-1-preview.html" data-study-guide-event="select_item" data-item-list-name="Genesis 1 Sample">Read a Free Sample</a>
-        <a class="study-btn" href="https://buy.stripe.com/bJe9AN8Wq8s1biZ8oscbC01" data-study-guide-checkout data-checkout-context="storefront_featured">Buy Digital Guide - $9.99</a>
-      </div>
+  <section id="how" aria-labelledby="how-title">
+    <h2 id="how-title">How buying works</h2>
+    <ol class="sg-steps">
+      <li><strong>Choose a guide</strong>The buy button opens a Stripe checkout page. Stripe handles your card; this site never sees it.</li>
+      <li><strong>Pay once</strong>There is no subscription and no account to create here.</li>
+      <li><strong>Download your PDF</strong>After payment you return to an order page with your download button. Save the file to your device before you close it.</li>
+    </ol>
+    <div class="sg-faq">
+      <details><summary>Will I get a printed book?</summary><p>No. Each guide is a PDF to read on a screen or print at home. Nothing is mailed.</p></details>
+      <details><summary>Can I use a guide with my family or study group?</summary><p>Yes. You may print a guide for personal, family or study-group use. Please do not resell or redistribute the file.</p></details>
+      <details><summary>My download did not appear. What should I do?</summary><p>Wait a moment and refresh the order page, since payment can take a little time to confirm. If it still does not appear, <a class="sg-in" href="/contact.html">contact us</a> and give the email address you used at checkout.</p></details>
+      <details><summary>Where does the money go, and is it a donation?</summary><p>Proceeds from study guide sales go to Semitic Jew Inc., a 501(c)(3) nonprofit, and fund its Scripture research, publications and free educational content. A purchase is not a charitable contribution. To give, use the <a class="sg-in" href="/donate.html">donation page</a>.</p></details>
     </div>
   </section>
 
-  <section class="featured-guide lb-stage lb-bleed" aria-labelledby="logic-handbook-title" data-product="scripture-and-logic">
-    <div class="guide-cover-frame" aria-label="Scripture and Logic handbook cover">
-      <div class="guide-cover">
-        <small>Reader's Handbook</small>
-        <strong>Scripture &amp; Logic</strong>
-        <span>Six essays with study questions<br/>Semitic Jew</span>
-      </div>
-    </div>
-
-    <div class="guide-body">
-      <p class="guide-label">New Handbook</p>
-      <h2 id="logic-handbook-title">Scripture &amp; Logic</h2>
-      <h3>A Reader's Handbook</h3>
-      <p>
-        Six Semitic Jew essays on reading Scripture coherently, gathered in one PDF with study questions for personal study, families and study groups.
-      </p>
-
-      <div class="price-row" aria-label="Price">
-        <span>Price</span>
-        <strong>$7.99</strong>
-      </div>
-
-      <p class="lb-inside">Inside the handbook (21 pages)</p>
-      <ul class="guide-points">
-        <li>Scripture &amp; Logic: Friends, Not Foes</li>
-        <li>Three Laws of Logic</li>
-        <li>Is Truth Reliable?</li>
-        <li>Is Creation Logical?</li>
-        <li>Credibility Is Not Proof</li>
-        <li>Christianity's False Dichotomy</li>
-        <li>Four study questions after every chapter</li>
-      </ul>
-
-      <div class="guide-actions">
-        <a class="study-btn secondary" href="/articles/three-laws-of-logic.html" data-study-guide-event="select_item" data-item-list-name="Handbook Free Chapter">Read a Chapter Free</a>
-        <a class="study-btn" href="https://buy.stripe.com/6oUbIV3C6dMlbiZ204cbC02" data-study-guide-checkout data-checkout-context="storefront_handbook">Buy Digital Handbook - $7.99</a>
-      </div>
-    </div>
+  <section aria-labelledby="soon-title">
+    <h2 id="soon-title">In preparation</h2>
+    <p class="sg-intro">We will announce each guide when it is ready.</p>
+    <ul class="sg-soon"><li>Genesis 1-11</li><li>Understanding the Apocrypha</li><li>Biblical Logic</li><li>Biblical Dietary Laws</li><li>Black History &amp; Biblical Identity</li></ul>
   </section>
-
-  <section class="library-section" aria-labelledby="library-title">
-    <h2 class="section-heading" id="library-title">The Semitic Jew Study Library Is Growing</h2>
-    <p class="section-copy">
-      These titles are planned as serious study aids for Scripture, logic, history, and biblical identity. Release dates will be announced when each guide is ready.
-    </p>
-
-    <p class="section-copy"><strong>Available now, free:</strong> <a href="/study-resources/israelite-catechism-study-edition.html">Israelite Catechism Study Edition</a>, a printable 7-page PDF on identity, purpose and doctrine with every Scripture reference gathered for study.</p>
-
-    <div class="coming-grid lb-shelf">
-      <article class="coming-card rs-tile">
-        <h3>Genesis 1-11</h3>
-        <span>Coming Soon</span>
-      </article>
-      <article class="coming-card rs-tile">
-        <h3>Understanding the Apocrypha</h3>
-        <span>Coming Soon</span>
-      </article>
-      <article class="coming-card rs-tile">
-        <h3>Biblical Logic</h3>
-        <span>Coming Soon</span>
-      </article>
-      <article class="coming-card rs-tile">
-        <h3>Biblical Dietary Laws</h3>
-        <span>Coming Soon</span>
-      </article>
-      <article class="coming-card rs-tile">
-        <h3>Black History &amp; Biblical Identity</h3>
-        <span>Coming Soon</span>
-      </article>
-    </div>
-  </section>
+</div>
 
 <!-- rs-related:start (generated by tools/apply_research_shell.py from data/research-related.json; do not edit by hand) -->
 <nav class="rs-related" aria-labelledby="rs-related-title">

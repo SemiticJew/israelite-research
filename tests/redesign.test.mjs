@@ -2,7 +2,7 @@
 // Run: node --test tests/
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 
 const root = new URL('../', import.meta.url);
 const read = f => readFileSync(new URL(f, root), 'utf8');
@@ -72,9 +72,13 @@ test('Encyclopedia and Biblical References keep their script hooks; entries open
   assert.ok(app.includes('openEntryFromHash'), 'deep links (#entry-id) still open entries');
 });
 
-test('Study Guides keeps the Stripe checkout, sample and cover hooks', () => {
+test('Study Guides keeps both Stripe checkouts, prices, the sample and the titles in preparation', () => {
   const s = read('study-guides.html');
-  assert.ok(s.includes('href="https://buy.stripe.com/bJe9AN8Wq8s1biZ8oscbC01" data-study-guide-checkout data-checkout-context="storefront_featured">Buy Digital Guide - $9.99</a>'));
-  assert.ok(s.includes('href="/study-guides/genesis-1-preview.html"') && s.includes('data-study-guide-cover'));
-  assert.equal((s.match(/class="coming-card rs-tile"/g) || []).length, 5);
+  const card = id => { const m = new RegExp(`<article[^>]*data-product="${id}"[\\s\\S]*?</article>`).exec(s); assert.ok(m, `${id} card`); return m[0]; };
+  const genesis = card('genesis-1'), handbook = card('scripture-and-logic');
+  assert.ok(genesis.includes('href="https://buy.stripe.com/bJe9AN8Wq8s1biZ8oscbC01" data-study-guide-checkout data-checkout-context="storefront_featured"') && genesis.includes('$9.99'));
+  assert.ok(handbook.includes('href="https://buy.stripe.com/6oUbIV3C6dMlbiZ204cbC02" data-study-guide-checkout data-checkout-context="storefront_handbook"') && handbook.includes('$7.99'));
+  assert.ok(genesis.includes('href="/study-guides/genesis-1-preview.html"') && genesis.includes('/assets/study-guides/genesis-1/cover-v2.jpg'));
+  assert.equal((/<ul class="sg-soon">([\s\S]*?)<\/ul>/.exec(s)[1].match(/<li>/g) || []).length, 5);
+  for (const [, src] of s.matchAll(/<img[^>]*\bsrc="(\/[^"?]+)/g)) assert.ok(existsSync(new URL('..' + src, import.meta.url)), `${src} exists`);
 });

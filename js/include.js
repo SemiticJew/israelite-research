@@ -490,3 +490,20 @@ if(window.isArticlePage()) {
   var s = document.createElement("script"); s.id = "sj-guide-cta-loader"; s.src = "/js/guide-cta.js?v=20261220a"; s.defer = true;
   document.head.appendChild(s);
 })();
+
+// Store and bookseller clicks. A click is not an install or a sale, so in Google Ads
+// these belong under Secondary. No personal data is sent.
+(function(){
+  const STORES = { "apps.apple.com": "app_store", "play.google.com": "google_play" };
+  document.addEventListener("click", function(e){
+    const a = e.target.closest && e.target.closest("a[href]");
+    if (!a || typeof window.gtag !== "function") return;
+    let u; try { u = new URL(a.href); } catch (err) { return; }
+    const host = u.hostname.replace(/^www\./, "");
+    if (STORES[host]) {
+      window.gtag("event", "app_store_click", { store: STORES[host], link_path: u.pathname, transport_type: "beacon" });
+    } else if (host === "amzn.to" || host === "link.amazon" || /^amazon\.[a-z.]+$/.test(host)) {
+      window.gtag("event", "book_store_click", { store: "amazon", link_path: u.pathname, transport_type: "beacon" });
+    }
+  }, true);
+})();
