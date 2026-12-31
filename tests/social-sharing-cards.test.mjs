@@ -5,7 +5,7 @@ import { readFileSync, existsSync } from 'node:fs';
 const pages = ['black-history-biblical-identity', 'study-guides', 'study-guides/genesis-1', 'study-guides/genesis-1-preview',
   'biblical_references', 'israelite-catechism', 'study-resources/israelite-catechism-study-edition', 'encyclopedia',
   'little-hebrews', 'semitic-institute-app', 'institute', 'app', 'christian-marxism', 'the-case-against-christmas',
-  'the-case-against-christmas-study', 'newsletter'];
+  'the-case-against-christmas-study', 'newsletter', 'articles/credibility-is-not-proof'];
 
 function size(path) {
   const b = readFileSync(path);
