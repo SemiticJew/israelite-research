@@ -71,7 +71,7 @@ test("builds an idempotency-ready fulfillment record", () => {
   assert.equal(record.stripe_event_id, "evt_test_123");
   assert.equal(record.customer_email, "reader@example.com");
   assert.equal(record.payment_status, "paid");
-  assert.equal(record.access_expires_at, "2026-09-10T12:00:00.000Z");
+  assert.equal(record.access_expires_at, "2026-09-17T12:00:00.000Z");
 });
 
 test("validates access window", () => {
@@ -135,9 +135,9 @@ test("restricts CORS to Semitic Jew and localhost", () => {
   assert.equal(corsHeaders(env, "https://example.com")["Access-Control-Allow-Origin"], undefined);
 });
 
-test("documents 24-hour presigned URL expiry", () => {
+test("documents 24-hour presigned URL expiry and the 14-day access window", () => {
   assert.equal(DOWNLOAD_EXPIRES_IN_SECONDS, 86400);
-  assert.equal(accessExpiresAt(new Date("2026-09-03T12:00:00.000Z")), "2026-09-10T12:00:00.000Z");
+  assert.equal(accessExpiresAt(new Date("2026-09-03T12:00:00.000Z")), "2026-09-17T12:00:00.000Z");
 });
 
 const env2 = { ...env, SCRIPTURE_LOGIC_PAYMENT_LINK_ID: "plink_handbook_test_123" };

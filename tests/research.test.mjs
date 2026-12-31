@@ -94,3 +94,12 @@ test('search-index workflow rebuilds when Ologies, Study Guides or the Encyclope
   const wf = read('.github/workflows/search-index.yml');
   for (const p of ['"ologies/**"', '"study-guides/**"', '"data/encyclopedia.json"']) assert.ok(wf.includes(`- ${p}`), p);
 });
+
+test('the study-guide refund policy is stated in Terms and linked from every guide and order page', () => {
+  const terms = read('terms.html');
+  assert.ok(terms.includes('id="study-guide-refunds"') && terms.includes('within 14 days of the purchase date'));
+  for (const f of ['study-guides.html', 'study-guides/genesis-1.html', 'study-guides/order-complete.html', 'study-guides/scripture-and-logic-order-complete.html']) {
+    assert.ok(read(f).includes('href="/terms.html#study-guide-refunds"'), f);
+  }
+  assert.match(read('cloudflare/study-guide-fulfillment/src/core.js'), /ACCESS_WINDOW_DAYS = 14;/, 're-download window matches the 14-day reporting period');
+});

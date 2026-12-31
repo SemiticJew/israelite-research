@@ -30,7 +30,7 @@ export function productByPaymentLink(paymentLinkId, env = {}){
   return productCatalog(env).find((product) => product.paymentLinkId === paymentLinkId) || null;
 }
 export const DOWNLOAD_EXPIRES_IN_SECONDS = 86400;
-export const ACCESS_WINDOW_DAYS = 7;
+export const ACCESS_WINDOW_DAYS = 14;
 export const ALLOWED_EVENTS = new Set([
   "checkout.session.completed",
   "checkout.session.async_payment_succeeded"
