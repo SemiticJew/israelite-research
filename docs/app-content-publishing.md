@@ -10,17 +10,37 @@ python3 tools/update_app_content_feed.py
 
 ## Publishing A New Article
 
-1. Publish the article HTML page under `articles/`.
-2. Run:
+The steps are in `CLAUDE.md` at the top of the repository. The command is:
 
 ```bash
-python3 tools/rotate-featured-article.py
-python3 tools/update_app_content_feed.py
+python3 tools/publish_articles.py
 ```
 
-The first command builds the article's card on `articles.html` from the page itself and orders every card newest first: the new article becomes Featured 1, the previous Featured 1 becomes Featured 2, the previous Featured 2 becomes the first Recent card, and the rest move down one place. Do not edit the cards' positions by hand. The homepage, the author profile and the author popup read the same list. While an article is a draft, keep `<meta name="robots" content="noindex"/>` on it and it will not be listed.
+It first checks every article page and changes nothing if one has a problem. Then it updates:
 
-Both commands also run on GitHub after every push to `main` that touches an article.
+| What | Where it comes from |
+|---|---|
+| Featured 1, Featured 2, Recent (`articles.html`) | the article pages, newest first by original publication date |
+| Homepage, author popup, "Keep reading" | read live from `articles.html` |
+| All Articles (`articles-all.html`), `data/articles.json` | `articles.html` |
+| Author profile, backup lists and counts | `articles.html`, by the author on each card |
+| `sitemap.xml` | `articles.html` |
+| "Continue your research" links | `sj-related` tags in articles, and `data/research-related.json` |
+| App feed, search index | the article pages |
+| Missing SEO and sharing tags | the article's own title, description, date and picture |
+
+Existing entries keep their wording. `--refresh SLUG` rebuilds one article's entries after a correction. `--check` changes
+nothing and lists problems: missing or duplicate entries, broken pictures or links, malformed titles, missing tags and
+wrong authors. Links to other websites are checked for form only, not visited.
+
+Editing a published article never moves it. If its publication date changes, the command stops and asks for the original
+date, or for `--refresh SLUG` when the original was wrong.
+
+On GitHub, `update-app-content-feed.yml` runs the command after every push to `main` that touches an article, and
+`search-index.yml` rebuilds the search index. If an article has a problem the run fails and the listings stay as they
+were. The article page itself is still deployed, so run the command before pushing.
+
+A new author needs a page in `authors/` with a `data-author-articles="Name"` list, and an entry on `authors.html`.
 
 The generator reads `articles.html`, opens the linked article files, extracts title, excerpt, author, publication date, image, and canonical URL metadata, then updates `data/app/content-feed.json`.
 

@@ -16,8 +16,9 @@ Featured 1 -> Featured 2 -> first Recent card -> second Recent card, and so on.
   Articles with equal dates keep their current order, and a new one goes ahead of them. If two
   articles come out on one day, give both a full time (2027-01-01T09:00:00-05:00).
 - The static article counts on the Authors pages are updated to match.
+- Editing a published article never moves it: its card keeps the original publication date.
 
-Runs on every push that touches an article (.github/workflows/update-app-content-feed.yml).
+This is the listing step of tools/publish_articles.py, the one command that publishes an article.
 """
 from __future__ import annotations
 
@@ -33,7 +34,7 @@ SLOTS = re.compile(
     r'(?P<a><!-- Left Featured -->\s*)(?P<left><article class="featured-left boxed">.*?</article>)'
     r'(?P<b>\s*<!-- Right Featured -->\s*)(?P<right><article class="featured-right boxed">.*?</article>)'
     r'(?P<c>.*?<div class="recent-grid">\s*)(?P<recent>.*</article>)', re.S)
-COUNT = re.compile(r'(data-article-count[^>]*>)\d+')
+COUNT = re.compile(r'(data-article-count(?:="(?P<format>[^"]*)")?(?: data-article-author="(?P<author>[^"]*)")?[^>]*>)[^<]*')
 EAGER_IMAGES = 6  # card picture + avatar for the first three cards; later images load lazily
 
 
@@ -71,6 +72,7 @@ def page_fields(path: Path) -> dict[str, str] | None:
         'author': find(r'class="byline-name"[^>]*>(.*?)</', s) or 'Semitic Jew',
         'image': find(r'\bsrc="([^"]+)"', img),
         'alt': find(r'\balt="([^"]*)"', img),
+        'avatar': find(r'<img\b(?=[^>]*\bclass="author-avatar")[^>]*\bsrc="([^"]+)"', s) or '/images/authors/semitic-jew.jpg',
     }
     missing = [k for k in ('date', 'title', 'excerpt', 'image') if not f[k]]
     if missing:
@@ -88,7 +90,7 @@ def render(f: dict[str, str]) -> str:
     return f'''<article class="article-card boxed">
   <a href="{e['url']}">
     <div class="image-block"><img alt="{e['alt'] or e['title']}" src="{e['image']}"/></div>
-    <div class="card-body"><span class="resource-label resource-in-excerpt">Article</span><h3>{e['title']}</h3><time class="meta-date" datetime="{e['date']}">{d:%b} {d.day}, {d.year}</time><p class="muted">{e['excerpt']}</p><div class="card-footer"><img alt="Author avatar" class="avatar" src="/images/authors/semitic-jew.jpg"/><span class="author">{e['author']}</span></div></div>
+    <div class="card-body"><span class="resource-label resource-in-excerpt">Article</span><h3>{e['title']}</h3><time class="meta-date" datetime="{e['date']}">{d:%b} {d.day}, {d.year}</time><p class="muted">{e['excerpt']}</p><div class="card-footer"><img alt="Author avatar" class="avatar" src="{e['avatar']}"/><span class="author">{e['author']}</span></div></div>
   </a>
 </article>'''
 
@@ -96,12 +98,26 @@ def render(f: dict[str, str]) -> str:
 def place(card: str, slot: str) -> str:
     # The Featured slots need the card layout with the label and author inside the text block.
     if slot != 'article-card' and 'resource-in-excerpt' not in card:
-        card = render(fields(card))
+        avatar = find(r'<img\b(?=[^>]*\bclass="avatar")[^>]*\bsrc="([^"]+)"', card) or '/images/authors/semitic-jew.jpg'
+        card = render({**fields(card), 'avatar': avatar})
     return re.sub(r'^<article class="[a-z-]+ boxed">', f'<article class="{slot} boxed">', card)
 
 
-def rotate(text: str, articles: Path) -> tuple[str, int]:
-    """articles.html with its cards in order, and the number of articles."""
+def update_counts(text: str, cards: list[dict[str, str]]) -> str:
+    """The Authors pages' static numbers, per author where the page names one."""
+    def sub(m: re.Match) -> str:
+        who = unescape(m['author'] or '').lower()
+        n = sum(1 for c in cards if not who or c['author'].lower() == who)
+        label = (m['format'] or '{n}').replace('{n}', str(n)).replace('{s}', '' if n == 1 else 's')
+        return m.group(1) + label
+    return COUNT.sub(sub, text)
+
+
+def rotate(text: str, articles: Path, refresh: frozenset[str] = frozenset()) -> tuple[str, list[dict[str, str]]]:
+    """articles.html with its cards in order, and the details on each card.
+
+    `refresh` names article URLs whose existing card is rebuilt from the page (after a title, image or date correction).
+    """
     m = SLOTS.search(text)
     if not m:
         raise SystemExit('articles.html: Featured and Recent card markers not found.')
@@ -113,6 +129,7 @@ def rotate(text: str, articles: Path) -> tuple[str, int]:
         cards.setdefault(url, c)
     pages = [f for p in sorted(articles.glob('*.html')) if (f := page_fields(p))]
     new = {f['url']: render(f) for f in pages if f['url'] not in cards}
+    cards.update({f['url']: render(f) for f in pages if f['url'] in cards and f['url'] in refresh})
     ordered = sorted({**new, **cards}.values(), key=lambda c: fields(c)['date'], reverse=True)
     if len(ordered) < 3:
         raise SystemExit('articles.html: fewer than three articles found.')
@@ -130,10 +147,11 @@ def rotate(text: str, articles: Path) -> tuple[str, int]:
         return plain if seen < EAGER_IMAGES else plain[:-2] + ' loading="lazy" decoding="async"/>'
 
     out = re.sub(r'<img\b[^>]*/>', loading, out)
-    after = [fields(c)['url'] for c in CARD.findall(out)]
+    done = [fields(c) for c in CARD.findall(out)]
+    after = [c['url'] for c in done]
     if len(after) != len(set(after)) or set(after) != set(cards) | set(new):
         raise SystemExit('articles.html: refusing to write, an article would be lost or listed twice.')
-    return out, len(after)
+    return out, done
 
 
 def main() -> int:
@@ -143,12 +161,11 @@ def main() -> int:
     args = ap.parse_args()
 
     listing = args.root / 'articles.html'
-    out, total = rotate(listing.read_text(encoding='utf-8'), args.root / 'articles')
+    out, cards = rotate(listing.read_text(encoding='utf-8'), args.root / 'articles')
     updates = {listing: out}
-    for name in ('authors.html', 'authors/semitic-jew.html'):
-        p = args.root / name
+    for p in [args.root / 'authors.html', *sorted((args.root / 'authors').glob('*.html'))]:
         if p.exists():
-            updates[p] = COUNT.sub(rf'\g<1>{total}', p.read_text(encoding='utf-8'))
+            updates[p] = update_counts(p.read_text(encoding='utf-8'), cards)
     changed = [p for p, s in updates.items() if p.read_text(encoding='utf-8') != s]
     if args.check:
         for p in changed:
@@ -156,8 +173,8 @@ def main() -> int:
         return 1 if changed else 0
     for p in changed:
         p.write_text(updates[p], encoding='utf-8')
-    top = [fields(c)['title'] for c in CARD.findall(out)[:3]]
-    print(f'{total} articles. Featured 1: {top[0]} | Featured 2: {top[1]} | First recent: {top[2]}')
+    top = [c['title'] for c in cards[:3]]
+    print(f'{len(cards)} articles. Featured 1: {top[0]} | Featured 2: {top[1]} | First recent: {top[2]}')
     return 0
 
 

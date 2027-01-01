@@ -10,7 +10,8 @@ For each page it is idempotent and only touches presentation:
     panels, section heads, chips, tiles), so css/research.css can style every page the same way
   - inserts the research sub-navigation after the page head
   - writes "Continue your research" links between <!-- rs-related:start --> and <!-- rs-related:end -->
-    from data/research-related.json (titles read from the target pages / encyclopedia data)
+    from data/research-related.json (titles read from the target pages / encyclopedia data), plus any
+    article that names the page itself: <meta name="sj-related" content="/ologies/israelology.html"/>
   - Ologies pages also get previous/next Ology links (order from the Ologies index)
   - Bible Summaries: page head + breadcrumbs, and each "Coming Soon" summary links to the book's
     existing overview page; the embedded video summaries are kept as they are (lazy-loaded)
@@ -258,11 +259,32 @@ def apply(rel: str, related: dict, ency: dict, ology_order: list) -> str:
     return s[:a] + main + s[b:]
 
 
+def add_declared_articles(related: dict) -> None:
+    """Add each published article to the "Articles" group of the research pages it names in sj-related."""
+    for path in sorted((ROOT / "articles").glob("*.html")):
+        head = path.read_text(encoding="utf-8").split("</head>", 1)[0]
+        m = re.search(r'<meta name="sj-related" content="([^"]*)"', head)
+        if not m or path.name == "article-template.html" or re.search(r'name="robots"[^>]*noindex', head):
+            continue
+        url = f"/articles/{path.name}"
+        for rel in (t.strip().lstrip("/") for t in m.group(1).split(",") if t.strip()):
+            if rel not in PAGES:
+                raise ValueError(f"{url}: sj-related names {rel}, which is not a research page")
+            groups = related.setdefault(rel, [])
+            if any(url in targets for _, targets in groups):
+                continue
+            group = next((g for g in groups if g[0] == "Articles"), None)
+            if group is None:
+                groups.append(group := ["Articles", []])
+            group[1].append(url)
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true", help="report pages that would change; write nothing")
     args = ap.parse_args(argv)
     related = json.loads((ROOT / "data/research-related.json").read_text())["pages"]
+    add_declared_articles(related)
     ency = {}
     for e in json.loads((ROOT / "data/encyclopedia.json").read_text()):
         ency.setdefault(e["id"], e["headword"])

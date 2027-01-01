@@ -149,8 +149,7 @@ is excluded from the Pages build, and the page also carries `noindex`. Every sta
 treats it as unverified rather than as evidence.
 
 To publish after approval: `git mv` the page to `articles/` and the two images to `images/articles/`, delete the `<!-- DRAFT … -->` comment and the `<meta name="robots" content="noindex"/>` line,
-add a card to `articles.html`, `articles-all.html` and `authors/semitic-jew.html`, add an entry to `data/articles.json`,
-add the URL to `sitemap.xml`, and remove the draft test at the end of `tests/shop.test.mjs`.
+run `python3 tools/publish_articles.py`, and remove the draft test at the end of `tests/shop.test.mjs`.
 
 ## 8. Verified on 2026-12-06 (live network traces, no orders placed)
 

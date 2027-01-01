@@ -10,6 +10,9 @@ study guides) this adds — only when absent —
   * Open Graph and X (Twitter) card tags built from the page's <title>, description and URL,
     with the site's existing social preview image.
 
+Articles get article tags instead of page tags: type "article", the publication date, and their own
+picture (the 1200x630 "-social" image next to the main image when there is one).
+
 Existing tags are never changed, so curated article titles, images and dates stay as they are.
 Redirect stubs, noindex pages (e.g. the order confirmation), the 404/offline pages, templates and generated Scripture pages are skipped
 (the Scripture pages get the same tags from tools/build_scripture_pages.py).
@@ -63,9 +66,51 @@ def meta_content(s, pattern):
     return html.unescape(m.group(1)) if m else None
 
 
+def article_image(s):
+    """The article's sharing picture: <name>-social-1200x630.(jpg|png) if it exists, else its main image."""
+    hero = re.search(r'<figure class="hero-image".*?<img[^>]*\bsrc="([^"]+)"', s, re.S)
+    if not hero:
+        return SHARE_IMAGE
+    src = html.unescape(hero.group(1)).replace(SITE, "")
+    base = re.sub(r"(-700x394)?\.\w+$", "", src)
+    for ext in ("jpg", "png"):
+        if (ROOT / f"{base}-social-1200x630.{ext}".lstrip("/")).exists():
+            return f"{SITE}{base}-social-1200x630.{ext}"
+    return SITE + "/" + src.lstrip("/")
+
+
+def apply_article(rel, s):
+    """Add whichever search and sharing tags an article page lacks, taken from the article itself."""
+    head_end = s.index("</head>")
+    head = s[:head_end]
+    have = lambda key: re.search(rf'(?:property|name)="{key}"', head)
+    h1 = re.search(r"<h1[^>]*>(.*?)</h1>", s, re.S)
+    title = text(h1.group(1)) if h1 else ""
+    desc = (meta_content(head, r'<meta\s+name="description"\s+content="([^"]*)"')
+            or meta_content(head, r'<meta\s+content="([^"]*)"\s+name="description"')
+            or meta_content(head, r'<meta\s+property="og:description"\s+content="([^"]*)"'))
+    day = re.search(r'<time[^>]*\bdatetime="([^"]+)"[^>]*itemprop="datePublished"|<time[^>]*itemprop="datePublished"[^>]*\bdatetime="([^"]+)"', s)
+    image = meta_content(head, r'<meta\s+property="og:image"\s+content="([^"]*)"') or article_image(s)
+    add = [] if 'rel="canonical"' in head else [f'<link rel="canonical" href="{attr(url_for(rel))}"/>']
+    for kind, key, value in [
+        ("name", "description", desc), ("property", "og:type", "article"), ("property", "og:site_name", "Semitic Jew"),
+        ("property", "og:title", title), ("property", "og:description", desc), ("property", "og:url", url_for(rel)),
+        ("property", "og:image", image), ("property", "article:published_time", day and (day.group(1) or day.group(2))),
+        ("name", "twitter:card", "summary_large_image"), ("name", "twitter:title", title),
+        ("name", "twitter:description", desc), ("name", "twitter:image", image),
+    ]:
+        if value and not have(key):
+            add.append(f'<meta {kind}="{key}" content="{attr(value)}"/>')
+    if not add:
+        return s
+    return s[:head_end] + "<!-- page-meta (added by tools/apply_page_meta.py) -->\n" + "\n".join(add) + "\n" + s[head_end:]
+
+
 def apply(rel, s):
     if is_redirect(s) or GENERATED_MARK in s or re.search(r'name="robots"[^>]*noindex', s):
         return s
+    if rel.startswith("articles/"):
+        return apply_article(rel, s)
     head_end = s.index("</head>")
     head = s[:head_end]
     title_m = re.search(r"<title>(.*?)</title>", head, re.S)

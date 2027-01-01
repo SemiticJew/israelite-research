@@ -28,7 +28,4 @@ article publication was “250 Years of Christianity” (`f3c7bba3`).
 Update it everywhere together, so the cards, archive, author modal, search and feeds stay consistent:
 
 - the article page: `article:published_time`, the `<time id="pub-date" itemprop="datePublished">` value and visible text, and any JSON-LD `datePublished`
-- the card in `articles.html` (`<time class="meta-date" datetime="…">`)
-- the card in `articles-all.html`
-- the profile list in `authors/semitic-jew.html` (the live list is rebuilt from `articles.html`)
-- then rebuild `search-index.json` (CI does this) and `data/app/content-feed.json` (`tools/update_app_content_feed.py`)
+- then run `python3 tools/publish_articles.py --refresh SLUG`, which updates every listing, the search index and the app feed

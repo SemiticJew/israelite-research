@@ -13,6 +13,12 @@ if [ -z "$TITLE" ] || [ -z "$SLUG" ] || [ -z "$DESC" ] || [ -z "$IMAGE" ] || [ -
 fi
 
 OUTFILE="articles/${SLUG}.html"
+if [ -e "$OUTFILE" ]; then echo "$OUTFILE already exists"; exit 1; fi
+IMAGE="${IMAGE#/}"
+# Quotation marks and ampersands must be written as HTML inside the page.
+esc() { python3 -c 'import html, sys; print(html.escape(sys.argv[1]))' "$1"; }
+TITLE="$(esc "$TITLE")"
+DESC="$(esc "$DESC")"
 TIMESTAMP=$(date +%Y%m%d%H%M%S)
 
 mkdir -p articles
@@ -24,20 +30,24 @@ cat > "$OUTFILE" <<EOF
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
 <title>${TITLE} — Semitic Jew</title>
+<meta name="robots" content="noindex"/><!-- DRAFT: delete this line to publish, then run python3 tools/publish_articles.py -->
+<meta name="description" content="${DESC}"/>
+<link rel="canonical" href="https://semiticjew.org/articles/${SLUG}.html"/>
+<meta property="article:published_time" content="${PUBDATE}"/>
 
 <!-- Open Graph -->
 <meta property="og:title" content="${TITLE} — Semitic Jew"/>
 <meta property="og:description" content="${DESC}"/>
-<meta property="og:image" content="/${IMAGE}"/>
+<meta property="og:image" content="https://semiticjew.org/${IMAGE}"/>
 <meta property="og:type" content="article"/>
-<meta property="og:url" content="/articles/${SLUG}.html"/>
+<meta property="og:url" content="https://semiticjew.org/articles/${SLUG}.html"/>
 <meta property="og:site_name" content="Semitic Jew"/>
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="${TITLE} — Semitic Jew"/>
 <meta name="twitter:description" content="${DESC}"/>
-<meta name="twitter:image" content="/${IMAGE}"/>
+<meta name="twitter:image" content="https://semiticjew.org/${IMAGE}"/>
 <meta name="twitter:site" content="@semitic_jew"/>
 <meta name="twitter:creator" content="@semitic_jew"/>
 
@@ -100,4 +110,4 @@ cat > "$OUTFILE" <<EOF
 </html>
 EOF
 
-echo "✅ Article scaffolded at $OUTFILE"
+echo "✅ Draft article scaffolded at $OUTFILE (see CLAUDE.md for the publishing steps)"
