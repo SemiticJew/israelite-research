@@ -1,185 +1,165 @@
 #!/usr/bin/env python3
+"""Keep the article cards on articles.html in newest-first order, including the two Featured slots.
+
+    python3 tools/rotate-featured-article.py           update the pages
+    python3 tools/rotate-featured-article.py --check   change nothing; exit 1 if an update is needed
+
+Order: newest article = Featured 1 (large card), second newest = Featured 2 (small card), everything
+else follows in "Recent Articles". Publishing an article therefore moves every card down one place:
+Featured 1 -> Featured 2 -> first Recent card -> second Recent card, and so on.
+
+- A page in articles/ that has no card yet gets one built from the page's own title, description,
+  date, author and main image. Pages marked noindex (drafts) and the template are left out.
+- An existing card moves as a whole, so its image, title, excerpt, date, author and link stay together.
+- Each article is listed once. Nothing is ever dropped: the tool stops if an article would be lost.
+- Dates compare as written (the rule js/article-catalog.js uses for the homepage and author lists).
+  Articles with equal dates keep their current order, and a new one goes ahead of them. If two
+  articles come out on one day, give both a full time (2027-01-01T09:00:00-05:00).
+- The static article counts on the Authors pages are updated to match.
+
+Runs on every push that touches an article (.github/workflows/update-app-content-feed.yml).
 """
-Rotate the newest article into the large Featured card on articles.html.
-
-What it does:
-- Promotes the selected/newest article into .featured-left.
-- Demotes the previous .featured-left article into the Recent Articles grid.
-- Removes duplicate recent card for the newly featured article.
-- Ensures all non-large article cards use the standard card footer:
-  author avatar + Semitic Jew.
-- Preserves existing articles.html dimensions and styles.
-
-Usage:
-  python3 tools/rotate-featured-article.py \
-    --url /articles/example.html \
-    --image /images/articles/example-700x394.jpg \
-    --title "Article Title" \
-    --excerpt "Short excerpt."
-
-Optional previous-feature override:
-  --previous-title "Old Featured Title"
-  --previous-image /images/articles/old-700x394.jpg
-  --previous-excerpt "Old excerpt."
-"""
-
 from __future__ import annotations
 
 import argparse
 import re
+import sys
+from datetime import date
+from html import escape, unescape
 from pathlib import Path
-from html import escape
+
+CARD = re.compile(r'<article class="(?:featured-left|featured-right|article-card) boxed">.*?</article>', re.S)
+SLOTS = re.compile(
+    r'(?P<a><!-- Left Featured -->\s*)(?P<left><article class="featured-left boxed">.*?</article>)'
+    r'(?P<b>\s*<!-- Right Featured -->\s*)(?P<right><article class="featured-right boxed">.*?</article>)'
+    r'(?P<c>.*?<div class="recent-grid">\s*)(?P<recent>.*</article>)', re.S)
+COUNT = re.compile(r'(data-article-count[^>]*>)\d+')
+EAGER_IMAGES = 6  # card picture + avatar for the first three cards; later images load lazily
 
 
-ARTICLES_PAGE = Path("articles.html")
-AUTHOR_IMG = "/images/authors/semitic-jew.jpg"
-AUTHOR = "Semitic Jew"
+def find(pattern: str, text: str) -> str:
+    m = re.search(pattern, text, re.S)
+    return unescape(re.sub(r'<[^>]+>', '', m.group(1))).strip() if m else ''
 
 
-def card_html(url: str, image: str, title: str, excerpt: str) -> str:
+def fields(card: str) -> dict[str, str]:
+    return {
+        'url': find(r'<a href="([^"]+)"', card),
+        'date': find(r'<time[^>]*\bdatetime="([^"]*)"', card),
+        'title': find(r'<h3>(.*?)</h3>', card),
+        'excerpt': find(r'<p class="muted">(.*?)</p>', card),
+        'author': find(r'class="author">(.*?)</span>', card),
+        'image': find(r'class="image-block">\s*<img[^>]*\bsrc="([^"]+)"', card),
+        'alt': find(r'class="image-block">\s*<img[^>]*\balt="([^"]*)"', card),
+    }
+
+
+def page_fields(path: Path) -> dict[str, str] | None:
+    """Card details from an article page, or None for a page that is not published."""
+    s = path.read_text(encoding='utf-8')
+    if path.name == 'article-template.html' or re.search(r'<meta[^>]+name="robots"[^>]*noindex', s[:8000], re.I):
+        return None
+    hero = re.search(r'<figure class="hero-image".*?(<img[^>]*>)', s, re.S)
+    img = hero.group(1) if hero else ''
+    f = {
+        'url': f'/articles/{path.name}',
+        'date': find(r'property="article:published_time" content="([^"]+)"', s)
+                or find(r'<time[^>]*\bdatetime="([^"]+)"', s),
+        'title': find(r'<h1[^>]*>(.*?)</h1>', s),
+        'excerpt': find(r'<meta name="description" content="([^"]*)"', s)
+                   or find(r'property="og:description" content="([^"]*)"', s),
+        'author': find(r'class="byline-name"[^>]*>(.*?)</', s) or 'Semitic Jew',
+        'image': find(r'\bsrc="([^"]+)"', img),
+        'alt': find(r'\balt="([^"]*)"', img),
+    }
+    missing = [k for k in ('date', 'title', 'excerpt', 'image') if not f[k]]
+    if missing:
+        raise SystemExit(f'{path}: cannot build its card, missing {", ".join(missing)}. '
+                         'Complete the page, or mark it noindex while it is a draft.')
+    return f
+
+
+def render(f: dict[str, str]) -> str:
+    try:
+        d = date.fromisoformat(f['date'][:10])
+    except ValueError:
+        raise SystemExit(f"{f['url']}: publication date {f['date']!r} must start YYYY-MM-DD.")
+    e = {k: escape(v) for k, v in f.items()}
     return f'''<article class="article-card boxed">
-<a href="{escape(url)}">
-<div class="image-block">
-<img alt="{escape(title)}" src="{escape(image)}"/>
-<span class="resource-label resource-in-image">Article</span>
-</div>
-<div class="card-body">
-<h3>{escape(title)}</h3>
-<time class="meta-date"></time>
-<p class="muted">{escape(excerpt)}</p>
-</div>
-<div class="card-footer">
-<img alt="Author avatar" class="avatar" src="{AUTHOR_IMG}"/>
-<span class="author">{AUTHOR}</span>
-</div>
-</a>
-</article>'''
-
-
-def featured_html(url: str, image: str, title: str, excerpt: str) -> str:
-    return f'''<!-- Left Featured -->
-<article class="featured-left boxed">
-  <a href="{escape(url)}">
-    <div class="image-block">
-      <img alt="{escape(title)}" src="{escape(image)}"/>
-    </div>
-
-    <div class="card-body">
-      <span class="resource-label resource-in-excerpt">Article</span>
-      <h3>{escape(title)}</h3>
-      <time class="meta-date"></time>
-      <p class="muted">{escape(excerpt)}</p>
-
-      <div class="card-footer">
-        <img alt="Author avatar" class="avatar" src="{AUTHOR_IMG}"/>
-        <span class="author">{AUTHOR}</span>
-      </div>
-    </div>
+  <a href="{e['url']}">
+    <div class="image-block"><img alt="{e['alt'] or e['title']}" src="{e['image']}"/></div>
+    <div class="card-body"><span class="resource-label resource-in-excerpt">Article</span><h3>{e['title']}</h3><time class="meta-date" datetime="{e['date']}">{d:%b} {d.day}, {d.year}</time><p class="muted">{e['excerpt']}</p><div class="card-footer"><img alt="Author avatar" class="avatar" src="/images/authors/semitic-jew.jpg"/><span class="author">{e['author']}</span></div></div>
   </a>
 </article>'''
 
 
-def extract_featured(text: str) -> dict[str, str]:
-    m = re.search(r'<!-- Left Featured -->\s*(<article class="featured-left boxed">.*?</article>)', text, re.S)
+def place(card: str, slot: str) -> str:
+    # The Featured slots need the card layout with the label and author inside the text block.
+    if slot != 'article-card' and 'resource-in-excerpt' not in card:
+        card = render(fields(card))
+    return re.sub(r'^<article class="[a-z-]+ boxed">', f'<article class="{slot} boxed">', card)
+
+
+def rotate(text: str, articles: Path) -> tuple[str, int]:
+    """articles.html with its cards in order, and the number of articles."""
+    m = SLOTS.search(text)
     if not m:
-        raise SystemExit("Could not find featured-left article block.")
+        raise SystemExit('articles.html: Featured and Recent card markers not found.')
+    cards: dict[str, str] = {}
+    for c in CARD.findall(text):
+        url = fields(c)['url']
+        if not fields(c)['date']:
+            raise SystemExit(f'articles.html: the card for {url} has no date.')
+        cards.setdefault(url, c)
+    pages = [f for p in sorted(articles.glob('*.html')) if (f := page_fields(p))]
+    new = {f['url']: render(f) for f in pages if f['url'] not in cards}
+    ordered = sorted({**new, **cards}.values(), key=lambda c: fields(c)['date'], reverse=True)
+    if len(ordered) < 3:
+        raise SystemExit('articles.html: fewer than three articles found.')
 
-    block = m.group(1)
+    recent = '\n'.join(place(c, 'article-card') for c in ordered[2:])
+    out = (text[:m.start()] + m['a'] + place(ordered[0], 'featured-left') + m['b']
+           + place(ordered[1], 'featured-right') + m['c'] + recent + text[m.end():])
 
-    def grab(pattern: str, default: str = "") -> str:
-        mm = re.search(pattern, block, re.S)
-        return mm.group(1).strip() if mm else default
+    seen = -1
 
-    return {
-        "block": m.group(0),
-        "url": grab(r'<a href="([^"]+)"'),
-        "image": grab(r'<img alt="[^"]*" src="([^"]+)"'),
-        "title": grab(r'<h3>(.*?)</h3>'),
-        "excerpt": grab(r'<p class="muted">(.*?)</p>'),
-    }
+    def loading(tag: re.Match) -> str:
+        nonlocal seen
+        seen += 1
+        plain = re.sub(r' (?:loading|decoding)="[a-z]+"', '', tag.group(0))
+        return plain if seen < EAGER_IMAGES else plain[:-2] + ' loading="lazy" decoding="async"/>'
 
-
-def remove_recent_card_for_url(text: str, url: str) -> str:
-    pattern = re.compile(
-        r'\s*<article class="article-card boxed">\s*'
-        r'<a href="' + re.escape(url) + r'">.*?</article>\s*',
-        re.S
-    )
-    return pattern.sub("\n", text)
-
-
-def insert_first_recent(text: str, card: str) -> str:
-    marker = '<div class="recent-grid">'
-    if marker not in text:
-        raise SystemExit("Could not find recent-grid marker.")
-    return text.replace(marker, marker + "\n" + card + "\n", 1)
-
-
-def ensure_footer_alignment_css(text: str) -> str:
-    if "Featured card author footer alignment" in text:
-        return text
-
-    css = '''
-/* Mini-Batch: Featured card author footer alignment */
-body.articles-page .featured-left .card-body{
-  justify-content:flex-start;
-}
-
-body.articles-page .featured-left .card-footer{
-  margin-top:auto !important;
-  padding:12px 0 0 !important;
-  align-items:center !important;
-}
-
-body.articles-page .featured-left .card-footer .avatar{
-  flex:0 0 30px;
-}
-
-body.articles-page .featured-left .card-footer .author{
-  display:inline-flex;
-  align-items:center;
-  line-height:1;
-}
-'''
-    return text.replace("</style>", css + "\n</style>", 1)
+    out = re.sub(r'<img\b[^>]*/>', loading, out)
+    after = [fields(c)['url'] for c in CARD.findall(out)]
+    if len(after) != len(set(after)) or set(after) != set(cards) | set(new):
+        raise SystemExit('articles.html: refusing to write, an article would be lost or listed twice.')
+    return out, len(after)
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--url", required=True)
-    parser.add_argument("--image", required=True)
-    parser.add_argument("--title", required=True)
-    parser.add_argument("--excerpt", required=True)
-    parser.add_argument("--previous-title")
-    parser.add_argument("--previous-image")
-    parser.add_argument("--previous-excerpt")
-    args = parser.parse_args()
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    ap.add_argument('--root', type=Path, default=Path(__file__).resolve().parent.parent)
+    ap.add_argument('--check', action='store_true')
+    args = ap.parse_args()
 
-    text = ARTICLES_PAGE.read_text()
-    text = ensure_footer_alignment_css(text)
-
-    current = extract_featured(text)
-
-    previous_title = args.previous_title or current["title"]
-    previous_image = args.previous_image or current["image"]
-    previous_excerpt = args.previous_excerpt or current["excerpt"]
-    previous_url = current["url"]
-
-    text = text.replace(current["block"], featured_html(args.url, args.image, args.title, args.excerpt), 1)
-
-    # Remove any duplicate recent card for the new featured article.
-    text = remove_recent_card_for_url(text, args.url)
-
-    # Add the previous featured article as first recent card, unless it is the same URL.
-    if previous_url and previous_url != args.url:
-        recent_part = text.split('<div class="recent-grid">', 1)[1].split('</div>', 1)[0]
-        if previous_url not in recent_part:
-            text = insert_first_recent(text, card_html(previous_url, previous_image, previous_title, previous_excerpt))
-
-    ARTICLES_PAGE.write_text(text)
-    print(f"Featured article set to: {args.title}")
+    listing = args.root / 'articles.html'
+    out, total = rotate(listing.read_text(encoding='utf-8'), args.root / 'articles')
+    updates = {listing: out}
+    for name in ('authors.html', 'authors/semitic-jew.html'):
+        p = args.root / name
+        if p.exists():
+            updates[p] = COUNT.sub(rf'\g<1>{total}', p.read_text(encoding='utf-8'))
+    changed = [p for p, s in updates.items() if p.read_text(encoding='utf-8') != s]
+    if args.check:
+        for p in changed:
+            print(f'{p.relative_to(args.root)} is out of date; run python3 tools/rotate-featured-article.py', file=sys.stderr)
+        return 1 if changed else 0
+    for p in changed:
+        p.write_text(updates[p], encoding='utf-8')
+    top = [fields(c)['title'] for c in CARD.findall(out)[:3]]
+    print(f'{total} articles. Featured 1: {top[0]} | Featured 2: {top[1]} | First recent: {top[2]}')
     return 0
 
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     raise SystemExit(main())

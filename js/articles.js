@@ -9,7 +9,9 @@
       pub.textContent = now.toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'});
     }
 
-    var url = location.href, title = document.title;
+    // Share the canonical address, not whatever query string, preview host or app origin is in the address bar.
+    var canonical = document.querySelector('link[rel="canonical"]');
+    var url = (canonical && canonical.href) || location.href, title = document.title;
     var x = qs('share-x'), fb = qs('share-fb'), cp = qs('share-copy');
     if (x)  x.href  = 'https://x.com/intent/tweet?text=' + encodeURIComponent(title) + '&url=' + encodeURIComponent(url);
     if (fb) fb.href = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url);

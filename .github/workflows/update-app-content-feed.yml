@@ -11,6 +11,7 @@ on:
       - "articles/**"
       - "data/app/line-upon-line.json"
       - "tools/update_app_content_feed.py"
+      - "tools/rotate-featured-article.py"
 
 permissions:
   contents: write
@@ -33,6 +34,11 @@ jobs:
         with:
           python-version: "3.x"
 
+      # Newest article -> Featured 1, previous Featured 1 -> Featured 2, previous Featured 2 -> first Recent card.
+      # Runs before the feed, which reads its article list from articles.html.
+      - name: Rotate featured articles
+        run: python3 tools/rotate-featured-article.py
+
       - name: Regenerate app content feed
         run: python3 tools/update_app_content_feed.py
 
@@ -41,15 +47,15 @@ jobs:
 
       - name: Commit content feed changes
         run: |
-          if git diff --quiet -- data/app/content-feed.json; then
-            echo "No app content feed changes."
+          if git diff --quiet -- data/app/content-feed.json articles.html authors.html authors/semitic-jew.html; then
+            echo "No article listing or app content feed changes."
             exit 0
           fi
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/app/content-feed.json
-          git commit -m "Update app content feed"
+          git add data/app/content-feed.json articles.html authors.html authors/semitic-jew.html
+          git commit -m "Update article listing and app content feed"
           # Other automated jobs also push to main; rebase onto their commits and retry, never force-push.
           for attempt in 1 2 3; do
             git pull --rebase origin main && git push origin HEAD:main && exit 0

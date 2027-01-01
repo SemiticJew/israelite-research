@@ -11,12 +11,16 @@ python3 tools/update_app_content_feed.py
 ## Publishing A New Article
 
 1. Publish the article HTML page under `articles/`.
-2. Add the article card/link to `articles.html` using the existing article-card conventions.
-3. Run:
+2. Run:
 
 ```bash
+python3 tools/rotate-featured-article.py
 python3 tools/update_app_content_feed.py
 ```
+
+The first command builds the article's card on `articles.html` from the page itself and orders every card newest first: the new article becomes Featured 1, the previous Featured 1 becomes Featured 2, the previous Featured 2 becomes the first Recent card, and the rest move down one place. Do not edit the cards' positions by hand. The homepage, the author profile and the author popup read the same list. While an article is a draft, keep `<meta name="robots" content="noindex"/>` on it and it will not be listed.
+
+Both commands also run on GitHub after every push to `main` that touches an article.
 
 The generator reads `articles.html`, opens the linked article files, extracts title, excerpt, author, publication date, image, and canonical URL metadata, then updates `data/app/content-feed.json`.
 
