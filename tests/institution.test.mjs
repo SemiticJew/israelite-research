@@ -116,6 +116,13 @@ test('workflows: generated-content pushes rebase and retry, and Pages publishes 
     assert.match(s, /concurrency:/, `${f}: concurrency group`);
   }
   const pages = read('.github/workflows/pages.yml');
+  const gate = pages.indexOf('run: python3 tools/publish_articles.py\n');
+  assert.ok(gate > 0 && gate < pages.indexOf('name: Stage site files'), 'articles are validated before anything is staged');
+  assert.ok(!pages.includes('continue-on-error'), 'a failed check must stop the deployment');
+  for (const f of ['youtube-feed.yml', 'update-app-content-feed.yml', 'search-index.yml']) {
+    const name = read(`.github/workflows/${f}`).match(/^name: (.+)$/m)[1];
+    assert.ok(pages.includes(`"${name}"`), `${name}: its commits are deployed`);
+  }
   assert.match(pages, /cancel-in-progress: false/);
   for (const d of ['/ios/', '/tests/', '/tools/', '/automation/', '/marketing/']) assert.ok(pages.includes(`--exclude='${d}'`), d);
   assert.ok(pages.includes('path: ${{ runner.temp }}/site') && pages.includes('CNAME') && pages.includes('.nojekyll'));

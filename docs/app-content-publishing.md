@@ -38,7 +38,12 @@ date, or for `--refresh SLUG` when the original was wrong.
 
 On GitHub, `update-app-content-feed.yml` runs the command after every push to `main` that touches an article, and
 `search-index.yml` rebuilds the search index. If an article has a problem the run fails and the listings stay as they
-were. The article page itself is still deployed, so run the command before pushing.
+were.
+
+`pages.yml` runs the same command before it deploys. If an article has a problem nothing is deployed and the last good
+version of the whole site stays live until it is fixed. This requires the repository setting
+**Settings > Pages > Build and deployment > Source: GitHub Actions**. With "Deploy from a branch", GitHub publishes `main`
+directly and skips every check.
 
 A new author needs a page in `authors/` with a `data-author-articles="Name"` list, and an entry on `authors.html`.
 

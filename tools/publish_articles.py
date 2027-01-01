@@ -55,8 +55,7 @@ PROFILE = re.compile(r'(<div class="author-articles" data-author-articles="([^"]
 PROFILE_CARD = re.compile(r'<article class="author-article-card">.*?</article>', re.S)
 POPUP = re.compile(r'(<h3>Recent Articles</h3>\s*)(.*?)(\s*</section>)', re.S)
 # Faults in the approved text of older articles, waiting for the owner's decision. Do not add new articles here.
-KNOWN = {('/articles/is-creation-logical.html', f'#fn{n}') for n in (2, 3, 4, 5)}
-KNOWN |= {('/articles/fallacies-of-charlie-kirk.html', f'#ref-fn{n}') for n in (1, 2)}
+KNOWN = {('/articles/fallacies-of-charlie-kirk.html', f'#ref-fn{n}') for n in (1, 2)}
 POPUP_SIZE = 5  # as many as js/author-recent.js shows
 # Words that put an article under each theme of the All Articles filter (and its search).
 THEMES = {

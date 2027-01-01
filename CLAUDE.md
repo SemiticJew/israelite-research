@@ -1,6 +1,8 @@
 # Semitic Jew website: instructions for Claude
 
-Static site, served from `main` at https://semiticjew.org. Pushing to `main` publishes.
+Static site, served from `main` at https://semiticjew.org. Pushing to `main` publishes, through
+`.github/workflows/pages.yml`, which checks the articles first and deploys nothing if one has a problem. Keep the
+repository's Pages source set to "GitHub Actions"; "Deploy from a branch" skips the checks.
 
 ## Publishing or editing an article (always follow this)
 
